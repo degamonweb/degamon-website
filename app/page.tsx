@@ -1,9 +1,15 @@
-import Image from "next/image";
+import Footer from "./components/footer";
+import HomeNavbar from "./components/home-navbar";
+import Hero from "./components/home/hero";
+import Overview from "./components/home/overview";
 
 export default function Home() {
   return (
-    <div className="text-state-success bg-color-black text-font-size-3xl text-center py-10">
-      Hello world!
+    <div className="p-spacing-10 pb-0">
+      <HomeNavbar />
+      <Hero />
+      <Overview />
+      <Footer />
     </div>
   );
 }
