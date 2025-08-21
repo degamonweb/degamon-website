@@ -3,7 +3,7 @@ import HomeNavbar from "../home-navbar";
 
 export default function Hero() {
   return (
-    <section className="hero-section">
+    <section className="hero-section p-spacing-10 pb-0">
       <div className="top-section">
         <div className="home-section">
           {/* navbarSection */}
@@ -19,7 +19,7 @@ export default function Hero() {
             height={100}
             className="hero-bg hidden"
           />
-          <div className="shape-background">
+          <div className="shape-bg">
             <div className="shape-1 bg-white/60"></div>
             <div className="grouped-shape-2">
               <div className="shape-2"></div>

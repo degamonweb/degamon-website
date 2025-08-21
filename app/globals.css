@@ -96,26 +96,26 @@
 
   /* Typography */
   /* Font Families */
-  --font-font-family-sans-headline: Baloo;
-  --font-font-family-serif-headline: Yeseva One;
-  --font-font-family-mono: VT323;
-  --font-font-family-sans-paragraph: Open Sans;
-  --font-font-family-serif-paragraph: Merriweather;
+  --font-sans-headline: Baloo;
+  --font-serif-headline: Yeseva One;
+  --font-mono: VT323;
+  --font-sans-paragraph: Open Sans;
+  --font-serif-paragraph: Merriweather;
 
   /* Font Sizes */
-  --text-font-size-xs: 12px;
-  --text-font-size-sm: 14px;
-  --text-font-size-base: 16px;
-  --text-font-size-lg: 18px;
-  --text-font-size-xl: 20px;
-  --text-font-size-2xl: 24px;
-  --text-font-size-3xl: 30px;
-  --text-font-size-4xl: 36px;
-  --text-font-size-5xl: 48px;
-  --text-font-size-6xl: 60px;
-  --text-font-size-7xl: 72px;
-  --text-font-size-8xl: 96px;
-  --text-font-size-9xl: 128px;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 18px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 30px;
+  --text-4xl: 36px;
+  --text-5xl: 48px;
+  --text-6xl: 60px;
+  --text-7xl: 72px;
+  --text-8xl: 96px;
+  --text-9xl: 128px;
 
   /* Font Weights */
   --font-weight-thin: 100;
@@ -129,57 +129,57 @@
   --font-weight-extrabold: 800;
 
   /* Line Heights */
-  --leading-font-leading-3: 12;
-  --leading-font-leading-10: 40;
-  --leading-font-leading-4: 16;
-  --leading-font-leading-9: 36;
-  --leading-font-leading-5: 20;
-  --leading-font-leading-6: 24;
-  --leading-font-leading-7: 28;
-  --leading-font-leading-8: 32;
+  --leading-3: 12;
+  --leading-10: 40;
+  --leading-4: 16;
+  --leading-9: 36;
+  --leading-5: 20;
+  --leading-6: 24;
+  --leading-7: 28;
+  --leading-8: 32;
 
   /* Letter Spacings */
-  --tracking-font-tracking-tighter: -0.8em;
-  --tracking-font-tracking-widest: 1.6em;
-  --tracking-font-tracking-wider: 0.8em;
-  --tracking-font-tracking-tight: -0.4em;
-  --tracking-font-tracking-wide: 0.4em;
-  --tracking-font-tracking-normal: 0em;
-  --tracking-spacing-3-5: 14em;
-  --tracking-spacing-2-5: 10em;
-  --tracking-spacing-2: 8em;
-  --tracking-spacing-96: 384em;
-  --tracking-spacing-64: 256em;
-  --tracking-spacing-60: 240em;
-  --tracking-spacing-1: 4em;
-  --tracking-spacing-80: 320em;
-  --tracking-spacing-56: 224em;
-  --tracking-spacing-1-5: 6em;
-  --tracking-spacing-44: 176em;
-  --tracking-spacing-4: 16em;
-  --tracking-spacing-3: 12em;
-  --tracking-spacing-40: 160em;
-  --tracking-spacing-36: 144em;
-  --tracking-spacing-52: 208em;
-  --tracking-spacing-28: 112em;
-  --tracking-spacing-24: 96em;
-  --tracking-spacing-72: 288em;
-  --tracking-spacing-20: 80em;
-  --tracking-spacing-0-5: 2em;
-  --tracking-spacing-px: 1em;
-  --tracking-spacing-16: 64em;
-  --tracking-spacing-10: 40em;
-  --tracking-spacing-14: 56em;
-  --tracking-spacing-6: 24em;
-  --tracking-spacing-12: 48em;
-  --tracking-spacing-11: 44em;
-  --tracking-spacing-8: 32em;
-  --tracking-spacing-9: 36em;
-  --tracking-spacing-7: 28em;
-  --tracking-spacing-48: 192em;
-  --tracking-spacing-32: 128em;
-  --tracking-spacing-5: 20em;
-  --tracking-spacing-0: 0em;
+  --tracking-tighter: -0.8em;
+  --tracking-widest: 1.6em;
+  --tracking-wider: 0.8em;
+  --tracking-tight: -0.4em;
+  --tracking-wide: 0.4em;
+  --tracking-normal: 0em;
+  --tracking-3-5: 14em;
+  --tracking-2-5: 10em;
+  --tracking-2: 8em;
+  --tracking-96: 384em;
+  --tracking-64: 256em;
+  --tracking-60: 240em;
+  --tracking-1: 4em;
+  --tracking-80: 320em;
+  --tracking-56: 224em;
+  --tracking-1-5: 6em;
+  --tracking-44: 176em;
+  --tracking-4: 16em;
+  --tracking-3: 12em;
+  --tracking-40: 160em;
+  --tracking-36: 144em;
+  --tracking-52: 208em;
+  --tracking-28: 112em;
+  --tracking-24: 96em;
+  --tracking-72: 288em;
+  --tracking-20: 80em;
+  --tracking-0-5: 2em;
+  --tracking-px: 1em;
+  --tracking-16: 64em;
+  --tracking-10: 40em;
+  --tracking-14: 56em;
+  --tracking-6: 24em;
+  --tracking-12: 48em;
+  --tracking-11: 44em;
+  --tracking-8: 32em;
+  --tracking-9: 36em;
+  --tracking-7: 28em;
+  --tracking-48: 192em;
+  --tracking-32: 128em;
+  --tracking-5: 20em;
+  --tracking-0: 0em;
 
   /* Text Styles */
   --font-font-open-sans-text-xs-font-thin: Open Sans;
@@ -418,61 +418,58 @@
   --text-font-open-sans-text-9xl-black: 128px;
 
   /* Spacing */
-  --spacing-spacing-3-5: 14px;
-  --spacing-spacing-2-5: 10px;
-  --spacing-spacing-2: 8px;
-  --spacing-spacing-96: 384px;
-  --spacing-spacing-64: 256px;
-  --spacing-spacing-60: 240px;
-  --spacing-spacing-1: 4px;
-  --spacing-spacing-80: 320px;
-  --spacing-spacing-56: 224px;
-  --spacing-spacing-1-5: 6px;
-  --spacing-spacing-44: 176px;
-  --spacing-spacing-4: 16px;
-  --spacing-spacing-3: 12px;
-  --spacing-spacing-40: 160px;
-  --spacing-spacing-36: 144px;
-  --spacing-spacing-52: 208px;
-  --spacing-spacing-28: 112px;
-  --spacing-spacing-24: 96px;
-  --spacing-spacing-72: 288px;
-  --spacing-spacing-20: 80px;
-  --spacing-spacing-0-5: 2px;
-  --spacing-spacing-px: 1px;
-  --spacing-spacing-16: 64px;
-  --spacing-spacing-10: 40px;
-  --spacing-spacing-14: 56px;
-  --spacing-spacing-6: 24px;
-  --spacing-spacing-12: 48px;
-  --spacing-spacing-11: 44px;
-  --spacing-spacing-8: 32px;
-  --spacing-spacing-9: 36px;
-  --spacing-spacing-7: 28px;
-  --spacing-spacing-48: 192px;
-  --spacing-spacing-32: 128px;
-  --spacing-spacing-5: 20px;
-  --spacing-spacing-0: 0px;
+  --spacing-3-5: 14px;
+  --spacing-2-5: 10px;
+  --spacing-2: 8px;
+  --spacing-96: 384px;
+  --spacing-64: 256px;
+  --spacing-60: 240px;
+  --spacing-1: 4px;
+  --spacing-80: 320px;
+  --spacing-56: 224px;
+  --spacing-1-5: 6px;
+  --spacing-44: 176px;
+  --spacing-4: 16px;
+  --spacing-3: 12px;
+  --spacing-40: 160px;
+  --spacing-36: 144px;
+  --spacing-52: 208px;
+  --spacing-28: 112px;
+  --spacing-24: 96px;
+  --spacing-72: 288px;
+  --spacing-20: 80px;
+  --spacing-0-5: 2px;
+  --spacing-px: 1px;
+  --spacing-16: 64px;
+  --spacing-10: 40px;
+  --spacing-14: 56px;
+  --spacing-6: 24px;
+  --spacing-12: 48px;
+  --spacing-11: 44px;
+  --spacing-8: 32px;
+  --spacing-9: 36px;
+  --spacing-7: 28px;
+  --spacing-48: 192px;
+  --spacing-32: 128px;
+  --spacing-5: 20px;
+  --spacing-0: 0px;
 
   /* Shadows */
-  --shadow-shadow-2xs: 0px 1px 0px 0 rgba(0, 0, 0, 0.05000000074505806);
-  --shadow-shadow-xs: 0px 1px 2px 0 rgba(0, 0, 0, 0.05000000074505806);
-  --shadow-shadow-sm: 0px 1px 2px 0 rgba(0, 0, 0, 0.05999999865889549),
+  --shadow-2xs: 0px 1px 0px 0 rgba(0, 0, 0, 0.05000000074505806);
+  --shadow-xs: 0px 1px 2px 0 rgba(0, 0, 0, 0.05000000074505806);
+  --shadow-sm: 0px 1px 2px 0 rgba(0, 0, 0, 0.05999999865889549),
     0px 1px 3px 0 rgba(0, 0, 0, 0.10000000149011612);
-  --shadow-shadow-md: 0px 2px 4px 0 rgba(0, 0, 0, 0.05999999865889549),
+  --shadow-md: 0px 2px 4px 0 rgba(0, 0, 0, 0.05999999865889549),
     0px 4px 6px 0 rgba(0, 0, 0, 0.10000000149011612);
-  --shadow-shadow-lg: 0px 4px 6px 0 rgba(0, 0, 0, 0.05000000074505806),
+  --shadow-lg: 0px 4px 6px 0 rgba(0, 0, 0, 0.05000000074505806),
     0px 10px 15px 0 rgba(0, 0, 0, 0.10000000149011612);
-  --shadow-shadow-xl: 0px 10px 10px 0 rgba(0, 0, 0, 0.03999999910593033),
+  --shadow-xl: 0px 10px 10px 0 rgba(0, 0, 0, 0.03999999910593033),
     0px 20px 25px 0 rgba(0, 0, 0, 0.10000000149011612);
-  --shadow-shadow-2xl: 0px 25px 50px 0 rgba(0, 0, 0, 0.25);
-  --shadow-shadow-none: 0px 0px 0px 0 rgba(0, 0, 0, 1);
-  --inset-shadow-inner-shadow-2xs: inset 0px 1px 0px 0
-    rgba(0, 0, 0, 0.05000000074505806);
-  --inset-shadow-inner-shadow-xs: inset 0px 1px 1px 0
-    rgba(0, 0, 0, 0.05000000074505806);
-  --inset-shadow-inner-shadow-sm: inset 0px 2px 4px 0
-    rgba(0, 0, 0, 0.05000000074505806);
+  --shadow-2xl: 0px 25px 50px 0 rgba(0, 0, 0, 0.25);
+  --shadow-none: 0px 0px 0px 0 rgba(0, 0, 0, 1);
+  --inset-shadow-2xs: inset 0px 1px 0px 0 rgba(0, 0, 0, 0.05000000074505806);
+  --inset-shadow-xs: inset 0px 1px 1px 0 rgba(0, 0, 0, 0.05000000074505806);
+  --inset-shadow-sm: inset 0px 2px 4px 0 rgba(0, 0, 0, 0.05000000074505806);
 
   /* Shadcn UI */
   --color-sidebar-ring: var(--sidebar-ring);

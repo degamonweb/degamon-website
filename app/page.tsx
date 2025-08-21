@@ -5,7 +5,7 @@ import Overview from "./components/home/overview";
 
 export default function Home() {
   return (
-    <div className="p-spacing-10 pb-0">
+    <div>
       <HomeNavbar />
       <Hero />
       <Overview />

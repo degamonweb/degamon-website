@@ -1,13 +1,10 @@
-import { Button } from "./ui/button";
-import { HamburgerIcon } from "@phosphor-icons/react";
+import HamburgerBtn from "./hamburger-btn";
 
 export default function HomeNavbar() {
   return (
     <div className="navbar-section">
       <div className="navbar-left-side">
-        <Button className="navbar-btn">
-          <HamburgerIcon />
-        </Button>
+        <HamburgerBtn />
       </div>
       <div className="navbar-right-side"></div>
     </div>
