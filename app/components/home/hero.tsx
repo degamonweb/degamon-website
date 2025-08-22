@@ -1,6 +1,5 @@
 import Image from "next/image";
 import HomeNavbar from "./home-navbar";
-import { Button } from "../ui/button";
 import {
   BellSimpleIcon,
   BinocularsIcon,
@@ -12,13 +11,13 @@ export default function Hero() {
   return (
     <section className="hero-section p-[40px] pb-0">
       <div className="top-section relative">
-        <div className="hero-bg-wrapper absolute shadow-inner w-full h-full z-[-1] bg-[url(/assets/home/bg-hero.png)] bg-no-repeat bg-cover rounded-xl rounded-bl-none rounded-br-none">
-          {/* <img
+        {/* <div className="hero-bg-wrapper absolute shadow-inner w-full h-full z-[-1] bg-[url(/assets/home/bg-hero.png)] bg-no-repeat bg-cover rounded-xl rounded-bl-none rounded-br-none">
+          <img
             src="/assets/home/bg-hero.png"
             alt=""
             className="hero-bg w-full h-full object-cover"
-          /> */}
-          {/* <div className="shape-bg">
+          />
+          <div className="shape-bg">
             <div className="shape-1 bg-white/60"></div>
             <div className="grouped-shape-2">
               <div className="shape-2"></div>
@@ -32,9 +31,16 @@ export default function Hero() {
             </div>
             <div className="shape-3"></div>
             <div className="shape-4"></div>
-          </div> */}
-        </div>
-        <div className="home-section w-full flex flex-col gap-[10px] bg-white/60 z-10">
+          </div>
+        </div> */}
+        <div
+          className="home-section relative w-full flex flex-col gap-[10px] bg-[url(/assets/home/bg-hero.png)] bg-no-repeat rounded-xl rounded-bl-none rounded-br-none z-10"
+          style={{ backgroundSize: "100% 100%" }}>
+          <div className="absolute flex justify-center w-full">
+            <div
+              className="w-[90px] h-[41px] bg-[url(/assets/degamon-logo.png)] bg-no-repeat"
+              style={{ backgroundSize: "100% 100%" }}></div>
+          </div>
           {/* navbarSection */}
           <HomeNavbar />
           <div className="content-section gap-[40px] flex flex-col items-center">
@@ -61,7 +67,7 @@ export default function Hero() {
                   <h3 className="w-full max-w-[840px] text-center font-sans-paragraph font-semibold text-[16px] leading-6 text-white drop-shadow-lg">
                     Degamon Kini Resmi Diluncurkan! Temui Berbagai Monster Unik
                     dan Mulai Koleksi Monster Pertamamu Di Fitur Degalog. Cari
-                    Tahu Kekuatan, Elemen, dan Kisah Di Balik Tiap Karakter.
+                    Tahu Kekuatan, Elemen, dan Kisah di Balik Tiap Karakter.
                     Semua Menunggumu Untuk Dijelajahi!
                   </h3>
                 </div>
@@ -98,7 +104,7 @@ export default function Hero() {
           </div>
         </div>
       </div>
-      <div className="realtime-stats-section h-[140px] bg-gray-400"></div>
+      <div className="realtime-stats-section h-[140px]"></div>
     </section>
   );
 }

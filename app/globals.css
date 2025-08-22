@@ -601,11 +601,17 @@
   }
 }
 
-/* @layer utilities {
-  .font-sans-headline {
-    font-family: "Baloo 2", sans-serif;
-    font-optical-sizing: auto;
-    font-weight: normal;
-    font-style: normal;
+@layer utilities {
+  .hero-section {
+    background-image: radial-gradient(
+        circle at 0% 0%,
+        rgba(238, 122, 131, 0.2) 10%,
+        rgba(248, 249, 250, 0.03) 35%
+      ),
+      radial-gradient(
+        circle at 100% 40%,
+        rgba(238, 122, 131, 0.2) 5%,
+        rgba(248, 249, 250, 0.03) 20%
+      );
   }
-} */
+}
