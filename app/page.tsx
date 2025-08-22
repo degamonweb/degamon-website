@@ -7,8 +7,8 @@ export default function Home() {
   return (
     <div>
       <Hero />
-      <Overview />
-      <Footer />
+      {/* <Overview />
+      <Footer /> */}
     </div>
   );
 }

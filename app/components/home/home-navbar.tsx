@@ -13,7 +13,7 @@ import HamburgerBtn from "../hamburger-btn";
 
 export default function HomeNavbar() {
   return (
-    <nav className="navbar-section w-full h-[100px] p-[25px] flex items-center justify-between">
+    <nav className="navbar-section w-full h-[100px] p-[25px] flex items-center justify-between z-50">
       <div className="navbar-left-side">
         <HamburgerBtn />
       </div>
