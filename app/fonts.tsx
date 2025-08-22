@@ -1,46 +1,40 @@
-// import {
-//   Geist,
-//   Geist_Mono,
-//   Baloo_2,
-//   Yeseva_One,
-//   VT323,
-//   Open_Sans,
-//   Merriweather,
-// } from "next/font/google";
+import {
+  Baloo_2,
+  Yeseva_One,
+  VT323,
+  Open_Sans,
+  Merriweather,
+} from "next/font/google";
+import localFont from "next/font/local";
 
-// export const geistSans = Geist({
-//   variable: "--font-geist-sans",
-//   subsets: ["latin"],
-// });
+export const baloo = localFont({
+  src: "./fonts/baloo-regular.ttf",
+  variable: "--font-baloo",
+});
 
-// export const geistMono = Geist_Mono({
-//   variable: "--font-geist-mono",
-//   subsets: ["latin"],
-// });
+export const baloo2 = Baloo_2({
+  variable: "--font-baloo2",
+  subsets: ["latin"],
+});
 
-// export const baloo2 = Baloo_2({
-//   variable: "--font-sans-headline",
-//   subsets: ["latin"],
-// });
+export const yesevaOne = Yeseva_One({
+  weight: ["400"],
+  variable: "--font-yeseva-one",
+  subsets: ["latin"],
+});
 
-// export const yesevaOne = Yeseva_One({
-//   weight: ["400"],
-//   variable: "--font-serif-headline",
-//   subsets: ["latin"],
-// });
+export const vt323 = VT323({
+  weight: ["400"],
+  variable: "--font-vt323",
+  subsets: ["latin"],
+});
 
-// export const vt323 = VT323({
-//   weight: ["400"],
-//   variable: "--font-mono",
-//   subsets: ["latin"],
-// });
+export const openSans = Open_Sans({
+  variable: "--font-open-sans",
+  subsets: ["latin"],
+});
 
-// export const openSans = Open_Sans({
-//   variable: "--font-sans-paragraph",
-//   subsets: ["latin"],
-// });
-
-// export const merriweather = Merriweather({
-//   variable: "--font-serif-paragraph",
-//   subsets: ["latin"],
-// });
+export const merriweather = Merriweather({
+  variable: "--font-merriweather",
+  subsets: ["latin"],
+});

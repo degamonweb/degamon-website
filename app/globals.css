@@ -4,6 +4,13 @@
 
 /* @custom-variant dark (&:is(.dark *)); */
 
+/* @font-face {
+  font-family: "Baloo1";
+  src: url("/fonts/Baloo-Regular.ttf") format("ttf");
+  font-weight: normal;
+  font-style: normal;
+} */
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -97,11 +104,11 @@
 
   /* Typography */
   /* Font Families */
-  --font-sans-headline: Baloo, sans-serif;
-  --font-serif-headline: Yeseva One, serif;
-  --font-mono: VT323, monospace;
-  --font-sans-paragraph: Open Sans, sans-serif;
-  --font-serif-paragraph: Merriweather, serif;
+  --font-sans-headline: var(--font-baloo);
+  --font-serif-headline: var(--font-yeseva-one);
+  --font-mono: var(--font-vt323);
+  --font-sans-paragraph: var(--font-open-sans);
+  --font-serif-paragraph: var(--font-merriweather);
 
   /* Font Sizes */
   --text-xs: 12px;
@@ -593,3 +600,12 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* @layer utilities {
+  .font-sans-headline {
+    font-family: "Baloo 2", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: normal;
+    font-style: normal;
+  }
+} */

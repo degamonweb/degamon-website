@@ -1,5 +1,13 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import {
+  baloo,
+  baloo2,
+  yesevaOne,
+  vt323,
+  openSans,
+  merriweather,
+} from "./fonts";
 
 export const metadata: Metadata = {
   title: "Degamon",
@@ -11,9 +19,20 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const fontVariables = [
+    baloo.variable,
+    baloo2.variable,
+    yesevaOne.variable,
+    vt323.variable,
+    openSans.variable,
+    merriweather.variable,
+  ];
+
   return (
     <html lang="id">
-      <body className={`antialiased bg-white`} cz-shortcut-listen="true">
+      <body
+        className={`${fontVariables.join(" ")} antialiased bg-white`}
+        cz-shortcut-listen="true">
         {children}
       </body>
     </html>

@@ -45,7 +45,7 @@ export default function Hero() {
                   Petualangan Dimulai
                 </div>
               </div>
-              <div className="title-text-wrapper flex flex-col gap-[25px]">
+              <div className="title-text-wrapper flex flex-col gap-[10px]">
                 <div className="flex justify-center">
                   <h1 className="w-full max-w-[1020px] text-center font-sans-headline text-[72px] leading-16 text-red-500 drop-shadow-lg">
                     {/* FIXME: Font Baloo tidak mirip seperti pada desain UI */}
@@ -70,11 +70,15 @@ export default function Hero() {
             <div className="home-cta-section flex gap-[40px]">
               <button className="information-cta text-red-500 bg-red-50 flex items-center gap-[7px] px-[30px] py-[10px] rounded-sm">
                 <BellSimpleIcon width={20} height={20} />
-                <span>Dapatkan Info Resmi</span>
+                <span className="font-sans-paragraph font-medium text-base leading-6 text-center">
+                  Dapatkan Info Resmi
+                </span>
               </button>
               <button className="degapedia-cta text-white bg-red-500 flex items-center gap-[7px] px-[30px] py-[10px] rounded-sm">
-                <BinocularsIcon />
-                <span>Lihat Semua Monster</span>
+                <BinocularsIcon width={20} height={20} />
+                <span className="font-sans-paragraph font-medium text-base leading-6 text-center">
+                  Lihat Semua Monster
+                </span>
               </button>
             </div>
           </div>
@@ -94,7 +98,7 @@ export default function Hero() {
           </div>
         </div>
       </div>
-      <div className="realtime-stats-section h-[140px] bg-red-400"></div>
+      <div className="realtime-stats-section h-[140px] bg-gray-400"></div>
     </section>
   );
 }
