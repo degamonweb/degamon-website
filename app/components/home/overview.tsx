@@ -1,3 +1,57 @@
+"use client";
+
+import { PawPrintIcon, PuzzlePieceIcon } from "@phosphor-icons/react";
+import WorldsElements from "./worlds-elements";
+
 export default function Overview() {
-  return <div>overview-section</div>;
+  return (
+    <section className="overview-section">
+      <div className="overview-subsection relative">
+        <div className="overview-shape-bg hidden absolute z-[-1]"></div>
+        <div className="overview-microsection">
+          <div className="overview-monster-section">
+            <div className="title-container flex flex-col gap-[20px]">
+              <div className="label-section-wrapper flex justify-center">
+                <div className="font-sans-paragraph font-medium text-[10px] leading-4 text-center text-neutral-500 w-[160px] h-[24px] bg-neutral-200 border-[1px] border-neutral-300 flex justify-center items-center gap-[4px] rounded-[999px]">
+                  <PawPrintIcon width={12} height={12} />
+                  Mari Berkenalan
+                </div>
+              </div>
+              <div className="title-text-wrapper flex flex-col gap-[10px]">
+                <div className="flex justify-center">
+                  <h2 className="w-full max-w-[752px] text-center font-sans-headline text-[80px] leading-20 text-black">
+                    <span className="text-red-500">Waspada!</span> Monster
+                    Degamon Baru Telah Lepas ke Arena
+                  </h2>
+                </div>
+              </div>
+            </div>
+            {/* TODO: Buat swiper menjadi berfungsi */}
+            <div
+              className="w-full h-[472px] bg-[url(/assets/home/card-swiper-demo.png)] bg-no-repeat"
+              style={{ backgroundSize: "100% 100%" }}></div>
+          </div>
+          <div className="overview-element-section">
+            <div className="title-container flex flex-col gap-[20px]">
+              <div className="label-section-wrapper flex justify-center">
+                <div className="font-sans-paragraph font-medium text-[10px] leading-4 text-center text-neutral-500 w-[160px] h-[24px] bg-neutral-200 border-[1px] border-neutral-300 flex justify-center items-center gap-[4px] rounded-[999px]">
+                  <PuzzlePieceIcon width={12} height={12} />
+                  Klasifikasi Elemen
+                </div>
+              </div>
+              <div className="title-text-wrapper flex flex-col gap-[10px]">
+                <div className="flex justify-center">
+                  <h2 className="w-full max-w-[752px] text-center font-sans-headline text-[80px] leading-20 text-black">
+                    Jenis <span className="text-red-500">Elemen</span> yang
+                    Membentuk Dunia
+                  </h2>
+                </div>
+              </div>
+            </div>
+            <WorldsElements />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }
