@@ -5,11 +5,13 @@ import WorldsElements from "./worlds-elements";
 
 export default function Overview() {
   return (
-    <section className="overview-section">
-      <div className="overview-subsection relative">
+    <section className="overview-section px-[40px]">
+      <div
+        className="overview-subsection relative bg-[url(/assets/home/bg-overview.png)] bg-no-repeat"
+        style={{ backgroundSize: "100% 100%" }}>
         <div className="overview-shape-bg hidden absolute z-[-1]"></div>
-        <div className="overview-microsection">
-          <div className="overview-monster-section">
+        <div className="overview-microsection flex flex-col gap-[60px] p-[50px] pb-[100px]">
+          <div className="overview-monster-section flex flex-col gap-[40px]">
             <div className="title-container flex flex-col gap-[20px]">
               <div className="label-section-wrapper flex justify-center">
                 <div className="font-sans-paragraph font-medium text-[10px] leading-4 text-center text-neutral-500 w-[160px] h-[24px] bg-neutral-200 border-[1px] border-neutral-300 flex justify-center items-center gap-[4px] rounded-[999px]">
@@ -31,7 +33,7 @@ export default function Overview() {
               className="w-full h-[472px] bg-[url(/assets/home/card-swiper-demo.png)] bg-no-repeat"
               style={{ backgroundSize: "100% 100%" }}></div>
           </div>
-          <div className="overview-element-section">
+          <div className="overview-element-section flex flex-col items-center gap-[40px]">
             <div className="title-container flex flex-col gap-[20px]">
               <div className="label-section-wrapper flex justify-center">
                 <div className="font-sans-paragraph font-medium text-[10px] leading-4 text-center text-neutral-500 w-[160px] h-[24px] bg-neutral-200 border-[1px] border-neutral-300 flex justify-center items-center gap-[4px] rounded-[999px]">

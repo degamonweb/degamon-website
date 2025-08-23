@@ -107,6 +107,14 @@ const worldsElements: WorldsElementType[] = [
     icon: SmileyIcon,
   },
   {
+    name: "",
+    description: "",
+    bgClassName: "",
+    borderClassName: "",
+    textLabelClassName: "",
+    icon: SmileyIcon,
+  },
+  {
     name: "Berbahaya",
     description:
       "Elemen liar yang sulit dikendalikan. Penuh risiko tapi menyimpan kekuatan yang sangat destruktif jika digunakan dengan tepat.",
@@ -119,38 +127,46 @@ const worldsElements: WorldsElementType[] = [
 
 export default function WorldsElements() {
   return (
-    <div className="worlds-elements-grid grid grid-cols-3 gap-[20px]">
+    <div className="worlds-elements-grid grid grid-cols-3 gap-[20px] max-w-[1100px]">
       {worldsElements.map(
-        ({
-          name,
-          description,
-          bgClassName,
-          borderClassName,
-          textLabelClassName,
-          icon: Icon,
-        }) => (
-          <div
-            key={name}
-            className={`worlds-element-card flex flex-col gap-[10px] p-[20px] rounded-[12px] ${bgClassName} border-[1px] ${borderClassName}`}>
-            {/* Label */}
+        (
+          {
+            name,
+            description,
+            bgClassName,
+            borderClassName,
+            textLabelClassName,
+            icon: Icon,
+          },
+          i
+        ) => {
+          if (!name) {
+            return <div key={i} />;
+          }
+          return (
             <div
-              className={`worlds-element-label w-fit flex items-center gap-[5px] p-[10px] rounded-[6px] ${bgClassName} border-[1px] ${borderClassName}`}>
-              <Icon
-                width={16}
-                height={16}
-                className={`${textLabelClassName}`}
-              />
-              <span
-                className={`font-sans-paragraph text-xs leading-4 ${textLabelClassName}`}>
-                {name}
-              </span>
+              key={name}
+              className={`worlds-element-card flex flex-col gap-[10px] p-[20px] rounded-[12px] ${bgClassName} border-[1px] ${borderClassName}`}>
+              {/* Label */}
+              <div
+                className={`worlds-element-label w-fit flex items-center gap-[5px] p-[10px] rounded-[6px] ${bgClassName} border-[1px] ${borderClassName}`}>
+                <Icon
+                  width={16}
+                  height={16}
+                  className={`${textLabelClassName}`}
+                />
+                <span
+                  className={`font-sans-paragraph text-xs leading-4 ${textLabelClassName}`}>
+                  {name}
+                </span>
+              </div>
+              {/* Description */}
+              <div className="worlds-element-description font-sans-paragraph font-normal text-sm leading-5 text-neutral-500">
+                {description}
+              </div>
             </div>
-            {/* Description */}
-            <div className="worlds-element-description font-sans-paragraph font-normal text-sm leading-5 text-neutral-500">
-              {description}
-            </div>
-          </div>
-        )
+          );
+        }
       )}
     </div>
   );
