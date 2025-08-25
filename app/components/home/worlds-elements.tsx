@@ -1,4 +1,5 @@
 "use client";
+// TODO: Ubah menjadi server component
 
 import type { WorldsElementType } from "@/app/types";
 import {

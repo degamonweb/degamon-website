@@ -1,4 +1,5 @@
 "use client";
+// TODO: Ubah menjadi server component
 
 import { PawPrintIcon, PuzzlePieceIcon } from "@phosphor-icons/react";
 import WorldsElements from "./worlds-elements";
