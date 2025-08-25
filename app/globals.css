@@ -614,4 +614,17 @@
         rgba(248, 249, 250, 0.03) 20%
       );
   }
+
+  .overview-section {
+    background-image: radial-gradient(
+        circle at 0% 50%,
+        rgba(123, 174, 255, 0.3) 10%,
+        rgba(248, 249, 250, 0.03) 30%
+      ),
+      radial-gradient(
+        circle at 20% 70%,
+        rgba(235, 97, 107, 0.3) 10%,
+        rgba(248, 249, 250, 0.03) 30%
+      );
+  }
 }
