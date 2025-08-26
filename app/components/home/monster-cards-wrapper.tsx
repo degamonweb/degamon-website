@@ -35,6 +35,7 @@ export default function MonsterCardsWrapper() {
         {monsters.map((monster) => (
           <div
             key={monster.id}
+            // FIXME: Perbaiki shadow
             className="monster-card bg-white rounded-[16px] shadow-xl overflow-hidden flex flex-col group p-[20px] gap-[20px]">
             <div className="monster-card-image relative bg-neutral-100 aspect-square w-full">
               <Image
@@ -71,7 +72,7 @@ export default function MonsterCardsWrapper() {
                   </div>
                 </div>
               </div>
-              <div className="monster-card-stats flex flex-col gap-[10px]">
+              {/* <div className="monster-card-stats flex flex-col gap-[10px]">
                 <div className="monster-card-stats-title font-sans-paragraph text-xs leading-4 font-medium text-black">
                   Statistik
                 </div>
@@ -94,7 +95,7 @@ export default function MonsterCardsWrapper() {
                     </div>
                   ))}
                 </div>
-              </div>
+              </div> */}
               <div className="monster-card-weaknesses">
                 <div className="flex flex-col gap-[10px]">
                   <div className="monster-card-weaknesses-title font-sans-paragraph text-xs leading-4 font-medium text-black">

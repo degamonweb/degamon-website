@@ -628,6 +628,16 @@
       );
   }
 
+  .chose-monster-section {
+    background-image: radial-gradient(
+      circle at 0% 50%,
+      rgba(164, 199, 255, 0.3) 10%,
+      rgba(248, 249, 250, 0.03) 50%
+    );
+  }
+
+  /* TODO: Tambah gradasi lainnya pada body tag */
+
   @keyframes marquee {
     0% {
       transform: translateX(0%);
