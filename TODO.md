@@ -6,4 +6,4 @@
 - Benahi desain paginasi (done)
 - Tambahkan gradasi pada section chose monster (done)
 - Modifikasi aturan prompt AI (done)
-- Tambahkan section popular degamon ()
+- Tambahkan section popular degamon (done)
