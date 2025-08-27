@@ -13,3 +13,9 @@
 - Tambahkan class container dan mx-auto untuk semua kontainer (done)
 - Selesaikan section popular illustrators (done)
 - Selesaikan section find degamon world (done)
+
+## Tanggal selanjutnya
+
+- Selesaikan section popular collections
+- Selesaikan section news
+- Selesaikan section running cards wrapper
