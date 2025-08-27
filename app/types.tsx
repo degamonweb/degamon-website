@@ -8,3 +8,10 @@ export type WorldsElementType = {
   borderClassName: string;
   textLabelClassName: string;
 };
+
+export type DegamonWorldCardType = {
+  icon: Icon;
+  title: string;
+  label: string;
+  isDisabled: boolean;
+};

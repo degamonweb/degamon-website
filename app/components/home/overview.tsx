@@ -8,7 +8,7 @@ export default function Overview() {
   return (
     <section className="overview-section px-[40px]">
       <div
-        className="overview-subsection relative bg-[url(/assets/home/bg-overview.png)] bg-no-repeat"
+        className="overview-subsection container mx-auto relative bg-[url(/assets/home/bg-overview.png)] bg-no-repeat"
         style={{ backgroundSize: "100% 100%" }}>
         <div className="overview-shape-bg hidden absolute z-[-1]"></div>
         <div className="overview-microsection flex flex-col gap-[60px] p-[50px] pb-[100px]">

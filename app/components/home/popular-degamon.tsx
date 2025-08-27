@@ -28,9 +28,9 @@ export default function PopularDegamon() {
       </div>
 
       {/* Konten Utama */}
-      <div className="content-section px-[40px] flex flex-col gap-[40px]">
+      <div className="content-section flex flex-col gap-[40px]">
         {/* Section: Musim Ini */}
-        <div className="content-wrapper bg-white flex flex-col gap-[40px]">
+        <div className="content-wrapper container mx-auto bg-white flex flex-col gap-[40px]">
           <div className="content-top-section flex justify-between items-center p-[30px] rounded-[12px] bg-white border border-neutral-300">
             <div className="content-title-wrapper flex items-center gap-[10px]">
               <div className="icon-wrapper bg-blue-500 text-white rounded-[4px] p-[6px] w-[30px] h-[30px] flex justify-center items-center">
@@ -51,7 +51,7 @@ export default function PopularDegamon() {
         </div>
 
         {/* Section: Bulan Ini */}
-        <div className="content-wrapper bg-white rounded-[16px] flex flex-col gap-[40px]">
+        <div className="content-wrapper container mx-auto bg-white rounded-[16px] flex flex-col gap-[40px]">
           <div className="content-top-section flex justify-between items-center p-[30px] rounded-[12px] bg-white border border-neutral-300">
             <div className="content-title-wrapper flex items-center gap-[10px]">
               <div className="icon-wrapper bg-blue-500 text-white rounded-[4px] p-[6px] w-[30px] h-[30px] flex justify-center items-center">

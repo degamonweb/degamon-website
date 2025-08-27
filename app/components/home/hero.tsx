@@ -10,7 +10,7 @@ import { CompassRoseIcon } from "@phosphor-icons/react/dist/ssr";
 export default function Hero() {
   return (
     <section className="hero-section p-[40px] pb-0">
-      <div className="top-section relative">
+      <div className="top-section container mx-auto relative">
         {/* <div className="hero-bg-wrapper absolute shadow-inner w-full h-full z-[-1] bg-[url(/assets/home/bg-hero.png)] bg-no-repeat bg-cover rounded-xl rounded-bl-none rounded-br-none">
           <img
             src="/assets/home/bg-hero.png"
@@ -104,7 +104,7 @@ export default function Hero() {
           </div>
         </div>
       </div>
-      <div className="realtime-stats-section h-[140px]"></div>
+      <div className="realtime-stats-section container mx-auto h-[140px]"></div>
     </section>
   );
 }

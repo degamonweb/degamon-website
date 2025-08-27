@@ -27,7 +27,7 @@ export default function ChoseMonster() {
 
         {/* Konten Utama */}
         <div className="content-section px-[40px]">
-          <div className="content-subsection flex flex-col gap-[40px]">
+          <div className="content-subsection container mx-auto flex flex-col gap-[40px]">
             <ChoseYourMonster />
             <MonsterCardsWrapper />
             <div className="pagination-wrapper flex justify-center">

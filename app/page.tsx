@@ -16,10 +16,10 @@ export default function Home() {
       <Overview />
       <ChoseMonster />
       <PopularDegamon />
-      {/* <PopularIllustrators />
-      <PopularCollections />
+      <PopularIllustrators />
+      {/* <PopularCollections /> */}
       <FindDegamonWorld />
-      <News /> */}
+      {/* <News /> */}
       {/* <Footer /> */}
     </div>
   );
