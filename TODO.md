@@ -17,5 +17,5 @@
 ## 28 Agustus 2025
 
 - Selesaikan section popular collections (done)
-- Selesaikan section news
+- Selesaikan section news (done)
 - Selesaikan section running cards wrapper
