@@ -14,8 +14,8 @@
 - Selesaikan section popular illustrators (done)
 - Selesaikan section find degamon world (done)
 
-## Tanggal selanjutnya
+## 28 Agustus 2025
 
-- Selesaikan section popular collections
+- Selesaikan section popular collections (done)
 - Selesaikan section news
 - Selesaikan section running cards wrapper

@@ -17,7 +17,7 @@ export default function Home() {
       <ChoseMonster />
       <PopularDegamon />
       <PopularIllustrators />
-      {/* <PopularCollections /> */}
+      <PopularCollections />
       <FindDegamonWorld />
       {/* <News /> */}
       {/* <Footer /> */}
