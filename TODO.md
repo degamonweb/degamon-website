@@ -18,4 +18,9 @@
 
 - Selesaikan section popular collections (done)
 - Selesaikan section news (done)
-- Selesaikan section running cards wrapper
+
+## Tanggal Selanjutnya
+
+- Selesaikan section cta cards
+- Selesaikan footer
+- Benahi FIXME
