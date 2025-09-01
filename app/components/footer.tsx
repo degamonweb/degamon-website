@@ -3,14 +3,22 @@ import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="footer py-[50px]">
-      <div className="footer-contents-wrapper relative">
-        <div className="footer-text-contents-wrapper">
-          <div className="tagline-title">Temukan. Kumpulkan. Kuasai.</div>
-          <div className="direct-link-section">
-            <div className="direct-link-wrapper">
-              <div className="link-title">Jelajah</div>
-              <div className="link-list">
+    <footer className="footer p-[40px] pt-0">
+      <div
+        className="footer-contents-wrapper container mx-auto relative flex flex-col gap-[100px] pt-[52px] bg-[url(/assets/bg-footer.png)] bg-no-repeat"
+        style={{ backgroundSize: "100% 100%" }}>
+        <div className="footer-text-contents-wrapper flex justify-between p-[40px]">
+          <div className="tagline-title font-sans-paragraph font-bold text-5xl leading-12 text-white">
+            <div>Temukan.</div>
+            <div>Kumpulkan.</div>
+            <div>Kuasai.</div>
+          </div>
+          <div className="direct-link-section flex justify-around gap-[10px] w-full max-w-[728px]">
+            <div className="direct-link-wrapper flex flex-col gap-[10px]">
+              <div className="link-title font-sans-paragraph font-medium text-base leading-6 text-white">
+                Jelajah
+              </div>
+              <div className="link-list font-sans-paragraph font-medium text-base leading-6 text-neutral-500 flex flex-col gap-[4px]">
                 <Link href="#" className="">
                   Tentang Degamon
                 </Link>
@@ -28,16 +36,20 @@ export default function Footer() {
                 </Link>
               </div>
             </div>
-            <div className="direct-link-wrapper">
-              <div className="link-title">Fitur</div>
-              <div className="link-list">
+            <div className="direct-link-wrapper flex flex-col gap-[10px]">
+              <div className="link-title font-sans-paragraph font-medium text-base leading-6 text-white">
+                Fitur
+              </div>
+              <div className="link-list font-sans-paragraph font-medium text-base leading-6 text-neutral-500 flex flex-col gap-[4px]">
                 <Link href="#">Degalog</Link>
                 <Link href="#">Kuis</Link>
               </div>
             </div>
-            <div className="direct-link-wrapper">
-              <div className="link-title">Bantuan</div>
-              <div className="link-list">
+            <div className="direct-link-wrapper flex flex-col gap-[10px]">
+              <div className="link-title font-sans-paragraph font-medium text-base leading-6 text-white">
+                Bantuan
+              </div>
+              <div className="link-list font-sans-paragraph font-medium text-base leading-6 text-neutral-500 flex flex-col gap-[4px]">
                 <Link href="#">FAQ</Link>
                 <Link href="#">Hubungi Kami</Link>
                 <Link href="#">Panduan Pengguna</Link>
@@ -48,22 +60,31 @@ export default function Footer() {
             </div>
           </div>
         </div>
-        <div className="footer-bottom-section">
-          <div className="copyright-section"></div>
-          <div className="legal-section">
+        <div className="footer-bottom-section flex justify-between items-end px-[40px] py-[20px]">
+          <div className="copyright-section font-sans-paragraph font-medium text-xs leading-4 text-neutral-500">
+            <div>
+              &copy; 2025 Degamon by Desain Grafis Universitas Negeri Surabaya.
+            </div>
+            <div>Seluruh hak cipta dilindungi undang-undang.</div>
+          </div>
+          <div className="legal-section copyright-section font-sans-paragraph font-medium text-xs leading-4 text-neutral-500 flex items-center gap-[10px]">
             <div className="">Syarat &amp; Ketentuan</div>
-            <div className="vertical-bar"></div>
+            <div className="vertical-bar w-[1px] h-[11.5px] rounded-full bg-neutral-700"></div>
             <div className="">Kebijakan Privasi</div>
-            <div className="vertical-bar"></div>
+            <div className="vertical-bar w-[1px] h-[11.5px] rounded-full bg-neutral-700"></div>
             <div className="">Lisensi Aset</div>
-            <div className="vertical-bar"></div>
+            <div className="vertical-bar w-[1px] h-[11.5px] rounded-full bg-neutral-700"></div>
             <div className="">Versi 1.0.0</div>
           </div>
         </div>
-        <button className="on-top-btn absolute hidden">
-          <CaretDoubleUpIcon width={14} height={14} className="text-black" />
-          <div className="">Tap Untuk Kembali</div>
-        </button>
+        <div className="on-top-btn-wrapper absolute bottom-0 -translate-y-0.5 flex justify-center w-full">
+          <button className="on-top-btn flex flex-col items-center cursor-pointer">
+            <CaretDoubleUpIcon width={14} height={14} className="text-black" />
+            <div className="font-sans-paragraph font-medium text-xs leading-4 text-black">
+              Tap Untuk Kembali
+            </div>
+          </button>
+        </div>
       </div>
     </footer>
   );

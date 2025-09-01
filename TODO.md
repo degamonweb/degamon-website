@@ -22,6 +22,11 @@
 ## 1 September 2025 - Tanggal Selanjutnya
 
 - Selesaikan section cta cards (done)
-- Selesaikan footer (on going)
+- Selesaikan footer (done)
 - Benahi FIXME
 - Benahi jarak antar-section
+- Tambahkan realtime stats section
+
+## Tanggal Selanjutnya
+
+- Cari alternatif dari objectFit dan objectPosition props untuk <Image />
