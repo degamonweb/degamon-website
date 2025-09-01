@@ -19,8 +19,9 @@
 - Selesaikan section popular collections (done)
 - Selesaikan section news (done)
 
-## Tanggal Selanjutnya
+## 1 September 2025 - Tanggal Selanjutnya
 
-- Selesaikan section cta cards
-- Selesaikan footer
+- Selesaikan section cta cards (done)
+- Selesaikan footer (on going)
 - Benahi FIXME
+- Benahi jarak antar-section
