@@ -104,7 +104,45 @@ export default function Hero() {
           </div>
         </div>
       </div>
-      <div className="realtime-stats-section container mx-auto h-[140px]"></div>
+      <div className="realtime-stats-section container mx-auto flex justify-center items-center h-[140px]">
+        <div className="data-overview flex items-center gap-[50px]">
+          <div className="stats-item flex flex-col items-center gap-[2px]">
+            <div className="font-sans-headline font-bold text-5xl leading-9 text-center text-red-500">
+              200+
+            </div>
+            <div className="font-sans-paragraph font-normal text-sm leading-5 text-center text-neutral-500">
+              Pengunjung
+            </div>
+          </div>
+          <div className="vertical-bar w-[1px] h-[50px] rounded-full bg-neutral-200"></div>
+          <div className="stats-item flex flex-col items-center gap-[2px]">
+            <div className="font-sans-headline font-bold text-5xl leading-9 text-center text-red-500">
+              200
+            </div>
+            <div className="font-sans-paragraph font-normal text-sm leading-5 text-center text-neutral-500">
+              Ilustrator
+            </div>
+          </div>
+          <div className="vertical-bar w-[1px] h-[50px] rounded-full bg-neutral-200"></div>
+          <div className="stats-item flex flex-col items-center gap-[2px]">
+            <div className="font-sans-headline font-bold text-5xl leading-9 text-center text-red-500">
+              200
+            </div>
+            <div className="font-sans-paragraph font-normal text-sm leading-5 text-center text-neutral-500">
+              Monster
+            </div>
+          </div>
+          <div className="vertical-bar w-[1px] h-[50px] rounded-full bg-neutral-200"></div>
+          <div className="stats-item flex flex-col items-center gap-[2px]">
+            <div className="font-sans-headline font-bold text-5xl leading-9 text-center text-red-500">
+              200
+            </div>
+            <div className="font-sans-paragraph font-normal text-sm leading-5 text-center text-neutral-500">
+              Koleksi
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

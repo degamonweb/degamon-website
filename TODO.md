@@ -24,9 +24,10 @@
 - Selesaikan section cta cards (done)
 - Selesaikan footer (done)
 - Benahi jarak antar-section (done)
+- Tambahkan realtime stats section (done)
 - Benahi FIXME
-- Tambahkan realtime stats section
 
-## Tanggal Selanjutnya
+## Tanggal Seterusnya
 
 - Cari alternatif dari objectFit dan objectPosition props untuk <Image />
+- Desain halaman home menjadi responsif
