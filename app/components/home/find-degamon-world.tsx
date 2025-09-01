@@ -3,7 +3,7 @@ import DegamonWorldCards from "./degamon-world-cards";
 
 export default function FindDegamonWorld() {
   return (
-    <section className="find-degamon-world-section bg-neutral-50 py-[50px] flex flex-col gap-[50px]">
+    <section className="find-degamon-world-section bg-neutral-50 pt-[50px] flex flex-col gap-[50px]">
       {/* Bagian Running Text Merah di Atas */}
       <div className="running-text-section bg-red-500 text-white overflow-hidden whitespace-nowrap relative py-[20px]">
         <div className="animate-marquee flex items-center gap-[30px]">

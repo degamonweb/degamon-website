@@ -11,7 +11,7 @@ import PopularCollectionsCards from "./popular-collections-cards";
 
 export default function PopularCollections() {
   return (
-    <section className="popular-collections-section bg-neutral-50 py-[50px] flex flex-col gap-[50px]">
+    <section className="popular-collections-section bg-neutral-50 pt-[50px] flex flex-col gap-[50px]">
       {/* Bagian Running Text di Atas */}
       <div className="running-text-section bg-blue-500 text-white overflow-hidden whitespace-nowrap relative py-[20px]">
         <div className="animate-marquee flex items-center gap-[30px]">

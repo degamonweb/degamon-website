@@ -9,7 +9,7 @@ import PopularDegamonCards from "./popular-degamon-cards";
 
 export default function PopularDegamon() {
   return (
-    <section className="popular-degamon-section bg-neutral-50 py-[50px] flex flex-col gap-[50px]">
+    <section className="popular-degamon-section bg-neutral-50 pt-[50px] flex flex-col gap-[50px]">
       {/* Teks Berjalan Biru */}
       <div className="running-text-section bg-blue-500 text-white overflow-hidden whitespace-nowrap relative py-[20px]">
         <div className="animate-marquee flex items-center gap-[30px]">

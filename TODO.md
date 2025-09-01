@@ -23,8 +23,8 @@
 
 - Selesaikan section cta cards (done)
 - Selesaikan footer (done)
+- Benahi jarak antar-section (done)
 - Benahi FIXME
-- Benahi jarak antar-section
 - Tambahkan realtime stats section
 
 ## Tanggal Selanjutnya

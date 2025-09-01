@@ -1,6 +1,6 @@
 export default function CTACards() {
   return (
-    <section className="cta-cards-section bg-neutral-50 py-[50px]">
+    <section className="cta-cards-section bg-neutral-50 pt-[50px]">
       <div className="cta-cards-grid grid grid-cols-4 gap-[20px] py-[20px]">
         <div className="cta-card h-[216px] cta-card-empty bg-neutral-200 rounded-[16px] rounded-l-none"></div>
         <div className="cta-card h-[216px] rounded-[16px] px-[20px] bg-black flex flex-col items-center justify-center gap-[20px]">

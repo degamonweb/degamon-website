@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="footer p-[40px] pt-0">
+    <footer className="footer p-[40px] pt-[30px]">
       <div
         className="footer-contents-wrapper container mx-auto relative flex flex-col gap-[100px] pt-[52px] bg-[url(/assets/bg-footer.png)] bg-no-repeat"
         style={{ backgroundSize: "100% 100%" }}>
