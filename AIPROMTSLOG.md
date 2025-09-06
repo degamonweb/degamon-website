@@ -320,8 +320,7 @@ export default function PopularDegamonCards() {
         {monsters.map((monster) => (
           <div
             key={monster.id}
-            // FIXME: Perbaiki shadow
-            className="monster-card bg-white rounded-[16px] shadow-xl overflow-hidden flex flex-col group p-[20px] gap-[20px]">
+            className="monster-card bg-white rounded-[16px] shadow-card overflow-hidden flex flex-col group p-[20px] gap-[20px]">
             <div className="monster-card-image relative bg-neutral-100 aspect-square w-full">
               <Image
                 src="/assets/lumery1.png"

@@ -26,9 +26,7 @@ Kami masih terus mengembangkan fitur-fitur menarik lainnya, termasuk arena perte
                   src="/assets/degamon-bg-red.png"
                   alt=""
                   fill
-                  objectFit="cover"
-                  objectPosition="center"
-                  className="rounded-[8px] shrink-0"
+                  className="image-cover image-center rounded-[8px] shrink-0"
                 />
               </div>
               <div className="card-details flex flex-col gap-[20px] overflow-hidden">
@@ -53,9 +51,7 @@ Kami masih terus mengembangkan fitur-fitur menarik lainnya, termasuk arena perte
                         src="/assets/degamon-profile-avatar.png"
                         alt=""
                         fill
-                        objectFit="cover"
-                        objectPosition="center"
-                        className="rounded-full"
+                        className="image-cover image-center rounded-full"
                       />
                     </div>
                     <div className="card-details-author-name font-sans-paragraph font-medium text-xs leading-4 text-neutral-500">

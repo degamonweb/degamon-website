@@ -54,7 +54,6 @@ export default function Hero() {
               <div className="title-text-wrapper flex flex-col gap-[10px]">
                 <div className="flex justify-center">
                   <h1 className="w-full max-w-[1020px] text-center font-sans-headline text-[72px] leading-16 text-red-500 drop-shadow-lg">
-                    {/* FIXME: Font Baloo tidak mirip seperti pada desain UI */}
                     DEGAMON TELAH RILIS!
                   </h1>
                 </div>

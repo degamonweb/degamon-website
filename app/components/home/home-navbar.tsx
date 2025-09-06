@@ -29,18 +29,17 @@ export default function HomeNavbar() {
             <NoteIcon width={18} height={18} />
           </button>
         </div>
-        {/* FIXME: Tombol lebih tinggi dari lainnya */}
         <button className="lang-btn text-red-500 bg-white p-[10px] gap-[10px] rounded-[6px] flex items-center">
           <span className="globe-text-wrapper flex items-center gap-[6px]">
             <GlobeHemisphereWestIcon width={18} height={18} />
-            <span className="font-sans-paragraph font-semibold text-sm leading-5">
+            <span className="font-sans-paragraph font-semibold text-sm leading-3">
               ID
             </span>
           </span>
           <CaretDownIcon width={14} height={14} weight="fill" />
         </button>
         <button className="explore-btn text-red-500 bg-white p-[10px] rounded-[6px] gap-[10px] flex items-center">
-          <span className="font-sans-paragraph font-medium text-sm leading-5">
+          <span className="font-sans-paragraph font-medium text-sm leading-[18px]">
             Mulai Jelajah
           </span>
           <CaretRightIcon width={14} height={14} weight="bold" />

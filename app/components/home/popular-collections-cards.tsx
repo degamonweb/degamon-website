@@ -25,7 +25,7 @@ export default function PopularCollectionsCards() {
           .map((_, i) => (
             <div
               key={i}
-              className="collection-card flex flex-col gap-[20px] p-[20px] rounded-[16px] bg-white drop-shadow-xl">
+              className="collection-card flex flex-col gap-[20px] p-[20px] rounded-[16px] bg-white shadow-card">
               <div className="collection-card-top flex justify-between">
                 {/* Profile */}
                 <div className="profile items-center flex gap-[10px]">
@@ -61,9 +61,7 @@ export default function PopularCollectionsCards() {
                     src="/assets/collection-card1.png"
                     alt=""
                     fill
-                    objectFit="cover"
-                    objectPosition="center"
-                    className="rounded-[12px]"
+                    className="image-cover image-center rounded-[12px]"
                   />
                 </div>
                 <div className="grid grid-rows-2 gap-[10px]">
@@ -73,9 +71,7 @@ export default function PopularCollectionsCards() {
                         src="/assets/collection-card2.png"
                         alt=""
                         fill
-                        objectFit="cover"
-                        objectPosition="center"
-                        className="rounded-[12px]"
+                        className="image-cover image-center rounded-[12px]"
                       />
                     </div>
                     <div className="relative h-full">
@@ -83,9 +79,7 @@ export default function PopularCollectionsCards() {
                         src="/assets/collection-card3.png"
                         alt=""
                         fill
-                        objectFit="cover"
-                        objectPosition="center"
-                        className="rounded-[12px]"
+                        className="image-cover image-center rounded-[12px]"
                       />
                     </div>
                   </div>
@@ -94,9 +88,7 @@ export default function PopularCollectionsCards() {
                       src="/assets/collection-card4.png"
                       alt=""
                       fill
-                      objectFit="cover"
-                      objectPosition="center"
-                      className="rounded-[12px]"
+                      className="image-cover image-center rounded-[12px]"
                     />
                   </div>
                 </div>

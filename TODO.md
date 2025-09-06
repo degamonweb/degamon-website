@@ -19,15 +19,18 @@
 - Selesaikan section popular collections (done)
 - Selesaikan section news (done)
 
-## 1 September 2025 - Tanggal Selanjutnya
+## 1 September 2025 dan 6 September 2025
 
 - Selesaikan section cta cards (done)
 - Selesaikan footer (done)
 - Benahi jarak antar-section (done)
 - Tambahkan realtime stats section (done)
-- Benahi FIXME
+- Benahi FIXME batch 1 (done)
 
-## Tanggal Seterusnya
+## 6 September 2025
 
-- Cari alternatif dari objectFit dan objectPosition props untuk <Image />
+- Cari alternatif dari objectFit dan objectPosition props untuk <Image /> (done)
+- Tambahkan size props pada <Image /> (done)
+- Tambahkan gradasi pada body (hilangkan warna background pada semua section dulu)
 - Desain halaman home menjadi responsif
+- Kerjakan TODO

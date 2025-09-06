@@ -479,6 +479,9 @@
   --inset-shadow-xs: inset 0px 1px 1px 0 rgba(0, 0, 0, 0.05000000074505806);
   --inset-shadow-sm: inset 0px 2px 4px 0 rgba(0, 0, 0, 0.05000000074505806);
 
+  /* Custom Shadows */
+  --shadow-card: 0px 0px 16px 0px rgba(0, 0, 0, 0.05);
+
   /* Shadcn UI */
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -634,6 +637,14 @@
       rgba(164, 199, 255, 0.3) 10%,
       rgba(248, 249, 250, 0.03) 50%
     );
+  }
+
+  .image-cover {
+    object-fit: cover;
+  }
+
+  .image-center {
+    object-position: center;
   }
 
   /* TODO: Tambah gradasi lainnya pada body tag */

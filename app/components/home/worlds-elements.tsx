@@ -1,5 +1,4 @@
 "use client";
-// TODO: Ubah menjadi server component
 
 import type { WorldsElementType } from "@/app/types";
 import {
@@ -129,46 +128,36 @@ const worldsElements: WorldsElementType[] = [
 export default function WorldsElements() {
   return (
     <div className="worlds-elements-grid grid grid-cols-3 gap-[20px] max-w-[1100px]">
-      {worldsElements.map(
-        (
-          {
-            name,
-            description,
-            bgClassName,
-            borderClassName,
-            textLabelClassName,
-            icon: Icon,
-          },
-          i
-        ) => {
-          if (!name) {
-            return <div key={i} />;
-          }
-          return (
-            <div
-              key={name}
-              className={`worlds-element-card flex flex-col gap-[10px] p-[20px] rounded-[12px] ${bgClassName} border-[1px] ${borderClassName}`}>
-              {/* Label */}
-              <div
-                className={`worlds-element-label w-fit flex items-center gap-[5px] p-[10px] rounded-[6px] ${bgClassName} border-[1px] ${borderClassName}`}>
-                <Icon
-                  width={16}
-                  height={16}
-                  className={`${textLabelClassName}`}
-                />
-                <span
-                  className={`font-sans-paragraph text-xs leading-4 ${textLabelClassName}`}>
-                  {name}
-                </span>
-              </div>
-              {/* Description */}
-              <div className="worlds-element-description font-sans-paragraph font-normal text-sm leading-5 text-neutral-500">
-                {description}
-              </div>
-            </div>
-          );
+      {worldsElements.map((el, i) => {
+        if (!el.name) {
+          return <div key={i} />;
         }
-      )}
+
+        const Icon = el.icon;
+        return (
+          <div
+            key={el.name}
+            className={`worlds-element-card flex flex-col gap-[10px] p-[20px] rounded-[12px] border-[1px] ${el.bgClassName} ${el.borderClassName}`}>
+            {/* Label */}
+            <div
+              className={`worlds-element-label w-fit flex items-center gap-[5px] p-[10px] rounded-[6px] border-[1px] ${el.bgClassName} ${el.borderClassName}`}>
+              <Icon
+                width={16}
+                height={16}
+                className={`${el.textLabelClassName}`}
+              />
+              <span
+                className={`font-sans-paragraph text-xs leading-4 ${el.textLabelClassName}`}>
+                {el.name}
+              </span>
+            </div>
+            {/* Description */}
+            <div className="worlds-element-description font-sans-paragraph font-normal text-sm leading-5 text-neutral-500">
+              {el.description}
+            </div>
+          </div>
+        );
+      })}
     </div>
   );
 }

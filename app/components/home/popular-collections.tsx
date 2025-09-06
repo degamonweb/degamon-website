@@ -46,6 +46,7 @@ export default function PopularCollections() {
               Lihat selengkapnya
             </div>
           </div>
+          {/* TODO: Buat swiper */}
           <PopularCollectionsCards />
           <div className="pagination-wrapper flex justify-center">
             <HomePagination colorTheme="blue" />
@@ -67,6 +68,7 @@ export default function PopularCollections() {
               Lihat selengkapnya
             </div>
           </div>
+          {/* TODO: Buat swiper */}
           <PopularCollectionsCards />
           <div className="pagination-wrapper flex justify-center">
             <HomePagination colorTheme="blue" />

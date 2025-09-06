@@ -30,13 +30,13 @@ export default function PopularDegamonCards() {
         {monsters.map((monster) => (
           <div
             key={monster.id}
-            // FIXME: Perbaiki shadow
-            className="monster-card bg-white rounded-[16px] overflow-hidden flex flex-col group p-[16px] gap-[16px] border border-neutral-200 shadow-md hover:shadow-lg transition-shadow duration-300">
+            className="monster-card bg-white rounded-[16px] overflow-hidden flex flex-col group p-[16px] gap-[16px] shadow-card">
             <div className="monster-card-image relative bg-neutral-100 aspect-square w-full rounded-[12px] overflow-hidden">
               <Image
                 src="/assets/lumery2.png"
                 alt={monster.name}
                 fill
+                sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover"
               />
               <div className="absolute top-[12px] right-[12px] flex items-start">

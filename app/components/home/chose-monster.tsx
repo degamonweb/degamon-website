@@ -29,6 +29,7 @@ export default function ChoseMonster() {
         <div className="content-section px-[40px]">
           <div className="content-subsection container mx-auto flex flex-col gap-[40px]">
             <ChoseYourMonster />
+            {/* TODO: Buat swiper 2 baris */}
             <MonsterCardsWrapper />
             <div className="pagination-wrapper flex justify-center">
               <HomePagination />

@@ -44,6 +44,7 @@ export default function PopularDegamon() {
               Lihat selengkapnya
             </div>
           </div>
+          {/* TODO: Buat swiper */}
           <PopularDegamonCards />
           <div className="pagination-wrapper flex justify-center">
             <HomePagination colorTheme="blue" />
@@ -65,6 +66,7 @@ export default function PopularDegamon() {
               Lihat selengkapnya
             </div>
           </div>
+          {/* TODO: Buat swiper */}
           <PopularDegamonCards />
           <div className="pagination-wrapper flex justify-center">
             <HomePagination colorTheme="blue" />
