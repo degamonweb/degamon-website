@@ -11,7 +11,7 @@ import CTACards from "./components/home/cta-cards";
 
 export default function Home() {
   return (
-    <div>
+    <div className="home-main-container">
       <Hero />
       <Overview />
       <ChoseMonster />

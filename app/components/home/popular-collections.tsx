@@ -11,7 +11,7 @@ import PopularCollectionsCards from "./popular-collections-cards";
 
 export default function PopularCollections() {
   return (
-    <section className="popular-collections-section bg-neutral-50 pt-[50px] flex flex-col gap-[50px]">
+    <section className="popular-collections-section pt-[50px] flex flex-col gap-[50px]">
       {/* Bagian Running Text di Atas */}
       <div className="running-text-section bg-blue-500 text-white overflow-hidden whitespace-nowrap relative py-[20px]">
         <div className="animate-marquee flex items-center gap-[30px]">
@@ -32,7 +32,7 @@ export default function PopularCollections() {
       {/* Konten Utama */}
       <div className="content-section flex flex-col gap-[40px]">
         {/* Section: Musim Ini */}
-        <div className="content-wrapper container mx-auto bg-white flex flex-col gap-[40px]">
+        <div className="content-wrapper container mx-auto flex flex-col gap-[40px]">
           <div className="content-top-section flex justify-between items-center p-[30px] rounded-[12px] bg-white border border-neutral-300">
             <div className="content-title-wrapper flex items-center gap-[10px]">
               <div className="icon-wrapper bg-blue-500 text-white rounded-[4px] p-[6px] w-[30px] h-[30px] flex justify-center items-center">
@@ -54,7 +54,7 @@ export default function PopularCollections() {
         </div>
 
         {/* Section: Bulan Ini */}
-        <div className="content-wrapper container mx-auto bg-white rounded-[16px] flex flex-col gap-[40px]">
+        <div className="content-wrapper container mx-auto rounded-[16px] flex flex-col gap-[40px]">
           <div className="content-top-section flex justify-between items-center p-[30px] rounded-[12px] bg-white border border-neutral-300">
             <div className="content-title-wrapper flex items-center gap-[10px]">
               <div className="icon-wrapper bg-blue-500 text-white rounded-[4px] p-[6px] w-[30px] h-[30px] flex justify-center items-center">

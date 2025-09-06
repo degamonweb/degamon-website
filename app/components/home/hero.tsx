@@ -34,7 +34,7 @@ export default function Hero() {
           </div>
         </div> */}
         <div
-          className="home-section relative w-full flex flex-col gap-[10px] bg-[url(/assets/home/bg-hero.png)] bg-no-repeat rounded-xl rounded-bl-none rounded-br-none z-10"
+          className="home-section relative w-full flex flex-col gap-[10px] bg-[url(/assets/home/bg-hero-transparent.png)] bg-no-repeat rounded-xl rounded-bl-none rounded-br-none z-10"
           style={{ backgroundSize: "100% 100%" }}>
           <div className="absolute flex justify-center w-full">
             <div

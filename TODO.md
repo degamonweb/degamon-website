@@ -31,6 +31,10 @@
 
 - Cari alternatif dari objectFit dan objectPosition props untuk <Image /> (done)
 - Tambahkan size props pada <Image /> (done)
-- Tambahkan gradasi pada body (hilangkan warna background pada semua section dulu)
-- Desain halaman home menjadi responsif
+- Tambahkan gradasi pada container utama home (hilangkan warna background pada semua section dulu) (done)
+
+## Tanggal Selanjutnya
+
+- (Figma) Salin desain terbaru
 - Kerjakan TODO
+- Desain halaman home menjadi responsif

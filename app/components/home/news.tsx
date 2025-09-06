@@ -4,7 +4,7 @@ import NewsCards from "./news-cards";
 
 export default function News() {
   return (
-    <section className="news-section bg-neutral-50 pt-[50px] flex flex-col gap-[50px]">
+    <section className="news-section flex flex-col pt-[50px] gap-[50px]">
       {/* Bagian Running Text di Atas */}
       <div className="running-text-section bg-blue-500 text-white overflow-hidden whitespace-nowrap relative py-[20px]">
         <div className="animate-marquee flex items-center gap-[30px]">
