@@ -1,5 +1,6 @@
 import { PawPrintIcon, PuzzlePieceIcon } from "@phosphor-icons/react/dist/ssr";
 import WorldsElements from "./worlds-elements";
+import OverviewCardsSwiper from "./overview-cards-swiper";
 
 export default function Overview() {
   return (
@@ -27,9 +28,10 @@ export default function Overview() {
               </div>
             </div>
             {/* TODO: Buat swiper menjadi berfungsi */}
-            <div
+            {/* <div
               className="w-full h-[472px] bg-[url(/assets/home/card-swiper-demo.png)] bg-no-repeat"
-              style={{ backgroundSize: "100% 100%" }}></div>
+              style={{ backgroundSize: "100% 100%" }}></div> */}
+            <OverviewCardsSwiper />
           </div>
           <div className="overview-element-section flex flex-col items-center gap-[40px]">
             <div className="title-container flex flex-col gap-[20px]">

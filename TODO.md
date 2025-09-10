@@ -35,6 +35,13 @@
 
 ## Tanggal Selanjutnya
 
-- (Figma) Salin desain terbaru
+- (Figma) Salin desain terbaru (done)
+- Tambah swiper:
+
+  1. Overview
+  2. Pilih monster andalamu
+  3. Degamon terpopuler x2
+  4. Koleksi terpopuler x2
+
 - Kerjakan TODO
 - Desain halaman home menjadi responsif
