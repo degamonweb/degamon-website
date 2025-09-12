@@ -8,6 +8,7 @@ import "swiper/css/effect-coverflow";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
 
+// TODO: Pindahkan lokasi gambar
 import cardImage from "./koalidra-card.png";
 import Image from "next/image";
 
@@ -20,11 +21,13 @@ export default function OverviewCardsSwiper() {
         centeredSlides={true}
         slidesPerView={3}
         initialSlide={7}
+        spaceBetween={50}
         coverflowEffect={{
           rotate: 0,
-          stretch: -20,
-          depth: 100,
-          modifier: 2.5,
+          stretch: 0,
+          depth: 200,
+          modifier: 1,
+          slideShadows: false,
         }}
         pagination={{
           el: ".swiper-pagination",
@@ -39,8 +42,8 @@ export default function OverviewCardsSwiper() {
           .map((_, i) => (
             <SwiperSlide
               key={i}
-              className="bg-red-200 flex items-center justify-center text-white text-xl font-bold rounded-2xl">
-              <Image src={cardImage} alt="" className="mx-auto w-full h-auto" />
+              className="flex items-center justify-center rounded-2xl">
+              <Image src={cardImage} alt="" className="w-full h-auto" />
             </SwiperSlide>
           ))}
 
