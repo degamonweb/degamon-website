@@ -11,8 +11,6 @@ import {
   LightningIcon,
   MoonStarsIcon,
   MountainsIcon,
-  SmileyIcon,
-  WarningCircleIcon,
 } from "@phosphor-icons/react";
 
 const worldsElements: WorldsElementType[] = [
@@ -96,32 +94,6 @@ const worldsElements: WorldsElementType[] = [
     borderClassName: "border-psychicElement-color",
     textLabelClassName: "text-psychicElement-color",
     icon: EyeIcon,
-  },
-  {
-    name: "Lucu",
-    description:
-      "Di balik gayanya yang konyol, elemen lucu sering mengejutkan lawan dengan gerakan tak terduga dan taktis.",
-    bgClassName: "bg-funnyElementLabel-bgColorTrasnparent/30",
-    borderClassName: "border-funnyElement-color",
-    textLabelClassName: "text-funnyElement-color",
-    icon: SmileyIcon,
-  },
-  {
-    name: "",
-    description: "",
-    bgClassName: "",
-    borderClassName: "",
-    textLabelClassName: "",
-    icon: SmileyIcon,
-  },
-  {
-    name: "Berbahaya",
-    description:
-      "Elemen liar yang sulit dikendalikan. Penuh risiko tapi menyimpan kekuatan yang sangat destruktif jika digunakan dengan tepat.",
-    bgClassName: "bg-dangerousElementLabel-bgColorTrasnparent/30",
-    borderClassName: "border-dangerousElement-color",
-    textLabelClassName: "text-dangerousElement-color",
-    icon: WarningCircleIcon,
   },
 ];
 

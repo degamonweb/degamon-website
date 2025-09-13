@@ -22,10 +22,10 @@ const monsters = [
   { id: 2, name: "Lumery", label: "Baru" },
   { id: 3, name: "Lumery", label: "Baru" },
   { id: 4, name: "Lumery", label: null },
-  { id: 5, name: "Lumery", label: null },
-  { id: 6, name: "Lumery", label: null },
-  { id: 7, name: "Lumery", label: null },
-  { id: 8, name: "Lumery", label: null },
+  // { id: 5, name: "Lumery", label: null },
+  // { id: 6, name: "Lumery", label: null },
+  // { id: 7, name: "Lumery", label: null },
+  // { id: 8, name: "Lumery", label: null },
 ];
 
 export default function MonsterCardsWrapper() {

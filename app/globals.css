@@ -726,25 +726,25 @@
 
   /* Swiper slide */
   /* Paling pinggir */
-  .swiper-slide {
+  .overview-cards-swiper .swiper-slide {
     transition: all 0.3s ease;
     filter: blur(8px) saturate(25%);
   }
 
   /* Sebelah kirinya tengah */
-  .swiper-slide-prev {
+  .overview-cards-swiper .swiper-slide-prev {
     transition: all 0.3s ease;
     filter: blur(4px) saturate(50%);
   }
 
   /* Sebelah kanannya tengah */
-  .swiper-slide-next {
+  .overview-cards-swiper .swiper-slide-next {
     transition: all 0.3s ease;
     filter: blur(4px) saturate(50%);
   }
 
   /* Tengah */
-  .swiper-slide-active {
+  .overview-cards-swiper .swiper-slide-active {
     transition: all 0.3s ease;
     filter: blur(0) saturate(100%);
   }

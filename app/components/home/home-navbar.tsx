@@ -38,7 +38,7 @@ export default function HomeNavbar() {
           </span>
           <CaretDownIcon width={14} height={14} weight="fill" />
         </button>
-        <button className="explore-btn text-red-500 bg-white p-[10px] rounded-[6px] gap-[10px] flex items-center">
+        <button className="explore-btn text-red-500 bg-white p-[10px] pl-5 rounded-[6px] gap-[10px] flex items-center">
           <span className="font-sans-paragraph font-medium text-sm leading-[18px]">
             Mulai Jelajah
           </span>

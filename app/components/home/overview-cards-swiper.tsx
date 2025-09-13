@@ -1,15 +1,13 @@
 "use client";
 
 import { Swiper, SwiperSlide } from "swiper/react";
-import { EffectCoverflow, Pagination, Navigation } from "swiper/modules";
+import { EffectCoverflow, Pagination } from "swiper/modules";
 
 import "swiper/css";
 import "swiper/css/effect-coverflow";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
 
-// TODO: Pindahkan lokasi gambar
-import cardImage from "./koalidra-card.png";
 import Image from "next/image";
 
 export default function OverviewCardsSwiper() {
@@ -36,14 +34,20 @@ export default function OverviewCardsSwiper() {
           dynamicMainBullets: 1,
         }}
         modules={[EffectCoverflow, Pagination]}
-        className="swiper_container">
+        className="swiper_container overview-cards-swiper">
         {Array(15)
           .fill(null)
           .map((_, i) => (
             <SwiperSlide
               key={i}
               className="flex items-center justify-center rounded-2xl">
-              <Image src={cardImage} alt="" className="w-full h-auto" />
+              <Image
+                src={"/assets/koalidra-card.png"}
+                width={300}
+                height={300}
+                alt=""
+                className="w-full h-auto"
+              />
             </SwiperSlide>
           ))}
 

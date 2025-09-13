@@ -33,12 +33,13 @@
 - Tambahkan size props pada <Image /> (done)
 - Tambahkan gradasi pada container utama home (hilangkan warna background pada semua section dulu) (done)
 
-## Tanggal Selanjutnya
+## 11 September 2025 - Tanggal Selanjutnya
 
 - (Figma) Salin desain terbaru (done)
+- Menghapus / mengomentari hal-hal yang belum waktunya ditampilkan
 - Tambah swiper:
 
-  1. Overview
+  1. Overview (done)
   2. Pilih monster andalamu
   3. Degamon terpopuler x2
   4. Koleksi terpopuler x2
