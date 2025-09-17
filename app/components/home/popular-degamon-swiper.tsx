@@ -11,8 +11,6 @@ import Image from "next/image";
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
-  DropIcon,
-  FireIcon,
   HeartIcon,
   LeafIcon,
   LightningIcon,

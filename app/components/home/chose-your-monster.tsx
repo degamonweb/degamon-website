@@ -3,7 +3,6 @@
 
 import {
   CaretDownIcon,
-  PlusCircleIcon,
   FunnelSimpleIcon,
   DiamondsFourIcon,
   ChartDonutIcon,

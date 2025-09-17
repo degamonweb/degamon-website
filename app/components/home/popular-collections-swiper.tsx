@@ -11,11 +11,8 @@ import Image from "next/image";
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
-  DropIcon,
-  FireIcon,
   HeartIcon,
   LeafIcon,
-  LightningIcon,
 } from "@phosphor-icons/react";
 import { useState } from "react";
 import type { Swiper as TSwiper } from "swiper";

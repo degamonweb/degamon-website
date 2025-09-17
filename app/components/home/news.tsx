@@ -1,5 +1,4 @@
 import { StarFourIcon } from "@phosphor-icons/react/dist/ssr";
-import DegamonWorldCards from "./degamon-world-cards";
 import NewsCards from "./news-cards";
 
 export default function News() {

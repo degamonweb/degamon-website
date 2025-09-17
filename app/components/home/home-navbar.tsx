@@ -7,7 +7,6 @@ import {
   GlobeHemisphereWestIcon,
   MoonIcon,
   NoteIcon,
-  NotificationIcon,
 } from "@phosphor-icons/react";
 import HamburgerBtn from "../hamburger-btn";
 

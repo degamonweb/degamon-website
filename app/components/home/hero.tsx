@@ -1,4 +1,3 @@
-import Image from "next/image";
 import HomeNavbar from "./home-navbar";
 import {
   BellSimpleIcon,

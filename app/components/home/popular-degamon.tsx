@@ -4,7 +4,6 @@ import {
   RocketLaunchIcon,
   StarFourIcon,
 } from "@phosphor-icons/react/dist/ssr";
-import HomePagination from "./home-pagination";
 import PopularDegamonSwiper from "./popular-degamon-swiper";
 // import PopularDegamonCards from "./popular-degamon-cards";
 
