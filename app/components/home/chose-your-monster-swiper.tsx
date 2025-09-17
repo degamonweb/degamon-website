@@ -19,48 +19,39 @@ import {
 } from "@phosphor-icons/react";
 import { useState } from "react";
 import type { Swiper as TSwiper } from "swiper";
+import { arrayToTwoRows } from "@/lib/arrays";
 
 // Data monster tiruan untuk demonstrasi
 const monsters = [
-  {
-    top: { id: 1, name: "Lumery", label: "Segera Hadir" },
-    bottom: { id: 2, name: "Lumery", label: "Baru" },
-  },
-  {
-    top: { id: 3, name: "Lumery", label: "Baru" },
-    bottom: { id: 4, name: "Lumery", label: null },
-  },
-  {
-    top: { id: 5, name: "Lumery", label: null },
-    bottom: { id: 6, name: "Lumery", label: null },
-  },
-  {
-    top: { id: 7, name: "Lumery", label: null },
-    bottom: { id: 8, name: "Lumery", label: null },
-  },
-  {
-    top: { id: 9, name: "Lumery", label: null },
-    bottom: { id: 10, name: "Lumery", label: null },
-  },
-  {
-    top: { id: 11, name: "Lumery", label: null },
-    bottom: { id: 12, name: "Lumery", label: null },
-  },
-  {
-    top: { id: 13, name: "Lumery", label: null },
-    bottom: { id: 14, name: "Lumery", label: null },
-  },
-  {
-    top: { id: 15, name: "Lumery", label: null },
-    bottom: { id: 16, name: "Lumery", label: null },
-  },
+  { id: 1, name: "Lumery", label: "Segera Hadir" },
+  { id: 2, name: "Lumery", label: "Baru" },
+  { id: 3, name: "Lumery", label: "Baru" },
+  { id: 4, name: "Lumery", label: null },
+  { id: 5, name: "Lumery", label: null },
+  { id: 6, name: "Lumery", label: null },
+  { id: 7, name: "Lumery", label: null },
+  { id: 8, name: "Lumery", label: null },
+  { id: 9, name: "Lumery", label: null },
+  { id: 10, name: "Lumery", label: null },
+  { id: 11, name: "Lumery", label: null },
+  { id: 12, name: "Lumery", label: null },
+  { id: 13, name: "Lumery", label: null },
+  { id: 14, name: "Lumery", label: null },
+  { id: 15, name: "Lumery", label: null },
+  { id: 16, name: "Lumery", label: null },
 ];
 
 export default function ChoseYourMonsterSwiper() {
-  const [swiperInstance, setSwiperInstance]: [any, any] = useState(null);
+  const [swiperInstance, setSwiperInstance] = useState<TSwiper | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+
+  const monstersTwoRows = arrayToTwoRows(monsters);
   const slidesPerView = 4;
-  const maxActiveIndex = monsters.length - slidesPerView;
+  const maxActiveIndex = monstersTwoRows.length - slidesPerView;
+
+  const handleSwiperDidLoad = (swiper: TSwiper) => {
+    setSwiperInstance(swiper);
+  };
 
   const handleSlideChange = (swiper: TSwiper) => {
     setActiveIndex(swiper.activeIndex);
@@ -85,53 +76,54 @@ export default function ChoseYourMonsterSwiper() {
         grabCursor={true}
         slidesPerView={4}
         spaceBetween={20}
-        onSwiper={setSwiperInstance}
+        onSwiper={handleSwiperDidLoad}
         onSlideChange={handleSlideChange}
         className="swiper_container">
-        {monsters.map((monster, i) => (
-          <SwiperSlide key={i} className="">
+        {monstersTwoRows.map((monster, i) => (
+          <SwiperSlide key={i}>
             <div className="flex flex-col items-center justify-center gap-[20px] rounded-2xl">
               {/* Top Card */}
-              <div
-                key={monster.top.id}
-                className="monster-card bg-white rounded-[16px] shadow-card overflow-hidden flex flex-col group p-[20px] gap-[20px] w-full">
-                <div className="monster-card-image relative bg-neutral-100 aspect-square w-full">
-                  <Image
-                    src="/assets/lumery1.png"
-                    alt={monster.top.name}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover rounded-[12px]"
-                  />
-                  <div className="absolute top-[10px] left-[10px] right-[10px] flex justify-between items-start">
-                    {monster.top.label && (
-                      <div className="monster-card-label font-sans-paragraph bg-red-500 text-white text-[14px] font-medium leading-4 px-[16px] py-[10px] rounded-[8px]">
-                        {monster.top.label}
+              {monster?.top && (
+                <div
+                  key={monster.top.id}
+                  className="monster-card bg-white rounded-[16px] shadow-card overflow-hidden flex flex-col group p-[20px] gap-[20px] w-full">
+                  <div className="monster-card-image relative bg-neutral-100 aspect-square w-full">
+                    <Image
+                      src="/assets/lumery1.png"
+                      alt={monster.top.name}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className="object-cover rounded-[12px]"
+                    />
+                    <div className="absolute top-[10px] left-[10px] right-[10px] flex justify-between items-start">
+                      {monster.top.label && (
+                        <div className="monster-card-label font-sans-paragraph bg-red-500 text-white text-[14px] font-medium leading-4 px-[16px] py-[10px] rounded-[8px]">
+                          {monster.top.label}
+                        </div>
+                      )}
+                      <div className="monster-card-like-btn ml-auto bg-white/10 backdrop-blur-sm border border-neutral-200 rounded-[8px] px-[12px] py-[6px] flex items-center gap-[10px] text-[14px] text-white cursor-pointer">
+                        <HeartIcon width={14} height={14} />
+                        <span className="font-sans-paragraph">100</span>
                       </div>
-                    )}
-                    <div className="monster-card-like-btn ml-auto bg-white/10 backdrop-blur-sm border border-neutral-200 rounded-[8px] px-[12px] py-[6px] flex items-center gap-[10px] text-[14px] text-white cursor-pointer">
-                      <HeartIcon width={14} height={14} />
-                      <span className="font-sans-paragraph">100</span>
                     </div>
                   </div>
-                </div>
-                <div className="monster-card-details p-spacing-4 flex flex-col gap-[16px] flex-grow">
-                  <div className="flex justify-between items-start">
-                    <div className="monster-name font-sans-paragraph text-[24px] leading-8 font-bold text-black">
-                      {monster.top.name}
-                    </div>
-                    <div className="flex gap-[5px]">
-                      {/* <LeafIcon width={16} height={16} weight="fill" />
+                  <div className="monster-card-details p-spacing-4 flex flex-col gap-[16px] flex-grow">
+                    <div className="flex justify-between items-start">
+                      <div className="monster-name font-sans-paragraph text-[24px] leading-8 font-bold text-black">
+                        {monster.top.name}
+                      </div>
+                      <div className="flex gap-[5px]">
+                        {/* <LeafIcon width={16} height={16} weight="fill" />
                     <LightningIcon width={16} height={16} weight="fill" /> */}
-                      <div className="complete-label-element w-6 h-6 rounded-[4px] flex items-center justify-center bg-grassElementLabel-bgColorTrasnparent/30 text-grassElement-color border border-grassElement-color">
-                        <LeafIcon width={16} height={16} />
-                      </div>
-                      <div className="complete-label-element w-6 h-6 rounded-[4px] flex items-center justify-center bg-lightningElementLabel-bgColorTrasnparent/30 text-lightningElement-color border border-lightningElement-color">
-                        <LightningIcon width={16} height={16} />
+                        <div className="complete-label-element w-6 h-6 rounded-[4px] flex items-center justify-center bg-grassElementLabel-bgColorTrasnparent/30 text-grassElement-color border border-grassElement-color">
+                          <LeafIcon width={16} height={16} />
+                        </div>
+                        <div className="complete-label-element w-6 h-6 rounded-[4px] flex items-center justify-center bg-lightningElementLabel-bgColorTrasnparent/30 text-lightningElement-color border border-lightningElement-color">
+                          <LightningIcon width={16} height={16} />
+                        </div>
                       </div>
                     </div>
-                  </div>
-                  {/* <div className="monster-card-stats flex flex-col gap-[10px]">
+                    {/* <div className="monster-card-stats flex flex-col gap-[10px]">
                 <div className="monster-card-stats-title font-sans-paragraph text-xs leading-4 font-medium text-black">
                   Statistik
                 </div>
@@ -155,78 +147,80 @@ export default function ChoseYourMonsterSwiper() {
                   ))}
                 </div>
               </div> */}
-                  <div className="monster-card-weaknesses">
-                    <div className="flex flex-col gap-[10px]">
-                      <div className="monster-card-weaknesses-title font-sans-paragraph text-xs leading-4 font-medium text-black">
-                        Kelemahan
-                      </div>
-                      <div className="flex gap-[10px]">
-                        <div className="worlds-element-label w-fit flex items-center gap-[5px] p-[10px] rounded-[6px] bg-fireElementLabel-bgColorSolid">
-                          <FireIcon
-                            width={16}
-                            height={16}
-                            className="text-fireElement-color"
-                          />
-                          <span className="font-sans-paragraph text-xs leading-4 text-fireElement-color font-medium">
-                            Api
-                          </span>
+                    <div className="monster-card-weaknesses">
+                      <div className="flex flex-col gap-[10px]">
+                        <div className="monster-card-weaknesses-title font-sans-paragraph text-xs leading-4 font-medium text-black">
+                          Kelemahan
                         </div>
-                        <div className="worlds-element-label w-fit flex items-center gap-[5px] p-[10px] rounded-[6px] bg-waterElementLabel-bgColorSolid">
-                          <DropIcon
-                            width={16}
-                            height={16}
-                            className="text-waterElement-color"
-                          />
-                          <span className="font-sans-paragraph text-xs leading-4 text-waterElement-color font-medium">
-                            Air
-                          </span>
+                        <div className="flex gap-[10px]">
+                          <div className="worlds-element-label w-fit flex items-center gap-[5px] p-[10px] rounded-[6px] bg-fireElementLabel-bgColorSolid">
+                            <FireIcon
+                              width={16}
+                              height={16}
+                              className="text-fireElement-color"
+                            />
+                            <span className="font-sans-paragraph text-xs leading-4 text-fireElement-color font-medium">
+                              Api
+                            </span>
+                          </div>
+                          <div className="worlds-element-label w-fit flex items-center gap-[5px] p-[10px] rounded-[6px] bg-waterElementLabel-bgColorSolid">
+                            <DropIcon
+                              width={16}
+                              height={16}
+                              className="text-waterElement-color"
+                            />
+                            <span className="font-sans-paragraph text-xs leading-4 text-waterElement-color font-medium">
+                              Air
+                            </span>
+                          </div>
                         </div>
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>
+              )}
               {/* Bottom Card */}
-              <div
-                key={monster.bottom.id}
-                className="monster-card bg-white rounded-[16px] shadow-card overflow-hidden flex flex-col group p-[20px] gap-[20px] w-full">
-                <div className="monster-card-image relative bg-neutral-100 aspect-square w-full">
-                  <Image
-                    src="/assets/lumery1.png"
-                    alt={monster.bottom.name}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover rounded-[12px]"
-                  />
-                  <div className="absolute top-[10px] left-[10px] right-[10px] flex justify-between items-start">
-                    {monster.bottom.label && (
-                      <div className="monster-card-label font-sans-paragraph bg-red-500 text-white text-[14px] font-medium leading-4 px-[16px] py-[10px] rounded-[8px]">
-                        {monster.bottom.label}
+              {monster?.bottom && (
+                <div
+                  key={monster.bottom.id}
+                  className="monster-card bg-white rounded-[16px] shadow-card overflow-hidden flex flex-col group p-[20px] gap-[20px] w-full">
+                  <div className="monster-card-image relative bg-neutral-100 aspect-square w-full">
+                    <Image
+                      src="/assets/lumery1.png"
+                      alt={monster.bottom.name}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className="object-cover rounded-[12px]"
+                    />
+                    <div className="absolute top-[10px] left-[10px] right-[10px] flex justify-between items-start">
+                      {monster.bottom.label && (
+                        <div className="monster-card-label font-sans-paragraph bg-red-500 text-white text-[14px] font-medium leading-4 px-[16px] py-[10px] rounded-[8px]">
+                          {monster.bottom.label}
+                        </div>
+                      )}
+                      <div className="monster-card-like-btn ml-auto bg-white/10 backdrop-blur-sm border border-neutral-200 rounded-[8px] px-[12px] py-[6px] flex items-center gap-[10px] text-[14px] text-white cursor-pointer">
+                        <HeartIcon width={14} height={14} />
+                        <span className="font-sans-paragraph">100</span>
                       </div>
-                    )}
-                    <div className="monster-card-like-btn ml-auto bg-white/10 backdrop-blur-sm border border-neutral-200 rounded-[8px] px-[12px] py-[6px] flex items-center gap-[10px] text-[14px] text-white cursor-pointer">
-                      <HeartIcon width={14} height={14} />
-                      <span className="font-sans-paragraph">100</span>
                     </div>
                   </div>
-                </div>
-                <div className="monster-card-details p-spacing-4 flex flex-col gap-[16px] flex-grow">
-                  <div className="flex justify-between items-start">
-                    <div className="monster-name font-sans-paragraph text-[24px] leading-8 font-bold text-black">
-                      {monster.bottom.name}
-                    </div>
-                    <div className="flex gap-[5px]">
-                      {/* <LeafIcon width={16} height={16} weight="fill" />
+                  <div className="monster-card-details p-spacing-4 flex flex-col gap-[16px] flex-grow">
+                    <div className="flex justify-between items-start">
+                      <div className="monster-name font-sans-paragraph text-[24px] leading-8 font-bold text-black">
+                        {monster.bottom.name}
+                      </div>
+                      <div className="flex gap-[5px]">
+                        {/* <LeafIcon width={16} height={16} weight="fill" />
                     <LightningIcon width={16} height={16} weight="fill" /> */}
-                      <div className="complete-label-element w-6 h-6 rounded-[4px] flex items-center justify-center bg-grassElementLabel-bgColorTrasnparent/30 text-grassElement-color border border-grassElement-color">
-                        <LeafIcon width={16} height={16} />
-                      </div>
-                      <div className="complete-label-element w-6 h-6 rounded-[4px] flex items-center justify-center bg-lightningElementLabel-bgColorTrasnparent/30 text-lightningElement-color border border-lightningElement-color">
-                        <LightningIcon width={16} height={16} />
+                        <div className="complete-label-element w-6 h-6 rounded-[4px] flex items-center justify-center bg-grassElementLabel-bgColorTrasnparent/30 text-grassElement-color border border-grassElement-color">
+                          <LeafIcon width={16} height={16} />
+                        </div>
+                        <div className="complete-label-element w-6 h-6 rounded-[4px] flex items-center justify-center bg-lightningElementLabel-bgColorTrasnparent/30 text-lightningElement-color border border-lightningElement-color">
+                          <LightningIcon width={16} height={16} />
+                        </div>
                       </div>
                     </div>
-                  </div>
-                  {/* <div className="monster-card-stats flex flex-col gap-[10px]">
+                    {/* <div className="monster-card-stats flex flex-col gap-[10px]">
                 <div className="monster-card-stats-title font-sans-paragraph text-xs leading-4 font-medium text-black">
                   Statistik
                 </div>
@@ -250,37 +244,38 @@ export default function ChoseYourMonsterSwiper() {
                   ))}
                 </div>
               </div> */}
-                  <div className="monster-card-weaknesses">
-                    <div className="flex flex-col gap-[10px]">
-                      <div className="monster-card-weaknesses-title font-sans-paragraph text-xs leading-4 font-medium text-black">
-                        Kelemahan
-                      </div>
-                      <div className="flex gap-[10px]">
-                        <div className="worlds-element-label w-fit flex items-center gap-[5px] p-[10px] rounded-[6px] bg-fireElementLabel-bgColorSolid">
-                          <FireIcon
-                            width={16}
-                            height={16}
-                            className="text-fireElement-color"
-                          />
-                          <span className="font-sans-paragraph text-xs leading-4 text-fireElement-color font-medium">
-                            Api
-                          </span>
+                    <div className="monster-card-weaknesses">
+                      <div className="flex flex-col gap-[10px]">
+                        <div className="monster-card-weaknesses-title font-sans-paragraph text-xs leading-4 font-medium text-black">
+                          Kelemahan
                         </div>
-                        <div className="worlds-element-label w-fit flex items-center gap-[5px] p-[10px] rounded-[6px] bg-waterElementLabel-bgColorSolid">
-                          <DropIcon
-                            width={16}
-                            height={16}
-                            className="text-waterElement-color"
-                          />
-                          <span className="font-sans-paragraph text-xs leading-4 text-waterElement-color font-medium">
-                            Air
-                          </span>
+                        <div className="flex gap-[10px]">
+                          <div className="worlds-element-label w-fit flex items-center gap-[5px] p-[10px] rounded-[6px] bg-fireElementLabel-bgColorSolid">
+                            <FireIcon
+                              width={16}
+                              height={16}
+                              className="text-fireElement-color"
+                            />
+                            <span className="font-sans-paragraph text-xs leading-4 text-fireElement-color font-medium">
+                              Api
+                            </span>
+                          </div>
+                          <div className="worlds-element-label w-fit flex items-center gap-[5px] p-[10px] rounded-[6px] bg-waterElementLabel-bgColorSolid">
+                            <DropIcon
+                              width={16}
+                              height={16}
+                              className="text-waterElement-color"
+                            />
+                            <span className="font-sans-paragraph text-xs leading-4 text-waterElement-color font-medium">
+                              Air
+                            </span>
+                          </div>
                         </div>
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>
+              )}
             </div>
           </SwiperSlide>
         ))}

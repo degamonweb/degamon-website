@@ -36,6 +36,7 @@
 ## 11 September 2025 - Tanggal Selanjutnya
 
 - (Figma) Salin desain terbaru (done)
+- Hilangkan tipe eksplisit "any"
 - Menghapus / mengomentari hal-hal yang belum waktunya ditampilkan
 - Tambah swiper:
 
