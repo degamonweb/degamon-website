@@ -3,11 +3,7 @@ import {
   FireIcon,
   RocketLaunchIcon,
 } from "@phosphor-icons/react/dist/ssr";
-import PopularSeasonCollections from "./popular-season-collections";
-import PopularMonthCollections from "./popular-month-collections";
-import PopularDegamonCards from "./popular-degamon-cards";
-import HomePagination from "./home-pagination";
-import PopularCollectionsCards from "./popular-collections-cards";
+import PopularCollectionsSwiper from "./popular-collections-swiper";
 
 export default function PopularCollections() {
   return (
@@ -46,11 +42,7 @@ export default function PopularCollections() {
               Lihat selengkapnya
             </div>
           </div>
-          {/* TODO: Buat swiper */}
-          <PopularCollectionsCards />
-          <div className="pagination-wrapper flex justify-center">
-            <HomePagination colorTheme="blue" />
-          </div>
+          <PopularCollectionsSwiper period="season" />
         </div>
 
         {/* Section: Bulan Ini */}
@@ -68,11 +60,7 @@ export default function PopularCollections() {
               Lihat selengkapnya
             </div>
           </div>
-          {/* TODO: Buat swiper */}
-          <PopularCollectionsCards />
-          <div className="pagination-wrapper flex justify-center">
-            <HomePagination colorTheme="blue" />
-          </div>
+          <PopularCollectionsSwiper period="month" />
         </div>
       </div>
     </section>
