@@ -5,7 +5,8 @@ import {
   StarFourIcon,
 } from "@phosphor-icons/react/dist/ssr";
 import HomePagination from "./home-pagination";
-import PopularDegamonCards from "./popular-degamon-cards";
+import PopularDegamonSwiper from "./popular-degamon-swiper";
+// import PopularDegamonCards from "./popular-degamon-cards";
 
 export default function PopularDegamon() {
   return (
@@ -44,11 +45,7 @@ export default function PopularDegamon() {
               Lihat selengkapnya
             </div>
           </div>
-          {/* TODO: Buat swiper */}
-          <PopularDegamonCards />
-          <div className="pagination-wrapper flex justify-center">
-            <HomePagination colorTheme="blue" />
-          </div>
+          <PopularDegamonSwiper period="season" />
         </div>
 
         {/* Section: Bulan Ini */}
@@ -66,11 +63,7 @@ export default function PopularDegamon() {
               Lihat selengkapnya
             </div>
           </div>
-          {/* TODO: Buat swiper */}
-          <PopularDegamonCards />
-          <div className="pagination-wrapper flex justify-center">
-            <HomePagination colorTheme="blue" />
-          </div>
+          <PopularDegamonSwiper period="month" />
         </div>
       </div>
     </section>

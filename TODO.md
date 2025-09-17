@@ -41,7 +41,7 @@
 - Tambah swiper:
 
   1. Overview (done)
-  2. Pilih monster andalamu
+  2. Pilih monster andalamu (done)
   3. Degamon terpopuler x2
   4. Koleksi terpopuler x2
 

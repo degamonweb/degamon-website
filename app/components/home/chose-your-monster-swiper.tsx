@@ -74,7 +74,7 @@ export default function ChoseYourMonsterSwiper() {
       <Swiper
         effect={"slide"}
         grabCursor={true}
-        slidesPerView={4}
+        slidesPerView={slidesPerView}
         spaceBetween={20}
         onSwiper={handleSwiperDidLoad}
         onSlideChange={handleSlideChange}

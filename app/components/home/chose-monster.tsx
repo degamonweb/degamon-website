@@ -1,8 +1,6 @@
 // chose-monster.tsx
 import ChoseYourMonster from "./chose-your-monster";
 import ChoseYourMonsterSwiper from "./chose-your-monster-swiper";
-import HomePagination from "./home-pagination";
-import MonsterCardsWrapper from "./monster-cards-wrapper";
 import { StarFourIcon } from "@phosphor-icons/react/dist/ssr";
 
 export default function ChoseMonster() {
@@ -30,11 +28,6 @@ export default function ChoseMonster() {
         <div className="content-section px-[40px]">
           <div className="content-subsection container mx-auto flex flex-col gap-[40px]">
             <ChoseYourMonster />
-            {/* TODO: Buat swiper 2 baris */}
-            {/* <MonsterCardsWrapper />
-            <div className="pagination-wrapper flex justify-center">
-              <HomePagination />
-            </div> */}
             <ChoseYourMonsterSwiper />
           </div>
         </div>
