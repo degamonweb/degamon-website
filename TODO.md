@@ -33,7 +33,7 @@
 - Tambahkan size props pada <Image /> (done)
 - Tambahkan gradasi pada container utama home (hilangkan warna background pada semua section dulu) (done)
 
-## 11 September 2025 - Tanggal Selanjutnya
+## 11 September 2025 dan 17 September 2025
 
 - (Figma) Salin desain terbaru (done)
 - Hilangkan tipe eksplisit "any"
@@ -42,8 +42,12 @@
 
   1. Overview (done)
   2. Pilih monster andalamu (done)
-  3. Degamon terpopuler x2
-  4. Koleksi terpopuler x2
+  3. Degamon terpopuler x2 (done)
+  4. Koleksi terpopuler x2 (done)
 
+## Tanggal Setelahnya
+
+- Buat komponen rusable HomeSwiper untuk semua swiper yang ada di halaman Home
+- Menggunakan komponen HomePagination pada HomeSwiper
 - Kerjakan TODO
 - Desain halaman home menjadi responsif
