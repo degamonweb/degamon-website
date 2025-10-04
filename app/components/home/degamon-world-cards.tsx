@@ -71,7 +71,7 @@ const cards: DegamonWorldCardType[] = [
 export default function DegamonWorldCards() {
   return (
     <section className="degamon-world-cards">
-      <div className="degamon-world-cards-grid-wrapper grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[40px]">
+      <div className="degamon-world-cards-grid-wrapper grid grid-cols-3 gap-[40px]">
         {cards.map((card) => {
           const Icon = card.icon;
           const bgRed = card.isDisabled ? "bg-red-200" : "bg-red-500";
@@ -80,23 +80,29 @@ export default function DegamonWorldCards() {
           return (
             <div
               key={card.title}
-              className="degamon-world-card relative p-[30px] rounded-[12px] bg-white border border-neutral-300">
+              className="degamon-world-card relative flex items-center h-[90px] px-[30px] rounded-[12px] bg-white border border-neutral-300">
               <div
                 className={`absolute top-0 right-0 translate-x-3 -translate-y-2.5 w-fit px-[10px] py-[8px] rounded-[4px] ${bgRed} font-sans-paragraph font-semibold text-xs leading-3 text-white`}>
                 {card.label}
               </div>
-              <div className="flex items-center gap-[20px]">
+              <div className="flex items-center gap-[14px] lg:gap-[20px]">
                 <div
                   className={`degamon-world-card-icon w-[30px] h-[30px] flex justify-center items-center rounded-[4px] ${bgRed}`}>
+                  <Icon
+                    width={16}
+                    height={16}
+                    weight="fill"
+                    className="text-white lg:hidden"
+                  />
                   <Icon
                     width={18}
                     height={18}
                     weight="fill"
-                    className="text-white"
+                    className="text-white hidden lg:block"
                   />
                 </div>
                 <div
-                  className={`degamon-world-card-text font-sans-paragraph font-semibold text-[20px] leading-7 ${textRed}`}>
+                  className={`degamon-world-card-text font-sans-paragraph font-semibold text-[18px] lg:text-[20px] leading-7 ${textRed}`}>
                   {card.title}
                 </div>
               </div>

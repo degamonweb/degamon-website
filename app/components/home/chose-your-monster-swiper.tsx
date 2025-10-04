@@ -17,36 +17,36 @@ import {
   LeafIcon,
   LightningIcon,
 } from "@phosphor-icons/react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Swiper as TSwiper } from "swiper";
 import { arrayToTwoRows } from "@/lib/arrays";
 
 // Data monster tiruan untuk demonstrasi
 const monsters = [
-  { id: 1, name: "Lumery", label: "Segera Hadir" },
-  { id: 2, name: "Lumery", label: "Baru" },
-  { id: 3, name: "Lumery", label: "Baru" },
-  { id: 4, name: "Lumery", label: null },
-  { id: 5, name: "Lumery", label: null },
-  { id: 6, name: "Lumery", label: null },
-  { id: 7, name: "Lumery", label: null },
-  { id: 8, name: "Lumery", label: null },
-  { id: 9, name: "Lumery", label: null },
-  { id: 10, name: "Lumery", label: null },
-  { id: 11, name: "Lumery", label: null },
-  { id: 12, name: "Lumery", label: null },
-  { id: 13, name: "Lumery", label: null },
-  { id: 14, name: "Lumery", label: null },
-  { id: 15, name: "Lumery", label: null },
-  { id: 16, name: "Lumery", label: null },
+  { id: 1, name: "Lumery", likes: 100, label: "Segera Hadir" },
+  { id: 2, name: "Lumery", likes: 100, label: "Baru" },
+  { id: 3, name: "Lumery", likes: 100, label: "Baru" },
+  { id: 4, name: "Lumery", likes: 100, label: null },
+  { id: 5, name: "Lumery", likes: 100, label: null },
+  { id: 6, name: "Lumery", likes: 100, label: null },
+  { id: 7, name: "Lumery", likes: 100, label: null },
+  { id: 8, name: "Lumery", likes: 100, label: null },
+  { id: 9, name: "Lumery", likes: 100, label: null },
+  { id: 10, name: "Lumery", likes: 100, label: null },
+  { id: 11, name: "Lumery", likes: 100, label: null },
+  { id: 12, name: "Lumery", likes: 100, label: null },
+  { id: 13, name: "Lumery", likes: 100, label: null },
+  { id: 14, name: "Lumery", likes: 100, label: null },
+  { id: 15, name: "Lumery", likes: 100, label: null },
+  { id: 16, name: "Lumery", likes: 100, label: null },
 ];
 
 export default function ChoseYourMonsterSwiper() {
   const [swiperInstance, setSwiperInstance] = useState<TSwiper | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [slidesPerView, setSlidesPerView] = useState(4);
 
   const monstersTwoRows = arrayToTwoRows(monsters);
-  const slidesPerView = 4;
   const maxActiveIndex = monstersTwoRows.length - slidesPerView;
 
   const handleSwiperDidLoad = (swiper: TSwiper) => {
@@ -68,6 +68,25 @@ export default function ChoseYourMonsterSwiper() {
   const handleBulletClick = (index: number) => {
     if (swiperInstance) swiperInstance.slideTo(index);
   };
+
+  const updateSlidesPerView = () => {
+    const windowWidth = window.innerWidth;
+
+    if (windowWidth < 1024) {
+      setSlidesPerView(3);
+    } else {
+      setSlidesPerView(4);
+    }
+  };
+
+  useEffect(() => {
+    updateSlidesPerView();
+    window.addEventListener("resize", updateSlidesPerView);
+
+    return () => {
+      window.removeEventListener("resize", updateSlidesPerView);
+    };
+  }, []);
 
   return (
     <div className="w-full py-10">
@@ -97,13 +116,15 @@ export default function ChoseYourMonsterSwiper() {
                     />
                     <div className="absolute top-[10px] left-[10px] right-[10px] flex justify-between items-start">
                       {monster.top.label && (
-                        <div className="monster-card-label font-sans-paragraph bg-red-500 text-white text-[14px] font-medium leading-4 px-[16px] py-[10px] rounded-[8px]">
+                        <div className="monster-card-label font-sans-paragraph bg-red-500 text-white text-[12px] lg:text-[14px] font-medium leading-4 px-[12px] lg:px-[16px] py-[6px] lg:py-[10px] rounded-[8px]">
                           {monster.top.label}
                         </div>
                       )}
-                      <div className="monster-card-like-btn ml-auto bg-white/10 backdrop-blur-sm border border-neutral-200 rounded-[8px] px-[12px] py-[6px] flex items-center gap-[10px] text-[14px] text-white cursor-pointer">
+                      <div className="monster-card-like-btn ml-auto bg-white/10 backdrop-blur-sm border border-neutral-200 rounded-[8px] px-[12px] py-[4.5px] lg:py-[6px] flex items-center gap-[10px] text-[12px] lg:text-[14px] text-white cursor-pointer">
                         <HeartIcon width={14} height={14} />
-                        <span className="font-sans-paragraph">100</span>
+                        <span className="font-sans-paragraph">
+                          {monster.top.likes}
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -194,13 +215,15 @@ export default function ChoseYourMonsterSwiper() {
                     />
                     <div className="absolute top-[10px] left-[10px] right-[10px] flex justify-between items-start">
                       {monster.bottom.label && (
-                        <div className="monster-card-label font-sans-paragraph bg-red-500 text-white text-[14px] font-medium leading-4 px-[16px] py-[10px] rounded-[8px]">
+                        <div className="monster-card-label font-sans-paragraph bg-red-500 text-white text-[12px] lg:text-[14px] font-medium leading-4 px-[12px] lg:px-[16px] py-[6px] lg:py-[10px] rounded-[8px]">
                           {monster.bottom.label}
                         </div>
                       )}
-                      <div className="monster-card-like-btn ml-auto bg-white/10 backdrop-blur-sm border border-neutral-200 rounded-[8px] px-[12px] py-[6px] flex items-center gap-[10px] text-[14px] text-white cursor-pointer">
+                      <div className="monster-card-like-btn ml-auto bg-white/10 backdrop-blur-sm border border-neutral-200 rounded-[8px] px-[12px] py-[4.5px] lg:py-[6px] flex items-center gap-[10px] text-[12px] lg:text-[14px] text-white cursor-pointer">
                         <HeartIcon width={14} height={14} />
-                        <span className="font-sans-paragraph">100</span>
+                        <span className="font-sans-paragraph">
+                          {monster.bottom.likes}
+                        </span>
                       </div>
                     </div>
                   </div>

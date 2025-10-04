@@ -12,11 +12,11 @@ import HamburgerBtn from "../hamburger-btn";
 
 export default function HomeNavbar() {
   return (
-    <nav className="navbar-section w-full h-[100px] p-[25px] flex items-center justify-between z-50">
-      <div className="navbar-left-side">
+    <nav className="navbar-section w-full h-[100px] p-[25px] _flex items-center justify-between z-50">
+      <div className="hidden navbar-left-side">
         <HamburgerBtn />
       </div>
-      <div className="navbar-right-side flex items-center gap-[10px]">
+      <div className="hidden navbar-right-side _flex items-center gap-[10px]">
         <button className="theme-toggle-btn text-red-500 bg-white p-[10px] rounded-[6px]">
           <MoonIcon width={18} height={18} />
         </button>

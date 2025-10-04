@@ -1,49 +1,60 @@
 import { PawPrintIcon, PuzzlePieceIcon } from "@phosphor-icons/react/dist/ssr";
 import WorldsElements from "./worlds-elements";
 import OverviewCardsSwiper from "./overview-cards-swiper";
+import { CompassRoseIcon } from "@phosphor-icons/react";
 
 export default function Overview() {
   return (
     <section className="overview-section px-[40px]">
       <div
-        className="overview-subsection container mx-auto relative bg-[url(/assets/home/bg-overview.png)] bg-no-repeat"
+        className="overview-subsection max-w-[1536px] mx-auto relative bg-[url(/assets/home/bg-overview.png)] bg-no-repeat"
         style={{ backgroundSize: "100% 100%" }}>
         <div className="overview-shape-bg hidden absolute z-[-1]"></div>
         <div className="overview-microsection flex flex-col gap-[60px] p-[50px] pb-[100px]">
           <div className="overview-monster-section flex flex-col gap-[40px]">
             <div className="title-container flex flex-col gap-[20px]">
               <div className="label-section-wrapper flex justify-center">
-                <div className="font-sans-paragraph font-medium text-[10px] leading-4 text-center text-neutral-500 w-[160px] h-[24px] bg-neutral-200 border-[1px] border-neutral-300 flex justify-center items-center gap-[4px] rounded-[999px]">
-                  <PawPrintIcon width={12} height={12} />
+                <div className="font-sans-paragraph font-medium text-[8px] lg:text-[10px] leading-4 text-center text-neutral-500 w-[153px] lg:w-[160px] h-[24px] bg-neutral-200 border-[1px] border-neutral-300 flex justify-center items-center gap-[4px] rounded-[999px]">
+                  <PawPrintIcon width={10} height={10} className="lg:hidden" />
+                  <PawPrintIcon
+                    width={12}
+                    height={12}
+                    className="hidden lg:block"
+                  />
                   Mari Berkenalan
                 </div>
               </div>
               <div className="title-text-wrapper flex flex-col gap-[10px]">
                 <div className="flex justify-center">
-                  <h2 className="w-full max-w-[752px] text-center font-sans-headline text-[80px] leading-20 text-black">
+                  <h2 className="w-full max-w-[752px] text-center font-sans-headline text-[70px] lg:text-[80px] leading-17.5 lg:leading-20 text-black">
                     <span className="text-red-500">Waspada!</span> Monster
                     Degamon Baru Telah Lepas ke Arena
                   </h2>
                 </div>
               </div>
             </div>
-            {/* TODO: Buat swiper menjadi berfungsi */}
-            {/* <div
-              className="w-full h-[472px] bg-[url(/assets/home/card-swiper-demo.png)] bg-no-repeat"
-              style={{ backgroundSize: "100% 100%" }}></div> */}
             <OverviewCardsSwiper />
           </div>
           <div className="overview-element-section flex flex-col items-center gap-[40px]">
             <div className="title-container flex flex-col gap-[20px]">
               <div className="label-section-wrapper flex justify-center">
-                <div className="font-sans-paragraph font-medium text-[10px] leading-4 text-center text-neutral-500 w-[160px] h-[24px] bg-neutral-200 border-[1px] border-neutral-300 flex justify-center items-center gap-[4px] rounded-[999px]">
-                  <PuzzlePieceIcon width={12} height={12} />
+                <div className="font-sans-paragraph font-medium text-[8px] lg:text-[10px] leading-4 text-center text-neutral-500 w-[153px] lg:w-[160px] h-[24px] bg-neutral-200 border-[1px] border-neutral-300 flex justify-center items-center gap-[4px] rounded-[999px]">
+                  <PuzzlePieceIcon
+                    width={10}
+                    height={10}
+                    className="lg:hidden"
+                  />
+                  <PuzzlePieceIcon
+                    width={12}
+                    height={12}
+                    className="hidden lg:block"
+                  />
                   Klasifikasi Elemen
                 </div>
               </div>
               <div className="title-text-wrapper flex flex-col gap-[10px]">
                 <div className="flex justify-center">
-                  <h2 className="w-full max-w-[752px] text-center font-sans-headline text-[80px] leading-20 text-black">
+                  <h2 className="w-full max-w-[752px] text-center font-sans-headline text-[70px] lg:text-[80px] leading-17.5 lg:leading-20 text-black">
                     Jenis <span className="text-red-500">Elemen</span> yang
                     Membentuk Dunia
                   </h2>

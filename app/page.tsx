@@ -15,9 +15,9 @@ export default function Home() {
       <Hero />
       <Overview />
       <ChoseMonster />
-      <PopularDegamon />
-      <PopularIllustrators />
-      <PopularCollections />
+      {/* <PopularDegamon /> */}
+      {/* <PopularIllustrators /> */}
+      {/* <PopularCollections /> */}
       <FindDegamonWorld />
       <News />
       <CTACards />

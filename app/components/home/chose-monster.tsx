@@ -15,7 +15,18 @@ export default function ChoseMonster() {
               .fill(null)
               .map((_, i) => (
                 <div key={i} className="flex items-center gap-[30px]">
-                  <StarFourIcon width={32} height={32} weight="fill" />
+                  <StarFourIcon
+                    width={26}
+                    height={26}
+                    weight="fill"
+                    className="lg:hidden"
+                  />
+                  <StarFourIcon
+                    width={32}
+                    height={32}
+                    weight="fill"
+                    className="hidden lg:block"
+                  />
                   <span className="font-sans-paragraph text-[20px] leading-7 font-semibold">
                     Berburu Monster, Mulai Sekarang!
                   </span>
@@ -26,7 +37,7 @@ export default function ChoseMonster() {
 
         {/* Konten Utama */}
         <div className="content-section px-[40px]">
-          <div className="content-subsection container mx-auto flex flex-col gap-[40px]">
+          <div className="content-subsection max-w-[1536px] mx-auto flex flex-col gap-[40px]">
             <ChoseYourMonster />
             <ChoseYourMonsterSwiper />
           </div>
