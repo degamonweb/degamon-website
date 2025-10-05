@@ -9,52 +9,58 @@ import "swiper/css/pagination";
 import "swiper/css/navigation";
 
 import Image from "next/image";
+import useWindowSize from "@/hooks/useWindowSize";
 
 export default function OverviewCardsSwiper() {
-  return (
-    <div className="w-full py-10">
-      <Swiper
-        effect={"coverflow"}
-        grabCursor={true}
-        centeredSlides={true}
-        slidesPerView={3}
-        initialSlide={7}
-        spaceBetween={50}
-        coverflowEffect={{
-          rotate: 0,
-          stretch: 0,
-          depth: 200,
-          modifier: 1,
-          slideShadows: false,
-        }}
-        pagination={{
-          el: ".swiper-pagination",
-          clickable: true,
-          dynamicBullets: true,
-          dynamicMainBullets: 1,
-        }}
-        modules={[EffectCoverflow, Pagination]}
-        className="swiper_container overview-cards-swiper">
-        {Array(15)
-          .fill(null)
-          .map((_, i) => (
-            <SwiperSlide
-              key={i}
-              className="flex items-center justify-center rounded-2xl">
-              <Image
-                src={"/assets/koalidra-card.png"}
-                width={300}
-                height={300}
-                alt=""
-                className="w-full h-auto"
-              />
-            </SwiperSlide>
-          ))}
+  // const { width } = useWindowSize();
+  // const slidesPerView = width && width >= 768 ? 3 : 1;
 
-        <div className="slider-controller pt-10">
-          <div className="swiper-pagination"></div>
-        </div>
-      </Swiper>
+  return (
+    <div className="w-full py-10 flex justify-center overflow-hidden">
+      <div className="w-[250%] md:w-full">
+        <Swiper
+          effect={"coverflow"}
+          grabCursor={true}
+          centeredSlides={true}
+          slidesPerView={3}
+          initialSlide={7}
+          spaceBetween={50}
+          coverflowEffect={{
+            rotate: 0,
+            stretch: 0,
+            depth: 200,
+            modifier: 1,
+            slideShadows: false,
+          }}
+          pagination={{
+            el: ".swiper-pagination",
+            clickable: true,
+            dynamicBullets: true,
+            dynamicMainBullets: 1,
+          }}
+          modules={[EffectCoverflow, Pagination]}
+          className="swiper_container overview-cards-swiper">
+          {Array(15)
+            .fill(null)
+            .map((_, i) => (
+              <SwiperSlide
+                key={i}
+                className="flex items-center justify-center rounded-2xl">
+                <Image
+                  src={"/assets/koalidra-card.png"}
+                  width={300}
+                  height={300}
+                  alt=""
+                  className="w-full h-auto"
+                />
+              </SwiperSlide>
+            ))}
+
+          <div className="slider-controller pt-10">
+            <div className="swiper-pagination"></div>
+          </div>
+        </Swiper>
+      </div>
     </div>
   );
 }

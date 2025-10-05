@@ -1,32 +1,26 @@
 import { PawPrintIcon, PuzzlePieceIcon } from "@phosphor-icons/react/dist/ssr";
 import WorldsElements from "./worlds-elements";
 import OverviewCardsSwiper from "./overview-cards-swiper";
-import { CompassRoseIcon } from "@phosphor-icons/react";
 
 export default function Overview() {
   return (
-    <section className="overview-section px-[40px]">
+    <section className="overview-section px-[20px] md:px-[40px]">
       <div
-        className="overview-subsection max-w-[1536px] mx-auto relative bg-[url(/assets/home/bg-overview.png)] bg-no-repeat"
+        className="overview-subsection max-w-[1536px] mx-auto relative bg-[url(/assets/home/bg-overview-mobile.png)] md:bg-[url(/assets/home/bg-overview.png)] bg-no-repeat"
         style={{ backgroundSize: "100% 100%" }}>
         <div className="overview-shape-bg hidden absolute z-[-1]"></div>
-        <div className="overview-microsection flex flex-col gap-[60px] p-[50px] pb-[100px]">
+        <div className="overview-microsection flex flex-col gap-[60px] px-[30px] md:px-[50px] py-[50px] pb-[100px]">
           <div className="overview-monster-section flex flex-col gap-[40px]">
             <div className="title-container flex flex-col gap-[20px]">
               <div className="label-section-wrapper flex justify-center">
                 <div className="font-sans-paragraph font-medium text-[8px] lg:text-[10px] leading-4 text-center text-neutral-500 w-[153px] lg:w-[160px] h-[24px] bg-neutral-200 border-[1px] border-neutral-300 flex justify-center items-center gap-[4px] rounded-[999px]">
-                  <PawPrintIcon width={10} height={10} className="lg:hidden" />
-                  <PawPrintIcon
-                    width={12}
-                    height={12}
-                    className="hidden lg:block"
-                  />
+                  <PawPrintIcon className="shrink-0 w-[10px] lg:w-[10px] h-[10px] lg:h-[10px]" />
                   Mari Berkenalan
                 </div>
               </div>
               <div className="title-text-wrapper flex flex-col gap-[10px]">
                 <div className="flex justify-center">
-                  <h2 className="w-full max-w-[752px] text-center font-sans-headline text-[70px] lg:text-[80px] leading-17.5 lg:leading-20 text-black">
+                  <h2 className="w-full max-w-[752px] text-center font-sans-headline text-[38px] md:text-[70px] lg:text-[80px] leading-9.5 md:leading-17.5 lg:leading-20 text-black">
                     <span className="text-red-500">Waspada!</span> Monster
                     Degamon Baru Telah Lepas ke Arena
                   </h2>

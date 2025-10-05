@@ -38,7 +38,7 @@ export default function ChoseMonster() {
         {/* Konten Utama */}
         <div className="content-section px-[40px]">
           <div className="content-subsection max-w-[1536px] mx-auto flex flex-col gap-[40px]">
-            <ChoseYourMonster />
+            {/* <ChoseYourMonster /> */}
             <ChoseYourMonsterSwiper />
           </div>
         </div>
