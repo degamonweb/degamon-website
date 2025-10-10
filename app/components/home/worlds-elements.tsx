@@ -99,7 +99,7 @@ const worldsElements: WorldsElementType[] = [
 
 export default function WorldsElements() {
   return (
-    <div className="worlds-elements-grid grid grid-cols-3 gap-[20px] max-w-[1100px]">
+    <div className="worlds-elements-grid grid grid-cols-1 md:grid-cols-3 gap-[20px] max-w-[1100px]">
       {worldsElements.map((el, i) => {
         if (!el.name) {
           return <div key={i} />;

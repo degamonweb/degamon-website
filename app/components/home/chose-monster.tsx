@@ -15,6 +15,7 @@ export default function ChoseMonster() {
               .fill(null)
               .map((_, i) => (
                 <div key={i} className="flex items-center gap-[30px]">
+                  {/* FIXME: Refactor icon */}
                   <StarFourIcon
                     width={26}
                     height={26}
@@ -36,9 +37,9 @@ export default function ChoseMonster() {
         </div>
 
         {/* Konten Utama */}
-        <div className="content-section px-[40px]">
-          <div className="content-subsection max-w-[1536px] mx-auto flex flex-col gap-[40px]">
-            {/* <ChoseYourMonster /> */}
+        <div className="content-section px-[20px] md:px-[40px]">
+          <div className="content-subsection max-w-[1536px] mx-auto flex flex-col gap-0 md:gap-[40px]">
+            <ChoseYourMonster />
             <ChoseYourMonsterSwiper />
           </div>
         </div>

@@ -72,7 +72,9 @@ export default function ChoseYourMonsterSwiper() {
   const updateSlidesPerView = () => {
     const windowWidth = window.innerWidth;
 
-    if (windowWidth < 1024) {
+    if (windowWidth < 768) {
+      setSlidesPerView(1);
+    } else if (windowWidth < 1024) {
       setSlidesPerView(3);
     } else {
       setSlidesPerView(4);
