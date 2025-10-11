@@ -753,11 +753,11 @@
 
   .swiper-pagination-bullet {
     width: var(
-      --swiper-pagination-bullet-width-mobile,
+      --swiper-pagination-bullet-width,
       var(--swiper-pagination-bullet-size, 8px)
     );
     height: var(
-      --swiper-pagination-bullet-height-mobile,
+      --swiper-pagination-bullet-height,
       var(--swiper-pagination-bullet-size, 8px)
     );
     border-radius: var(--swiper-pagination-bullet-border-radius, 50%)

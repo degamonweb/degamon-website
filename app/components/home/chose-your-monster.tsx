@@ -13,7 +13,7 @@ import {
 
 export default function ChoseYourMonster() {
   return (
-    <div className="chose-your-monster flex flex-col gap-[40px] p-[20px] md:p-[30px] bg-white rounded-[12px] border border-neutral-300">
+    <div className="chose-your-monster flex flex-col gap-[20px] md:gap-[40px] p-[20px] md:p-[30px] bg-white rounded-[12px] border border-neutral-300">
       {/* Baris Judul */}
       <div className="flex justify-between items-center">
         <div className="flex items-center gap-[10px]">
