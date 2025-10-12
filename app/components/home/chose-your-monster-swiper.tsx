@@ -93,7 +93,7 @@ export default function ChoseYourMonsterSwiper() {
   }, []);
 
   return (
-    <div className="w-full py-10">
+    <div className="w-full">
       <Swiper
         effect={"slide"}
         grabCursor={true}

@@ -33,7 +33,7 @@ export default function News() {
       </div>
 
       {/* Konten Utama */}
-      <div className="content-section px-[40px]">
+      <div className="content-section px-[20px] md:px-[40px]">
         <div className="content-subsection max-w-[1536px] mx-auto flex flex-col gap-[40px]">
           <NewsCards />
           <div className="view-more-wrapper flex justify-center">

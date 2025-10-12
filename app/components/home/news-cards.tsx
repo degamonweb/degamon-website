@@ -20,8 +20,8 @@ Kami masih terus mengembangkan fitur-fitur menarik lainnya, termasuk arena perte
           return (
             <div
               key={i}
-              className="news-card flex gap-[40px] p-[30px] rounded-[12px] bg-white border border-neutral-300">
-              <div className="card-image relative w-[240px] h-[166px] shrink-0">
+              className="news-card flex flex-col md:flex-row gap-[20px] md:gap-[40px] p-[30px] rounded-[12px] bg-white border border-neutral-300">
+              <div className="card-image relative w-full md:w-[240px] _md:h-[166px] aspect-[240/166] shrink-0">
                 <Image
                   src="/assets/degamon-bg-red.png"
                   alt=""
@@ -30,8 +30,8 @@ Kami masih terus mengembangkan fitur-fitur menarik lainnya, termasuk arena perte
                 />
               </div>
               <div className="card-details flex flex-col gap-[20px] overflow-hidden">
-                <div className="card-details-top flex">
-                  <div className="card-details-main-text w-full pr-[60px] flex flex-col gap-[10px] overflow-hidden">
+                <div className="card-details-top flex flex-col-reverse md:flex-row gap-[20px] md:gap-0">
+                  <div className="card-details-main-text w-full md:pr-[60px] flex flex-col gap-[10px] overflow-hidden">
                     <div className="card-details-title font-sans-paragraph font-semibold text-[24px] leading-8 text-black truncate">
                       Degamon Resmi Hadir: Jelajahi Dunia Monster Fantasi Secara
                       Online!
@@ -40,12 +40,27 @@ Kami masih terus mengembangkan fitur-fitur menarik lainnya, termasuk arena perte
                       {description}
                     </div>
                   </div>
-                  <div className="card-details-date font-sans-paragraph font-normal text-xs leading-4 text-neutral-500 w-[150px] flex justify-end gap-[20px]">
-                    10 Oktober 2025
+                  <div className="md:w-[150px] flex justify-between items-center md:items-start md:justify-end gap-[20px]">
+                    <div className="card-details-author flex md:hidden items-center gap-[6px]">
+                      <div className="card-details-author-avatar relative w-[24px] h-[24px]">
+                        <Image
+                          src="/assets/degamon-profile-avatar.png"
+                          alt=""
+                          fill
+                          className="image-cover image-center rounded-full"
+                        />
+                      </div>
+                      <div className="card-details-author-name font-sans-paragraph font-medium text-xs leading-4 text-neutral-500">
+                        Degamon Official
+                      </div>
+                    </div>
+                    <div className="card-details-date font-sans-paragraph font-normal text-xs leading-4 text-neutral-500">
+                      10 Oktober 2025
+                    </div>
                   </div>
                 </div>
                 <div className="card-details-bottom flex justify-between">
-                  <div className="card-details-author flex items-center gap-[6px]">
+                  <div className="card-details-author hidden md:flex items-center gap-[6px]">
                     <div className="card-details-author-avatar relative w-[24px] h-[24px]">
                       <Image
                         src="/assets/degamon-profile-avatar.png"
@@ -58,16 +73,16 @@ Kami masih terus mengembangkan fitur-fitur menarik lainnya, termasuk arena perte
                       Degamon Official
                     </div>
                   </div>
-                  <div className="card-details-stats flex items-center gap-[20px] text-neutral-400">
-                    <div className="card-details-stats-content flex items-center gap-[5px]">
+                  <div className="card-details-stats flex items-center gap-[14px] md:gap-[20px] text-neutral-400">
+                    <div className="card-details-stats-content flex items-center gap-[4px] md:gap-[5px]">
                       <ChartBarIcon width={20} height={20} weight="fill" />
                       <div className="">16.000</div>
                     </div>
-                    <div className="card-details-stats-content flex items-center gap-[5px]">
+                    <div className="card-details-stats-content flex items-center gap-[4px] md:gap-[5px]">
                       <ChatDotsIcon width={20} height={20} weight="fill" />
                       <div className="">16.000</div>
                     </div>
-                    <div className="card-details-stats-content flex items-center gap-[5px]">
+                    <div className="card-details-stats-content flex items-center gap-[4px] md:gap-[5px]">
                       <HeartIcon width={20} height={20} weight="fill" />
                       <div className="">16.000</div>
                     </div>
