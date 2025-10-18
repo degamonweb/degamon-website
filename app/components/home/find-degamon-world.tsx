@@ -5,7 +5,7 @@ export default function FindDegamonWorld() {
   return (
     <section className="find-degamon-world-section pt-[50px] flex flex-col gap-[50px]">
       {/* Bagian Running Text Merah di Atas */}
-      <div className="running-text-section bg-red-500 text-white overflow-hidden whitespace-nowrap relative py-[20px]">
+      <div className="running-text-section bg-blue-500 text-white overflow-hidden whitespace-nowrap relative py-[20px]">
         <div className="animate-marquee flex items-center gap-[30px]">
           {/* Mengulang konten agar animasi berjalan mulus */}
           {Array(10)

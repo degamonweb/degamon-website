@@ -75,16 +75,25 @@ Kami masih terus mengembangkan fitur-fitur menarik lainnya, termasuk arena perte
                   </div>
                   <div className="card-details-stats flex items-center gap-[14px] md:gap-[20px] text-neutral-400">
                     <div className="card-details-stats-content flex items-center gap-[4px] md:gap-[5px]">
-                      <ChartBarIcon width={20} height={20} weight="fill" />
-                      <div className="">16.000</div>
+                      <ChartBarIcon
+                        weight="fill"
+                        className="w-[18px] md:w-[20px] h-[18px] md:h-[20px]"
+                      />
+                      <div className="text-xs md:text-base">16.000</div>
                     </div>
                     <div className="card-details-stats-content flex items-center gap-[4px] md:gap-[5px]">
-                      <ChatDotsIcon width={20} height={20} weight="fill" />
-                      <div className="">16.000</div>
+                      <ChatDotsIcon
+                        weight="fill"
+                        className="w-[18px] md:w-[20px] h-[18px] md:h-[20px]"
+                      />
+                      <div className="text-xs md:text-base">16.000</div>
                     </div>
                     <div className="card-details-stats-content flex items-center gap-[4px] md:gap-[5px]">
-                      <HeartIcon width={20} height={20} weight="fill" />
-                      <div className="">16.000</div>
+                      <HeartIcon
+                        weight="fill"
+                        className="w-[18px] md:w-[20px] h-[18px] md:h-[20px]"
+                      />
+                      <div className="text-xs md:text-base">16.000</div>
                     </div>
                   </div>
                 </div>

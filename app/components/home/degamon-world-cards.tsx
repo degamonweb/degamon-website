@@ -76,12 +76,14 @@ export default function DegamonWorldCards() {
 
   return (
     <section className="degamon-world-cards flex flex-col gap-[30px]">
-      <div className="degamon-world-cards-grid-wrapper grid grid-cols-1 md:grid-cols-3 gap-[10px] md:gap-[40px]">
+      <div className="degamon-world-cards-grid-wrapper grid grid-cols-1 md:grid-cols-3 gap-[24px] md:gap-[40px]">
         {width &&
           cards.map((card, i) => {
             const Icon = card.icon;
-            const bgRed = card.isDisabled ? "bg-red-200" : "bg-red-500";
-            const textRed = card.isDisabled ? "text-red-200" : "text-red-500";
+            const bgBlue = card.isDisabled ? "bg-blue-200" : "bg-blue-500";
+            const textBlue = card.isDisabled
+              ? "text-blue-200"
+              : "text-blue-500";
             const displayClassName = width < 768 && i >= 3 ? "hidden" : "flex";
 
             return (
@@ -89,12 +91,12 @@ export default function DegamonWorldCards() {
                 key={card.title}
                 className={`degamon-world-card relative ${displayClassName} items-center h-[90px] px-[30px] rounded-[12px] bg-white border border-neutral-300`}>
                 <div
-                  className={`absolute top-0 right-0 translate-x-3 -translate-y-2.5 w-fit px-[10px] py-[8px] rounded-[4px] ${bgRed} font-sans-paragraph font-semibold text-xs leading-3 text-white`}>
+                  className={`absolute top-0 right-0 translate-x-3 -translate-y-2.5 w-fit px-[10px] py-[8px] rounded-[4px] ${bgBlue} font-sans-paragraph font-semibold text-xs leading-3 text-white`}>
                   {card.label}
                 </div>
                 <div className="flex items-center gap-[14px] lg:gap-[20px]">
                   <div
-                    className={`degamon-world-card-icon w-[30px] h-[30px] flex justify-center items-center rounded-[4px] ${bgRed}`}>
+                    className={`degamon-world-card-icon w-[30px] h-[30px] flex justify-center items-center rounded-[4px] ${bgBlue}`}>
                     <Icon
                       width={16}
                       height={16}
@@ -109,7 +111,7 @@ export default function DegamonWorldCards() {
                     />
                   </div>
                   <div
-                    className={`degamon-world-card-text font-sans-paragraph font-semibold text-[18px] lg:text-[20px] leading-7 ${textRed}`}>
+                    className={`degamon-world-card-text font-sans-paragraph font-semibold text-[18px] lg:text-[20px] leading-7 ${textBlue}`}>
                     {card.title}
                   </div>
                 </div>

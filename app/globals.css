@@ -518,13 +518,15 @@
   --radius-xl: calc(var(--radius) + 4px);
 
   /* Swiper.js */
-  --swiper-pagination-color: var(--color-red-500);
+  /* --swiper-pagination-color: var(--color-red-500);
   --swiper-pagination-bullet-inactive-color: var(--color-neutral-300);
   --swiper-pagination-bullet-inactive-opacity: 1;
   --swiper-pagination-bullet-width: 12px;
-  --swiper-pagination-bullet-height: 12px;
-  --swiper-pagination-bullet-width-mobile: 10px;
+  --swiper-pagination-bullet-height: 12px; */
+  /* --swiper-pagination-bullet-width-mobile: 10px;
   --swiper-pagination-bullet-height-mobile: 10px;
+  --swiper-pagination-bullet-width-hybrid: 12px;
+  --swiper-pagination-bullet-height-hybrid: 12px; */
 }
 
 /* @media (prefers-color-scheme: dark) {
@@ -567,6 +569,13 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+
+  /* Swiper.js */
+  --swiper-pagination-color: var(--color-red-500);
+  --swiper-pagination-bullet-inactive-color: var(--color-neutral-300);
+  --swiper-pagination-bullet-inactive-opacity: 1;
+  --swiper-pagination-bullet-width: 10px;
+  --swiper-pagination-bullet-height: 10px;
 }
 
 /* .dark {
@@ -656,7 +665,6 @@
     object-position: center;
   }
 
-  /* TODO: Tambah gradasi lainnya pada container home utama tag */
   /** Masalah pada circle:
     * - Saat ukuran layar terlalu lebar, lokasi circle menjadi jauh dari container utama karena mengikuti lebar device dan ukuran circle menjadi terlalu kecil.
    */
@@ -717,13 +725,13 @@
           circle at 100% 6200px,
           rgba(238, 122, 131, 0.2) 300px,
           rgba(248, 249, 250, 0.03) 600px
-        ),
-      /* For popular collections-find degamon world section */
-        radial-gradient(
+        );
+    /* For popular collections-find degamon world section */
+    /* radial-gradient(
           circle at 0px 7100px,
           rgba(238, 122, 131, 0.2) 300px,
           rgba(248, 249, 250, 0.03) 1000px
-        );
+        ); */
   }
 
   /* Swiper slide */
@@ -750,35 +758,6 @@
     transition: all 0.3s ease;
     filter: blur(0) saturate(100%);
   }
-
-  .swiper-pagination-bullet {
-    width: var(
-      --swiper-pagination-bullet-width,
-      var(--swiper-pagination-bullet-size, 8px)
-    );
-    height: var(
-      --swiper-pagination-bullet-height,
-      var(--swiper-pagination-bullet-size, 8px)
-    );
-    border-radius: var(--swiper-pagination-bullet-border-radius, 50%)
-      --swiper-pagination-bullet-border-radius is not defined;
-    background: var(--swiper-pagination-bullet-inactive-color, #000);
-    opacity: var(--swiper-pagination-bullet-inactive-opacity, 0.2);
-    display: inline-block;
-  }
-
-  /* @media screen and (max-width: 768px) {
-    .swiper-pagination-bullet {
-      width: var(
-        --swiper-pagination-bullet-width,
-        var(--swiper-pagination-bullet-size, 8px)
-      );
-      height: var(
-        --swiper-pagination-bullet-height,
-        var(--swiper-pagination-bullet-size, 8px)
-      );
-    }
-  } */
 
   .swiper-pagination-bullet-active {
     opacity: var(--swiper-pagination-bullet-opacity, 1);
@@ -812,5 +791,72 @@
 
   .animate-marquee {
     animation: marquee 30s linear infinite;
+  }
+}
+
+@media (min-width: 768px) {
+  .home-main-container {
+    background-image: 
+    /* For hero section */ radial-gradient(
+        circle at 0px 0px,
+        rgba(238, 122, 131, 0.2) 200px,
+        rgba(248, 249, 250, 0.03) 700px
+      ),
+      radial-gradient(
+        circle at 0px 480px,
+        rgba(123, 174, 255, 0.2) 100px,
+        rgba(248, 249, 250, 0.03) 550px
+      ),
+      /* For hero-overview section */
+        radial-gradient(
+          circle at 100% 650px,
+          rgba(238, 122, 131, 0.2) 100px,
+          rgba(248, 249, 250, 0.03) 400px
+        ),
+      radial-gradient(
+        circle at 100% 950px,
+        rgba(123, 174, 255, 0.2) 100px,
+        rgba(248, 249, 250, 0.03) 550px
+      ),
+      /* For overview section */
+        radial-gradient(
+          circle at 0px 1600px,
+          rgba(123, 174, 255, 0.2) 100px,
+          rgba(248, 249, 250, 0.03) 650px
+        ),
+      radial-gradient(
+        circle at 0px 2000px,
+        rgba(238, 122, 131, 0.2) 100px,
+        rgba(248, 249, 250, 0.03) 450px
+      ),
+      /* For overview-chose monster section */
+        radial-gradient(
+          circle at 0px 3200px,
+          rgba(123, 174, 255, 0.2) 300px,
+          rgba(248, 249, 250, 0.03) 800px
+        ),
+      /* For chose monster-popular degamon section */
+        radial-gradient(
+          circle at 100% 4500px,
+          rgba(238, 122, 131, 0.2) 300px,
+          rgba(248, 249, 250, 0.03) 600px
+        ),
+      /* For popular degamon-popular illustrators section */
+        radial-gradient(
+          circle at 0px 5300px,
+          rgba(123, 174, 255, 0.2) 300px,
+          rgba(248, 249, 250, 0.03) 900px
+        ),
+      /* For popular illustrators-popular collections section */
+        radial-gradient(
+          circle at 100% 6200px,
+          rgba(238, 122, 131, 0.2) 300px,
+          rgba(248, 249, 250, 0.03) 600px
+        ),
+      radial-gradient(
+        circle at 0px 7100px,
+        rgba(238, 122, 131, 0.2) 300px,
+        rgba(248, 249, 250, 0.03) 1000px
+      );
   }
 }

@@ -5,7 +5,7 @@ export default function News() {
   return (
     <section className="news-section flex flex-col pt-[50px] gap-[50px]">
       {/* Bagian Running Text di Atas */}
-      <div className="running-text-section bg-blue-500 text-white overflow-hidden whitespace-nowrap relative py-[20px]">
+      <div className="running-text-section bg-red-500 text-white overflow-hidden whitespace-nowrap relative py-[20px]">
         <div className="animate-marquee flex items-center gap-[30px]">
           {/* Mengulang konten agar animasi berjalan mulus */}
           {Array(10)
@@ -37,7 +37,7 @@ export default function News() {
         <div className="content-subsection max-w-[1536px] mx-auto flex flex-col gap-[40px]">
           <NewsCards />
           <div className="view-more-wrapper flex justify-center">
-            <button className="view-more-btn px-[18px] py-[10px] rounded-[6px] bg-blue-500 text-white font-sans-paragraph font-medium text-[14px] leading-5">
+            <button className="view-more-btn px-[18px] py-[10px] rounded-[6px] bg-red-500 text-white font-sans-paragraph font-medium text-[14px] leading-5">
               Lihat Selengkapnya
             </button>
           </div>

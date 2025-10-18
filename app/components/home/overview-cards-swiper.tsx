@@ -55,7 +55,6 @@ export default function OverviewCardsSwiper() {
                 />
               </SwiperSlide>
             ))}
-
           <div className="slider-controller pt-10">
             <div className="swiper-pagination"></div>
           </div>

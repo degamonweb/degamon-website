@@ -98,6 +98,9 @@ const worldsElements: WorldsElementType[] = [
 ];
 
 export default function WorldsElements() {
+  {
+    /* TODO: Tambahkan efek dropdown deskripsi ketika elemen di-hover */
+  }
   return (
     <div className="worlds-elements-grid grid grid-cols-1 md:grid-cols-3 gap-[20px] max-w-[1100px]">
       {worldsElements.map((el, i) => {

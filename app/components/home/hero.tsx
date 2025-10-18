@@ -21,7 +21,7 @@ export default function Hero() {
           {/* navbarSection */}
           <HomeNavbar />
           <div className="content-section gap-[40px] flex flex-col items-center">
-            <div className="title-container flex flex-col gap-[20px]">
+            <div className="title-container flex flex-col gap-[20px] px-[24px]">
               <div className="label-section-wrapper flex justify-center">
                 <div className="font-sans-paragraph font-medium text-[8px] lg:text-[10px] leading-4 text-center text-neutral-500 w-[153px] lg:w-[160px] h-[24px] bg-neutral-200 border-[1px] border-neutral-300 flex justify-center items-center gap-[4px] rounded-[999px]">
                   <CompassRoseIcon className="shrink-0 w-[10px] lg:w-[10px] h-[10px] lg:h-[10px]" />

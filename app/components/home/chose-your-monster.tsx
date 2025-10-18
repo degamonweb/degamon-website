@@ -27,10 +27,6 @@ export default function ChoseYourMonster() {
         <div className="hidden md:block font-sans-paragraph text-sm font-semibold text-red-400">
           Lihat selengkapnya
         </div>
-        <CaretRightIcon
-          weight="bold"
-          className="md:hidden w-[18px] h-[18px] text-red-500"
-        />
       </div>
 
       {/* Baris Tombol Filter */}
