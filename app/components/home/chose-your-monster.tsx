@@ -30,7 +30,7 @@ export default function ChoseYourMonster() {
       </div>
 
       {/* Baris Tombol Filter */}
-      <div className="flex justify-between items-center">
+      <div className="flex justify-between items-center gap-[10px] flex-wrap sm:flex-nowrap">
         <div className="flex gap-[10px] lg:gap-[16px]">
           <button className="btn flex items-center gap-[5px] md:gap-[10px] px-[10px] md:px-[20px] py-[10px] rounded-[8px] bg-red-200 text-white">
             {/* FIXME: Refactor icon */}
