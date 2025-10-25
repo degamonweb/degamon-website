@@ -1,7 +1,5 @@
 "use client";
 
-import { Swiper, SwiperSlide } from "swiper/react";
-
 import "swiper/css";
 import "swiper/css/effect-coverflow";
 import "swiper/css/pagination";
@@ -9,8 +7,6 @@ import "swiper/css/navigation";
 
 import Image from "next/image";
 import {
-  ArrowLeftIcon,
-  ArrowRightIcon,
   DropIcon,
   FireIcon,
   HeartIcon,
@@ -41,36 +37,9 @@ const monsters = [
   { id: 16, name: "Lumery", likes: 100, label: null },
 ];
 
-// FIXME: Refactor
 export default function ChoseYourMonsterSwiper() {
-  const [swiperInstance, setSwiperInstance] = useState<TSwiper | null>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
   const [slidesPerView, setSlidesPerView] = useState(4);
-
-  const monstersTwoRows = arrayToTwoRows(monsters);
-  const maxActiveIndex = monstersTwoRows.length - slidesPerView;
-  const maxActiveIndexMobile = monsters.length - slidesPerView;
   const maxPreviewCard = slidesPerView === 1 ? 3 : 2 * slidesPerView;
-
-  const handleSwiperDidLoad = (swiper: TSwiper) => {
-    setSwiperInstance(swiper);
-  };
-
-  const handleSlideChange = (swiper: TSwiper) => {
-    setActiveIndex(swiper.activeIndex);
-  };
-
-  const handlePrev = () => {
-    if (swiperInstance) swiperInstance.slidePrev();
-  };
-
-  const handleNext = () => {
-    if (swiperInstance) swiperInstance.slideNext();
-  };
-
-  const handleBulletClick = (index: number) => {
-    if (swiperInstance) swiperInstance.slideTo(index);
-  };
 
   const updateSlidesPerView = () => {
     const windowWidth = window.innerWidth;

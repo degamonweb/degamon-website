@@ -33,102 +33,45 @@ export default function ChoseYourMonster() {
       <div className="flex justify-between items-center gap-[10px] flex-wrap sm:flex-nowrap">
         <div className="flex gap-[10px] lg:gap-[16px]">
           <button className="btn flex items-center gap-[5px] md:gap-[10px] px-[10px] md:px-[20px] py-[10px] rounded-[8px] bg-red-200 text-white">
-            {/* FIXME: Refactor icon */}
-            <DiamondsFourIcon
-              width={20}
-              height={20}
-              className="md:block lg:hidden"
-            />
-            <DiamondsFourIcon
-              width={24}
-              height={24}
-              className="hidden lg:block"
-            />
+            <DiamondsFourIcon className="w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
             <span className="hidden md:inline font-sans-paragraph font-semibold">
               Elemen
             </span>
             <CaretDownIcon
-              width={14}
-              height={14}
               weight="bold"
-              className="lg:hidden"
-            />
-            <CaretDownIcon
-              width={16}
-              height={16}
-              weight="bold"
-              className="hidden lg:block"
+              className="w-[14px] lg:w-[16px] h-[14px] lg:h-[16px]"
             />
           </button>
           <button className="btn flex items-center gap-[5px] md:gap-[10px] px-[10px] md:px-[20px] py-[10px] rounded-[8px] bg-red-200 text-white">
-            <ChartDonutIcon width={20} height={20} className="lg:hidden" />
-            <ChartDonutIcon
-              width={24}
-              height={24}
-              className="hidden lg:block"
-            />
+            <ChartDonutIcon className="w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
             <span className="hidden md:inline font-sans-paragraph font-semibold">
               Statistik
             </span>
             <CaretDownIcon
-              width={14}
-              height={14}
               weight="bold"
-              className="lg:hidden"
-            />
-            <CaretDownIcon
-              width={16}
-              height={16}
-              weight="bold"
-              className="hidden lg:block"
+              className="w-[14px] lg:w-[16px] h-[14px] lg:h-[16px]"
             />
           </button>
           <button className="btn flex items-center gap-[5px] md:gap-[10px] px-[10px] md:px-[20px] py-[10px] rounded-[8px] bg-red-200 text-white">
-            <HeartBreakIcon width={20} height={20} className="lg:hidden" />
-            <HeartBreakIcon
-              width={24}
-              height={24}
-              className="hidden lg:block"
-            />
+            <HeartBreakIcon className="w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
             <span className="hidden md:inline font-sans-paragraph font-semibold">
               Kelemahan
             </span>
             <CaretDownIcon
-              width={14}
-              height={14}
               weight="bold"
-              className="lg:hidden"
-            />
-            <CaretDownIcon
-              width={16}
-              height={16}
-              weight="bold"
-              className="hidden lg:block"
+              className="w-[14px] lg:w-[16px] h-[14px] lg:h-[16px]"
             />
           </button>
         </div>
         <div className="">
           <button className="btn flex items-center gap-[5px] md:gap-[10px] px-[10px] md:px-[20px] py-[10px] rounded-[8px] bg-red-200 text-white">
-            <FunnelSimpleIcon width={20} height={20} className="lg:hidden" />
-            <FunnelSimpleIcon
-              width={24}
-              height={24}
-              className="hidden lg:block"
-            />
+            <FunnelSimpleIcon className="w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
             <span className="hidden md:inline font-sans-paragraph font-semibold">
               Urutkan Berdasarkan
             </span>
             <CaretDownIcon
-              width={14}
-              height={14}
               weight="bold"
-              className="lg:hidden"
-            />
-            <CaretDownIcon
-              width={16}
-              height={16}
-              weight="bold"
-              className="hidden lg:block"
+              className="w-[14px] lg:w-[16px] h-[14px] lg:h-[16px]"
             />
           </button>
         </div>

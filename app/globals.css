@@ -2,15 +2,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-/* @custom-variant dark (&:is(.dark *)); */
-
-/* @font-face {
-  font-family: "Baloo1";
-  src: url("/fonts/Baloo-Regular.ttf") format("ttf");
-  font-weight: normal;
-  font-style: normal;
-} */
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -726,12 +717,71 @@
           rgba(238, 122, 131, 0.2) 300px,
           rgba(248, 249, 250, 0.03) 600px
         );
-    /* For popular collections-find degamon world section */
-    /* radial-gradient(
+
+    @media (min-width: 768px) {
+      background-image: 
+    /* For hero section */ radial-gradient(
+          circle at 0px 0px,
+          rgba(238, 122, 131, 0.2) 200px,
+          rgba(248, 249, 250, 0.03) 700px
+        ),
+        radial-gradient(
+          circle at 0px 480px,
+          rgba(123, 174, 255, 0.2) 100px,
+          rgba(248, 249, 250, 0.03) 550px
+        ),
+        /* For hero-overview section */
+          radial-gradient(
+            circle at 100% 650px,
+            rgba(238, 122, 131, 0.2) 100px,
+            rgba(248, 249, 250, 0.03) 400px
+          ),
+        radial-gradient(
+          circle at 100% 950px,
+          rgba(123, 174, 255, 0.2) 100px,
+          rgba(248, 249, 250, 0.03) 550px
+        ),
+        /* For overview section */
+          radial-gradient(
+            circle at 0px 1600px,
+            rgba(123, 174, 255, 0.2) 100px,
+            rgba(248, 249, 250, 0.03) 650px
+          ),
+        radial-gradient(
+          circle at 0px 2000px,
+          rgba(238, 122, 131, 0.2) 100px,
+          rgba(248, 249, 250, 0.03) 450px
+        ),
+        /* For overview-chose monster section */
+          radial-gradient(
+            circle at 0px 3200px,
+            rgba(123, 174, 255, 0.2) 300px,
+            rgba(248, 249, 250, 0.03) 800px
+          ),
+        /* For chose monster-popular degamon section */
+          radial-gradient(
+            circle at 100% 4500px,
+            rgba(238, 122, 131, 0.2) 300px,
+            rgba(248, 249, 250, 0.03) 600px
+          ),
+        /* For popular degamon-popular illustrators section */
+          radial-gradient(
+            circle at 0px 5300px,
+            rgba(123, 174, 255, 0.2) 300px,
+            rgba(248, 249, 250, 0.03) 900px
+          ),
+        /* For popular illustrators-popular collections section */
+          radial-gradient(
+            circle at 100% 6200px,
+            rgba(238, 122, 131, 0.2) 300px,
+            rgba(248, 249, 250, 0.03) 600px
+          ),
+        radial-gradient(
           circle at 0px 7100px,
           rgba(238, 122, 131, 0.2) 300px,
           rgba(248, 249, 250, 0.03) 1000px
-        ); */
+        );
+    }
   }
 
   /* Swiper slide */
@@ -791,72 +841,5 @@
 
   .animate-marquee {
     animation: marquee 30s linear infinite;
-  }
-}
-
-@media (min-width: 768px) {
-  .home-main-container {
-    background-image: 
-    /* For hero section */ radial-gradient(
-        circle at 0px 0px,
-        rgba(238, 122, 131, 0.2) 200px,
-        rgba(248, 249, 250, 0.03) 700px
-      ),
-      radial-gradient(
-        circle at 0px 480px,
-        rgba(123, 174, 255, 0.2) 100px,
-        rgba(248, 249, 250, 0.03) 550px
-      ),
-      /* For hero-overview section */
-        radial-gradient(
-          circle at 100% 650px,
-          rgba(238, 122, 131, 0.2) 100px,
-          rgba(248, 249, 250, 0.03) 400px
-        ),
-      radial-gradient(
-        circle at 100% 950px,
-        rgba(123, 174, 255, 0.2) 100px,
-        rgba(248, 249, 250, 0.03) 550px
-      ),
-      /* For overview section */
-        radial-gradient(
-          circle at 0px 1600px,
-          rgba(123, 174, 255, 0.2) 100px,
-          rgba(248, 249, 250, 0.03) 650px
-        ),
-      radial-gradient(
-        circle at 0px 2000px,
-        rgba(238, 122, 131, 0.2) 100px,
-        rgba(248, 249, 250, 0.03) 450px
-      ),
-      /* For overview-chose monster section */
-        radial-gradient(
-          circle at 0px 3200px,
-          rgba(123, 174, 255, 0.2) 300px,
-          rgba(248, 249, 250, 0.03) 800px
-        ),
-      /* For chose monster-popular degamon section */
-        radial-gradient(
-          circle at 100% 4500px,
-          rgba(238, 122, 131, 0.2) 300px,
-          rgba(248, 249, 250, 0.03) 600px
-        ),
-      /* For popular degamon-popular illustrators section */
-        radial-gradient(
-          circle at 0px 5300px,
-          rgba(123, 174, 255, 0.2) 300px,
-          rgba(248, 249, 250, 0.03) 900px
-        ),
-      /* For popular illustrators-popular collections section */
-        radial-gradient(
-          circle at 100% 6200px,
-          rgba(238, 122, 131, 0.2) 300px,
-          rgba(248, 249, 250, 0.03) 600px
-        ),
-      radial-gradient(
-        circle at 0px 7100px,
-        rgba(238, 122, 131, 0.2) 300px,
-        rgba(248, 249, 250, 0.03) 1000px
-      );
   }
 }
