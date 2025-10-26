@@ -13,11 +13,13 @@ export default function Degalog(props: {
 }) {
   return (
     <div className="degalog-main-container">
-      <Navbar />
-      <Title />
-      <Search />
-      <Cards />
-      <Pagination />
+      <div className="degalog-top-container px-[20px] py-[50px]">
+        <Navbar />
+        <Title />
+        <Search />
+        <Cards />
+        <Pagination />
+      </div>
       <Footer />
     </div>
   );

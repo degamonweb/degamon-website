@@ -2,13 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import {
-  DropIcon,
-  FireIcon,
-  HeartIcon,
-  LeafIcon,
-  LightningIcon,
-} from "@phosphor-icons/react";
+import { LeafIcon, LightningIcon } from "@phosphor-icons/react";
 
 // Data monster tiruan untuk demonstrasi
 const monsters = [
@@ -31,37 +25,15 @@ const monsters = [
 ];
 
 export default function Cards() {
-  const [slidesPerView, setSlidesPerView] = useState(4);
-  const maxPreviewCard = slidesPerView === 1 ? 3 : 2 * slidesPerView;
-
-  const updateSlidesPerView = () => {
-    const windowWidth = window.innerWidth;
-
-    if (windowWidth < 768) {
-      setSlidesPerView(1);
-    } else if (windowWidth < 1024) {
-      setSlidesPerView(3);
-    } else {
-      setSlidesPerView(4);
-    }
-  };
-
-  useEffect(() => {
-    updateSlidesPerView();
-    window.addEventListener("resize", updateSlidesPerView);
-
-    return () => {
-      window.removeEventListener("resize", updateSlidesPerView);
-    };
-  }, []);
+  const maxPreviewCard = 8;
 
   return (
-    <div className="monster-cards grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-[24px]">
+    <div className="monster-cards grid grid-cols-2 gap-[24px] mb-[30px]">
       {monsters.slice(0, maxPreviewCard).map((monster) => {
         return (
           <div
             key={monster.id}
-            className="monster-card bg-white rounded-[16px] shadow-card overflow-hidden flex flex-col group p-[20px] gap-[20px] w-full">
+            className="monster-card bg-white rounded-[16px] shadow-card overflow-hidden flex flex-col group p-[10px] gap-[20px] w-full">
             <div className="monster-card-image relative bg-neutral-100 aspect-square w-full">
               <Image
                 src="/assets/lumery1.png"
@@ -72,8 +44,8 @@ export default function Cards() {
               />
             </div>
             <div className="monster-card-details p-spacing-4 flex flex-col gap-[16px] flex-grow">
-              <div className="monster-card-top-details">
-                <div className="monster-tag-label-container flex justify-between">
+              <div className="monster-card-top-details flex flex-col gap-[5px]">
+                <div className="monster-tag-label-container flex justify-between flex-wrap gap-[10px]">
                   <div className="monster-tag px-[10px] py-[4px] rounded-[4px] font-sans-paragraph text-xs leading-4 bg-black text-white">
                     {monster.tag}
                   </div>
@@ -95,13 +67,13 @@ export default function Cards() {
                   <div className="flex gap-[10px]">
                     <div className="worlds-element-label w-fit flex items-center gap-[5px] p-[10px] rounded-[6px] bg-grassElementLabel-bgColorTrasnparent/30 border border-grassElement-color">
                       <LeafIcon className="w-[16px] h-[16px] text-grassElement-color" />
-                      <span className="font-sans-paragraph text-xs leading-4 text-grassElement-color font-medium">
+                      <span className="hidden font-sans-paragraph text-xs leading-4 text-grassElement-color font-medium">
                         Tumbuhan
                       </span>
                     </div>
                     <div className="worlds-element-label w-fit flex items-center gap-[5px] p-[10px] rounded-[6px] bg-lightningElementLabel-bgColorTrasnparent/30 border border-lightningElement-color">
                       <LightningIcon className="w-[16px] h-[16px] text-lightningElement-color" />
-                      <span className="font-sans-paragraph text-xs leading-4 text-lightningElement-color font-medium">
+                      <span className="hidden font-sans-paragraph text-xs leading-4 text-lightningElement-color font-medium">
                         Listrik
                       </span>
                     </div>
