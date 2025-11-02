@@ -28,12 +28,12 @@ export default function Cards() {
   const maxPreviewCard = 8;
 
   return (
-    <div className="monster-cards grid grid-cols-2 gap-[24px] mb-[30px]">
+    <div className="monster-cards grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-[20px] lg:gap-[10px] mb-[30px]">
       {monsters.slice(0, maxPreviewCard).map((monster) => {
         return (
           <div
             key={monster.id}
-            className="monster-card bg-white rounded-[16px] shadow-card overflow-hidden flex flex-col group p-[10px] gap-[20px] w-full">
+            className="monster-card bg-white rounded-[16px] shadow-card overflow-hidden flex flex-col group p-[10px] md:p-[20px] gap-[20px] w-full">
             <div className="monster-card-image relative bg-neutral-100 aspect-square w-full">
               <Image
                 src="/assets/lumery1.png"
@@ -67,13 +67,13 @@ export default function Cards() {
                   <div className="flex gap-[10px]">
                     <div className="worlds-element-label w-fit flex items-center gap-[5px] p-[10px] rounded-[6px] bg-grassElementLabel-bgColorTrasnparent/30 border border-grassElement-color">
                       <LeafIcon className="w-[16px] h-[16px] text-grassElement-color" />
-                      <span className="hidden font-sans-paragraph text-xs leading-4 text-grassElement-color font-medium">
+                      <span className="hidden md:inline font-sans-paragraph text-xs leading-4 text-grassElement-color font-medium">
                         Tumbuhan
                       </span>
                     </div>
                     <div className="worlds-element-label w-fit flex items-center gap-[5px] p-[10px] rounded-[6px] bg-lightningElementLabel-bgColorTrasnparent/30 border border-lightningElement-color">
                       <LightningIcon className="w-[16px] h-[16px] text-lightningElement-color" />
-                      <span className="hidden font-sans-paragraph text-xs leading-4 text-lightningElement-color font-medium">
+                      <span className="hidden md:inline font-sans-paragraph text-xs leading-4 text-lightningElement-color font-medium">
                         Listrik
                       </span>
                     </div>

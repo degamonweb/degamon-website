@@ -605,7 +605,7 @@
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring/50 scroll-smooth;
     box-sizing: border-box;
   }
   body {
@@ -782,6 +782,24 @@
           rgba(248, 249, 250, 0.03) 1000px
         );
     }
+  }
+
+  .degalog-main-container {
+    background-image: radial-gradient(
+        circle at 100px 200px,
+        rgba(238, 122, 131, 0.05) 200px,
+        rgba(248, 249, 250, 0.03) 700px
+      ),
+      radial-gradient(
+        circle at 100% 500px,
+        rgba(238, 122, 131, 0.05) 200px,
+        rgba(248, 249, 250, 0.03) 700px
+      ),
+      radial-gradient(
+        circle at 100px 800px,
+        rgba(238, 122, 131, 0.05) 200px,
+        rgba(248, 249, 250, 0.03) 700px
+      );
   }
 
   /* Swiper slide */

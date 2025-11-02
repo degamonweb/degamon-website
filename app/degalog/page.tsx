@@ -13,7 +13,7 @@ export default function Degalog(props: {
 }) {
   return (
     <div className="degalog-main-container">
-      <div className="degalog-top-container px-[20px] py-[50px]">
+      <div className="degalog-top-container px-[20px] md:px-[40px] py-[50px] md:py-[40px]">
         <Navbar />
         <Title />
         <Search />

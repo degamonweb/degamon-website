@@ -41,7 +41,7 @@ export default function Footer() {
                 Fitur
               </div>
               <div className="link-list font-sans-paragraph font-medium text-sm lg:text-base leading-5 lg:leading-6 text-neutral-500 flex flex-col gap-[4px]">
-                <Link href="#">Degalog</Link>
+                <Link href="/degalog">Degalog</Link>
                 {/* <Link href="#">Kuis</Link> */}
               </div>
             </div>
@@ -84,7 +84,9 @@ export default function Footer() {
           </div>
         </div>
         <div className="on-top-btn-wrapper static md:absolute md:bottom-0 md:-translate-y-0.5 flex justify-center w-full mt-[15px] md:mt-0">
-          <button className="on-top-btn flex flex-col items-center cursor-pointer">
+          <a
+            href="#"
+            className="on-top-btn flex flex-col items-center cursor-pointer">
             <CaretDoubleUpIcon width={14} height={14} className="text-black" />
             <div className="hidden lg:block font-sans-paragraph font-medium text-xs leading-4 text-black">
               Tap Untuk Kembali
@@ -92,7 +94,7 @@ export default function Footer() {
             <div className="lg:hidden font-sans-paragraph font-medium text-xs leading-4 text-black">
               Kembali
             </div>
-          </button>
+          </a>
         </div>
       </div>
     </footer>

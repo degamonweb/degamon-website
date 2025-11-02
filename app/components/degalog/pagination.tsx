@@ -10,21 +10,21 @@ export default function Pagination() {
         <div className="">Sebelumnya</div>
       </div>
       <div className="pagination-numbers-container flex gap-[5px]">
-        <div className="pagination-number flex justify-center items-center w-[20px] h-[20px] rounded-[2px] bg-red-500 text-white">
+        <button className="pagination-number flex justify-center items-center w-[20px] h-[20px] rounded-[2px] bg-red-500 text-white">
           1
-        </div>
-        <div className="pagination-number flex justify-center items-center w-[20px] h-[20px] rounded-[2px] bg-white text-red-500">
+        </button>
+        <button className="pagination-number flex justify-center items-center w-[20px] h-[20px] rounded-[2px] bg-white text-red-500">
           2
-        </div>
-        <div className="pagination-number flex justify-center items-center w-[20px] h-[20px] rounded-[2px] bg-white text-red-500">
+        </button>
+        <button className="pagination-number flex justify-center items-center w-[20px] h-[20px] rounded-[2px] bg-white text-red-500">
           3
-        </div>
-        <div className="pagination-number flex justify-center items-center w-[20px] h-[20px] rounded-[2px] bg-white text-red-500">
+        </button>
+        <button className="pagination-number flex justify-center items-center w-[20px] h-[20px] rounded-[2px] bg-white text-red-500">
           ...
-        </div>
-        <div className="pagination-number flex justify-center items-center w-[20px] h-[20px] rounded-[2px] bg-white text-red-500">
+        </button>
+        <button className="pagination-number flex justify-center items-center w-[20px] h-[20px] rounded-[2px] bg-white text-red-500">
           20
-        </div>
+        </button>
       </div>
       <div className="pagination-next flex items-center gap-[4px] text-red-500">
         <div className="">Berikutnya</div>
