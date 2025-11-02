@@ -11,35 +11,36 @@ import {
   MoonIcon,
   NoteIcon,
 } from "@phosphor-icons/react";
+import Link from "next/link";
 
 export default function Navbar() {
   return (
     <div className="degalog-navbar flex justify-between items-center p-[10px] mb-[40px]">
       <div className="left-side">
         <div className="relative logo-container w-[87px] md:w-[120px] h-[40px] md:h-[55px]">
-          <a href="/">
+          <Link href="/">
             <Image
               src="/assets/degamon-logo-large.png"
               alt="Logo Degamon"
               fill
             />
-          </a>
+          </Link>
         </div>
       </div>
       <div className=" right-side flex items-center gap-[100px]">
         <div className="nav-links hidden lg:flex gap-[30px] font-sans-paragraph font-normal text-sm leading-5 text-red-500">
-          <a href="/" className="nav-link">
+          <Link href="/" className="nav-link">
             Beranda
-          </a>
-          <a href="/degalog" className="nav-link">
+          </Link>
+          <Link href="/degalog" className="nav-link">
             DegaLog
-          </a>
-          <a href="#" className="nav-link">
+          </Link>
+          <Link href="#" className="nav-link">
             Berita
-          </a>
-          <a href="#" className="nav-link">
+          </Link>
+          <Link href="#" className="nav-link">
             Saluran
-          </a>
+          </Link>
         </div>
         <div className="nav-btns flex items-center gap-[6px]">
           {/* Tombol toggle tema */}
