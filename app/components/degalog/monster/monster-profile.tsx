@@ -11,32 +11,38 @@ export default function MonsterProfile({
   tags: string[];
 }) {
   return (
-    <div className="">
-      <div className="monster-profile-top">
+    <div className="flex flex-col gap-[20px] mb-[40px]">
+      <div className="monster-profile-top flex items-center gap-[10px]">
         <div className="monster-avatar-container relative w-[100px] h-[100px]">
-          <div className="monster-labels-container absolute z-10">
+          <div className="monster-labels-container absolute top-0 right-0 translate-x-3/4 -translate-y-1/2 z-10 flex gap-[4px]">
             <div className="worlds-element-label w-fit flex items-center gap-[5px] p-[10px] rounded-[6px] bg-grassElementLabel-bgColorSolid border border-grassElement-color">
-              <LeafIcon className="w-[16px] h-[16px] text-grassElement-color" />
+              <LeafIcon className="w-[14px] h-[14px] text-grassElement-color" />
             </div>
             <div className="worlds-element-label w-fit flex items-center gap-[5px] p-[10px] rounded-[6px] bg-lightningElementLabel-bgColorSolid border border-lightningElement-color">
-              <LightningIcon className="w-[16px] h-[16px] text-lightningElement-color" />
+              <LightningIcon className="w-[14px] h-[14px] text-lightningElement-color" />
             </div>
           </div>
           <Image
-            src="/assets/arka-avatar.png"
+            src="/assets/degalog/monster/monster-avatar.png"
             alt=""
             fill
-            className="monster-avatar"
+            className="monster-avatar rounded-[8px] bg-linear-to-b from-lightningElement-color to-[#95721B]"
           />
         </div>
-        <div className="monster-name-tag">
-          <div className="monster-name">{name}</div>
-          <div className="monster-main-tag">{monsterId}</div>
+        <div className="monster-name-tag flex items-center gap-[10px]">
+          <div className="monster-name font-sans-headline font-medium text-[38px] leading-12.5 text-lightningElement-color">
+            {name}
+          </div>
+          <div className="monster-main-tag px-[10px] py-[2px] bg-lightningElement-color rounded-[4px] font-sans-paragraph font-medium text-lg leading-7 text-white">
+            {monsterId}
+          </div>
         </div>
       </div>
-      <div className="monster-tags">
+      <div className="monster-tags flex flex-wrap gap-[10px]">
         {tags.map((tag, i) => (
-          <div key={i} className="monster-tag">
+          <div
+            key={i}
+            className="monster-tag px-[20px] py-[6px] rounded-[6px] bg-black/10 font-sans-paragraph font-medium text-xs leading-4 text-gray-500">
             {tag}
           </div>
         ))}
