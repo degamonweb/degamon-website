@@ -5,10 +5,10 @@ import Link from "next/link";
 
 export default function Breadcrumb() {
   return (
-    <div className="flex items-center gap-[10px] mb-[40px]">
+    <div className="flex items-center gap-[10px] mb-[40px] md:mb-[50px]">
       <Link
         href="/"
-        className="font-sans-paragraph font-medium text-xs leading-4 text-red-300">
+        className="px-[12px] py-[6px] bg-red-50 rounded-[4px] font-sans-paragraph font-medium text-xs leading-4 text-red-300">
         Beranda
       </Link>
       <CaretRightIcon
@@ -17,7 +17,7 @@ export default function Breadcrumb() {
       />
       <Link
         href="/degalog"
-        className="font-sans-paragraph font-medium text-xs leading-4 text-red-300">
+        className="px-[12px] py-[6px] bg-red-50 rounded-[4px] font-sans-paragraph font-medium text-xs leading-4 text-red-300">
         DegaLog
       </Link>
       <CaretRightIcon

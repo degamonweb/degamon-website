@@ -10,7 +10,7 @@ export default function Degalog(props: {
   }>;
 }) {
   return (
-    <div className="degalog-main-container">
+    <div className="degalog-main-container mt-[40px] md:mt-[40px]">
       <Title />
       <Search />
       <Cards />

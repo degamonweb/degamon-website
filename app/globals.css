@@ -659,7 +659,7 @@
   /** Masalah pada circle:
     * - Saat ukuran layar terlalu lebar, lokasi circle menjadi jauh dari container utama karena mengikuti lebar device dan ukuran circle menjadi terlalu kecil.
    */
-  .home-main-container {
+  .main-layout {
     background-image: 
     /* For hero section */ radial-gradient(
         circle at 0px 0px,
@@ -784,7 +784,7 @@
     }
   }
 
-  .degalog-main-container {
+  .degalog-layout {
     background-image: radial-gradient(
         circle at 100px 200px,
         rgba(238, 122, 131, 0.05) 200px,

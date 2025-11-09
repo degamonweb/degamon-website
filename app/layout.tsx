@@ -31,7 +31,9 @@ export default function RootLayout({
   return (
     <html lang="id">
       <body
-        className={`${fontVariables.join(" ")} antialiased bg-white`}
+        className={`root-layout ${fontVariables.join(
+          " "
+        )} antialiased bg-white`}
         cz-shortcut-listen="true">
         {children}
       </body>

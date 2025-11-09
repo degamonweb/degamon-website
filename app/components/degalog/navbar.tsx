@@ -15,7 +15,7 @@ import Link from "next/link";
 
 export default function Navbar() {
   return (
-    <div className="degalog-navbar flex justify-between items-center p-[10px] mb-[40px]">
+    <div className="degalog-navbar flex justify-between items-center p-[10px]">
       <div className="left-side">
         <div className="relative logo-container w-[87px] md:w-[120px] h-[40px] md:h-[55px]">
           <Link href="/">

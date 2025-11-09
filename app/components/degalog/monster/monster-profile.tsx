@@ -11,15 +11,15 @@ export default function MonsterProfile({
   tags: string[];
 }) {
   return (
-    <div className="flex flex-col gap-[20px] mb-[40px]">
+    <div className="flex flex-col gap-[20px] mb-[40px] md:mb-[50px]">
       <div className="monster-profile-top flex items-center gap-[10px]">
         <div className="monster-avatar-container relative w-[100px] h-[100px]">
-          <div className="monster-labels-container absolute top-0 right-0 translate-x-3/4 -translate-y-1/2 z-10 flex gap-[4px]">
+          <div className="monster-labels-container absolute top-0 right-0 translate-x-3/4 -translate-y-1/2 z-10 flex gap-[4px] md:gap-[5px]">
             <div className="worlds-element-label w-fit flex items-center gap-[5px] p-[10px] rounded-[6px] bg-grassElementLabel-bgColorSolid border border-grassElement-color">
-              <LeafIcon className="w-[14px] h-[14px] text-grassElement-color" />
+              <LeafIcon className="w-[14px] md:w-[16px] h-[14px] md:h-[16px] text-grassElement-color" />
             </div>
             <div className="worlds-element-label w-fit flex items-center gap-[5px] p-[10px] rounded-[6px] bg-lightningElementLabel-bgColorSolid border border-lightningElement-color">
-              <LightningIcon className="w-[14px] h-[14px] text-lightningElement-color" />
+              <LightningIcon className="w-[14px] md:w-[16px] h-[14px] md:h-[16px] text-lightningElement-color" />
             </div>
           </div>
           <Image
@@ -30,7 +30,7 @@ export default function MonsterProfile({
           />
         </div>
         <div className="monster-name-tag flex items-center gap-[10px]">
-          <div className="monster-name font-sans-headline font-medium text-[38px] leading-12.5 text-lightningElement-color">
+          <div className="monster-name font-sans-headline font-medium text-[38px] md:text-[50px] leading-12.5 text-lightningElement-color">
             {name}
           </div>
           <div className="monster-main-tag px-[10px] py-[2px] bg-lightningElement-color rounded-[4px] font-sans-paragraph font-medium text-lg leading-7 text-white">
