@@ -10,9 +10,28 @@ import {
   LightningIcon,
   MoonStarsIcon,
   MountainsIcon,
+  type Icon,
 } from "@phosphor-icons/react";
 
-const worldsElements = [
+type ElementName =
+  | "fire"
+  | "ground"
+  | "water"
+  | "lightning"
+  | "colorless"
+  | "grass"
+  | "darkness"
+  | "steel"
+  | "psychic";
+
+type WorldElement = {
+  name: string;
+  elementName: ElementName;
+  description: string;
+  icon: Icon;
+};
+
+const worldsElements: WorldElement[] = [
   {
     name: "Api",
     elementName: "fire",
@@ -78,37 +97,101 @@ const worldsElements = [
   },
 ];
 
+const cardTWStyles = {
+  fire: {
+    bgColor: `bg-fireElementLabel-bgColorTrasnparent/30`,
+    borderColor: `border-fireElement-color`,
+    textColor: `text-fireElement-color`,
+    hover: {
+      bgColor: `hover:bg-fireElementLabel-bgColorSolid`,
+    },
+  },
+  ground: {
+    bgColor: `bg-groundElementLabel-bgColorTrasnparent/30`,
+    borderColor: `border-groundElement-color`,
+    textColor: `text-groundElement-color`,
+    hover: {
+      bgColor: `hover:bg-groundElementLabel-bgColorSolid`,
+    },
+  },
+  water: {
+    bgColor: `bg-waterElementLabel-bgColorTrasnparent/30`,
+    borderColor: `border-waterElement-color`,
+    textColor: `text-waterElement-color`,
+    hover: {
+      bgColor: `hover:bg-waterElementLabel-bgColorSolid`,
+    },
+  },
+  lightning: {
+    bgColor: `bg-lightningElementLabel-bgColorTrasnparent/30`,
+    borderColor: `border-lightningElement-color`,
+    textColor: `text-lightningElement-color`,
+    hover: {
+      bgColor: `hover:bg-lightningElementLabel-bgColorSolid`,
+    },
+  },
+  colorless: {
+    bgColor: `bg-colorlessElementLabel-bgColorTrasnparent/30`,
+    borderColor: `border-colorlessElement-color`,
+    textColor: `text-colorlessElement-color`,
+    hover: {
+      bgColor: `hover:bg-colorlessElementLabel-bgColorSolid`,
+    },
+  },
+  grass: {
+    bgColor: `bg-grassElementLabel-bgColorTrasnparent/30`,
+    borderColor: `border-grassElement-color`,
+    textColor: `text-grassElement-color`,
+    hover: {
+      bgColor: `hover:bg-grassElementLabel-bgColorSolid`,
+    },
+  },
+  darkness: {
+    bgColor: `bg-darknessElementLabel-bgColorTrasnparent/30`,
+    borderColor: `border-darknessElement-color`,
+    textColor: `text-darknessElement-color`,
+    hover: {
+      bgColor: `hover:bg-darknessElementLabel-bgColorSolid`,
+    },
+  },
+  steel: {
+    bgColor: `bg-steelElementLabel-bgColorTrasnparent/30`,
+    borderColor: `border-steelElement-color`,
+    textColor: `text-steelElement-color`,
+    hover: {
+      bgColor: `hover:bg-steelElementLabel-bgColorSolid`,
+    },
+  },
+  psychic: {
+    bgColor: `bg-psychicElementLabel-bgColorTrasnparent/30`,
+    borderColor: `border-psychicElement-color`,
+    textColor: `text-psychicElement-color`,
+    hover: {
+      bgColor: `hover:bg-psychicElementLabel-bgColorSolid`,
+    },
+  },
+};
+
 export default function WorldsElements() {
   {
     /* TODO: Tambahkan efek dropdown deskripsi ketika elemen di-hover */
   }
-  const getCardCN = (elementName: string) => {
-    return {
-      bgClassName: `bg-${elementName}ElementLabel-bgColorTrasnparent/30`,
-      borderClassName: `border-${elementName}Element-color`,
-      textLabelClassName: `text-${elementName}Element-color`,
-    };
-  };
 
   return (
     <div className="worlds-elements-grid grid grid-cols-1 md:grid-cols-3 gap-[20px] max-w-[1100px]">
-      {worldsElements.map((el, i) => {
+      {worldsElements.map((el) => {
         const Icon = el.icon;
-        const cardCN = getCardCN(el.elementName);
+        const twStyle = cardTWStyles[el.elementName];
         return (
           <div
             key={el.name}
-            className={`worlds-element-card flex flex-col gap-[20px] lg:gap-[10px] p-[20px] rounded-[12px] border-[1px] ${cardCN.bgClassName} ${cardCN.borderClassName}`}>
+            className={`worlds-element-card flex flex-col gap-[20px] lg:gap-[10px] p-[20px] rounded-[12px] border-[1px] ${twStyle.bgColor} ${twStyle.borderColor} ${twStyle.hover.bgColor}`}>
             {/* Label */}
             <div
-              className={`worlds-element-label w-fit flex items-center gap-[5px] p-[10px] rounded-[6px] border-[1px] ${cardCN.bgClassName} ${cardCN.borderClassName}`}>
-              <Icon
-                width={16}
-                height={16}
-                className={`${cardCN.textLabelClassName}`}
-              />
+              className={`worlds-element-label w-fit flex items-center gap-[5px] p-[10px] rounded-[6px] border-[1px] ${twStyle.bgColor} ${twStyle.borderColor}`}>
+              <Icon width={16} height={16} className={`${twStyle.textColor}`} />
               <span
-                className={`font-sans-paragraph text-xs leading-4 ${cardCN.textLabelClassName}`}>
+                className={`font-sans-paragraph text-xs leading-4 ${twStyle.textColor}`}>
                 {el.name}
               </span>
             </div>
