@@ -640,7 +640,7 @@
       );
   }
 
-  .chose-monster-section {
+  .choose-monster-section {
     background-image: radial-gradient(
       circle at 0% 50%,
       rgba(164, 199, 255, 0.3) 10%,
@@ -693,13 +693,13 @@
         rgba(238, 122, 131, 0.2) 100px,
         rgba(248, 249, 250, 0.03) 450px
       ),
-      /* For overview-chose monster section */
+      /* For overview-choose monster section */
         radial-gradient(
           circle at 0px 3200px,
           rgba(123, 174, 255, 0.2) 300px,
           rgba(248, 249, 250, 0.03) 800px
         ),
-      /* For chose monster-popular degamon section */
+      /* For choose monster-popular degamon section */
         radial-gradient(
           circle at 100% 4500px,
           rgba(238, 122, 131, 0.2) 300px,
@@ -752,13 +752,13 @@
           rgba(238, 122, 131, 0.2) 100px,
           rgba(248, 249, 250, 0.03) 450px
         ),
-        /* For overview-chose monster section */
+        /* For overview-choose monster section */
           radial-gradient(
             circle at 0px 3200px,
             rgba(123, 174, 255, 0.2) 300px,
             rgba(248, 249, 250, 0.03) 800px
           ),
-        /* For chose monster-popular degamon section */
+        /* For choose monster-popular degamon section */
           radial-gradient(
             circle at 100% 4500px,
             rgba(238, 122, 131, 0.2) 300px,

@@ -4,7 +4,7 @@ import OverviewCardsSwiper from "./overview-cards-swiper";
 
 export default function Overview() {
   return (
-    <section className="overview-section px-[20px] md:px-[40px]">
+    <section id="overview" className="overview-section px-[20px] md:px-[40px]">
       <div
         className="overview-subsection max-w-[1536px] mx-auto relative bg-[url(/assets/home/bg-overview-mobile.png)] md:bg-[url(/assets/home/bg-overview.png)] bg-no-repeat"
         style={{ backgroundSize: "100% 100%" }}>

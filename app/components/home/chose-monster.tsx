@@ -6,7 +6,9 @@ import RunningText from "./running-text";
 export default function ChoseMonster() {
   return (
     <>
-      <section className="chose-monster-section pt-[50px] flex flex-col gap-[50px]">
+      <section
+        id="choose-monster"
+        className="choose-monster-section pt-[50px] flex flex-col gap-[50px]">
         {/* Teks berjalan */}
         <RunningText bgColor="red" text="Berburu Monster, Mulai Sekarang!" />
 
