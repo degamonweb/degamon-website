@@ -26,9 +26,9 @@ export default async function Page({
       />
       <Btns />
       <MonsterDetails />
-      <MonsterStats />
+      {/* <MonsterStats /> */}
       <MonsterGalleryCard />
-      <BestTeams />
+      {/* <BestTeams /> */}
     </div>
   );
 }

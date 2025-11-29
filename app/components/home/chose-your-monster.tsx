@@ -1,17 +1,37 @@
-// chose-your-monster.tsx
 "use client";
 
+import { useState } from "react";
 import {
-  CaretDownIcon,
   FunnelSimpleIcon,
   DiamondsFourIcon,
   ChartDonutIcon,
   HeartBreakIcon,
   CompassRoseIcon,
-  CaretRightIcon,
 } from "@phosphor-icons/react";
+import FilterDropdown from "./filter-dropdown";
 
+// --- DATA STATIS ---
+const ELEMENTS = ["Api", "Air", "Tumbuhan", "Tanah", "Kegelapan", "Listrik"];
+const STATS = [
+  "HP",
+  "Serangan",
+  "Serangan Spesial",
+  "Bertahan",
+  "Bertahan Spesial",
+  "Kecepatan",
+];
+const WEAKNESSES = ["Api", "Air", "Tumbuhan", "Tanah", "Kegelapan", "Listrik"];
+const SORT_OPTIONS = ["A sampai Z", "Z sampai A"];
+
+// --- KOMPONEN UTAMA ---
 export default function ChoseYourMonster() {
+  // State untuk menyimpan pilihan user
+  const [filterElements, setFilterElements] = useState<string[]>([]);
+  const [filterStats, setFilterStats] = useState<string[]>([]);
+  const [filterWeakness, setFilterWeakness] = useState<string[]>([]);
+  const defaultSortBy = ["A sampai Z"];
+  const [sortBy, setSortBy] = useState<string[]>(defaultSortBy);
+
   return (
     <div className="chose-your-monster flex flex-col gap-[20px] md:gap-[40px] p-[20px] md:p-[30px] bg-white rounded-[12px] border border-neutral-300">
       {/* Baris Judul */}
@@ -24,56 +44,62 @@ export default function ChoseYourMonster() {
             Pilih monster andalanmu!
           </div>
         </div>
-        <div className="hidden md:block font-sans-paragraph text-sm font-semibold text-red-400">
+        <div className="hidden md:block font-sans-paragraph text-sm font-semibold text-red-400 cursor-pointer hover:underline">
           Lihat selengkapnya
         </div>
       </div>
 
       {/* Baris Tombol Filter */}
-      <div className="flex justify-between items-center gap-[10px] flex-wrap">
-        <div className="flex gap-[10px] lg:gap-[16px]">
-          <button className="btn flex items-center gap-[5px] md:gap-[10px] px-[10px] md:px-[20px] py-[10px] rounded-[8px] bg-red-200 text-white">
-            <DiamondsFourIcon className="w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
-            <span className="hidden md:inline font-sans-paragraph font-semibold">
-              Elemen
-            </span>
-            <CaretDownIcon
-              weight="bold"
-              className="w-[14px] lg:w-[16px] h-[14px] lg:h-[16px]"
-            />
-          </button>
-          <button className="btn flex items-center gap-[5px] md:gap-[10px] px-[10px] md:px-[20px] py-[10px] rounded-[8px] bg-red-200 text-white">
-            <ChartDonutIcon className="w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
-            <span className="hidden md:inline font-sans-paragraph font-semibold">
-              Statistik
-            </span>
-            <CaretDownIcon
-              weight="bold"
-              className="w-[14px] lg:w-[16px] h-[14px] lg:h-[16px]"
-            />
-          </button>
-          <button className="btn flex items-center gap-[5px] md:gap-[10px] px-[10px] md:px-[20px] py-[10px] rounded-[8px] bg-red-200 text-white">
-            <HeartBreakIcon className="w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
-            <span className="hidden md:inline font-sans-paragraph font-semibold">
-              Kelemahan
-            </span>
-            <CaretDownIcon
-              weight="bold"
-              className="w-[14px] lg:w-[16px] h-[14px] lg:h-[16px]"
-            />
-          </button>
+      <div className="flex justify-between items-center gap-[10px] flex-wrap relative z-10">
+        <div className="flex gap-[10px] lg:gap-[16px] flex-wrap">
+          {/* Dropdown 1: Elemen */}
+          <FilterDropdown
+            label="Tipe Elemen"
+            options={ELEMENTS}
+            icon={
+              <DiamondsFourIcon className="w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
+            }
+            selected={filterElements}
+            onChange={setFilterElements}
+          />
+
+          {/* Dropdown 2: Statistik */}
+          <FilterDropdown
+            label="Statistik"
+            options={STATS}
+            icon={
+              <ChartDonutIcon className="w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
+            }
+            selected={filterStats}
+            onChange={setFilterStats}
+          />
+
+          {/* Dropdown 3: Kelemahan */}
+          <FilterDropdown
+            label="Kelemahan"
+            options={WEAKNESSES}
+            icon={
+              <HeartBreakIcon className="w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
+            }
+            selected={filterWeakness}
+            onChange={setFilterWeakness}
+          />
         </div>
+
+        {/* Dropdown 4: Urutkan (Align Right & Mode Radio) */}
         <div className="">
-          <button className="btn flex items-center gap-[5px] md:gap-[10px] px-[10px] md:px-[20px] py-[10px] rounded-[8px] bg-red-200 text-white">
-            <FunnelSimpleIcon className="w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
-            <span className="hidden md:inline font-sans-paragraph font-semibold">
-              Urutkan Berdasarkan
-            </span>
-            <CaretDownIcon
-              weight="bold"
-              className="w-[14px] lg:w-[16px] h-[14px] lg:h-[16px]"
-            />
-          </button>
+          <FilterDropdown
+            label="Urutkan Berdasarkan"
+            options={SORT_OPTIONS}
+            align="right"
+            isSort={true}
+            icon={
+              <FunnelSimpleIcon className="w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
+            }
+            selected={sortBy}
+            defaultSelected={defaultSortBy}
+            onChange={setSortBy}
+          />
         </div>
       </div>
     </div>

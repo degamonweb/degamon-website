@@ -185,7 +185,7 @@ export default function WorldsElements() {
         return (
           <div
             key={el.name}
-            className={`worlds-element-card flex flex-col gap-[20px] lg:gap-[10px] p-[20px] rounded-[12px] border-[1px] ${twStyle.bgColor} ${twStyle.borderColor} ${twStyle.hover.bgColor}`}>
+            className={`worlds-element-card flex flex-col gap-[20px] lg:gap-[10px] p-[20px] rounded-[12px] border-[1px] transition-colors ${twStyle.bgColor} ${twStyle.borderColor} ${twStyle.hover.bgColor}`}>
             {/* Label */}
             <div
               className={`worlds-element-label w-fit flex items-center gap-[5px] p-[10px] rounded-[6px] border-[1px] ${twStyle.bgColor} ${twStyle.borderColor}`}>

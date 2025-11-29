@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { LeafIcon, LightningIcon } from "@phosphor-icons/react";
+import Link from "next/link";
 
 // Data monster tiruan untuk demonstrasi
 const monsters = [
@@ -29,11 +30,13 @@ export default function Cards() {
 
   return (
     <div className="monster-cards grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-[20px] lg:gap-[10px] mb-[30px]">
-      {monsters.slice(0, maxPreviewCard).map((monster) => {
+      {monsters.slice(0, maxPreviewCard).map((monster, i) => {
+        const monsterId = "000" + String(i + 1);
         return (
-          <div
+          <Link
+            href={`/degalog/${monsterId}`}
             key={monster.id}
-            className="monster-card bg-white rounded-[16px] shadow-card overflow-hidden flex flex-col group p-[10px] md:p-[20px] gap-[20px] w-full">
+            className="monster-card bg-white rounded-[16px] shadow-card overflow-hidden flex flex-col group p-[10px] md:p-[20px] gap-[20px] w-full hover:scale-105 transition-transform">
             <div className="monster-card-image relative bg-neutral-100 aspect-square w-full">
               <Image
                 src="/assets/lumery1.png"
@@ -81,7 +84,7 @@ export default function Cards() {
                 </div>
               </div>
             </div>
-          </div>
+          </Link>
         );
       })}
     </div>

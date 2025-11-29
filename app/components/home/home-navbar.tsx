@@ -14,7 +14,7 @@ import Link from "next/link";
 export default function HomeNavbar() {
   return (
     <nav className="navbar-section w-full h-[100px] p-[25px] flex items-center justify-between z-50">
-      <div className="navbar-left-side flex items-center gap-[10px]">
+      <div className="navbar-left-side hidden _flex items-center gap-[10px]">
         <HamburgerBtn />
         <div className="notinote-grouped-btn md:hidden text-red-500 bg-white rounded-[6px]">
           <button className="p-[10px] pr-[5px] rounded-[6px]">
@@ -28,7 +28,7 @@ export default function HomeNavbar() {
           <MoonIcon className="w-[16px] lg:w-[18px] h-[16px] lg:h-[18px]" />
         </button>
       </div>
-      <div className="navbar-right-side flex items-center gap-[10px]">
+      <div className="navbar-right-side hidden _flex items-center gap-[10px]">
         <button className="theme-toggle-btn hidden lg:block text-red-500 bg-white p-[10px] rounded-[6px]">
           <MoonIcon className="w-[16px] lg:w-[18px] h-[16px] lg:h-[18px]" />
         </button>

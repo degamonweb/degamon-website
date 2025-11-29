@@ -42,7 +42,7 @@ export default function Navbar() {
             Saluran
           </Link>
         </div>
-        <div className="nav-btns flex items-center gap-[6px]">
+        <div className="nav-btns hidden _flex items-center gap-[6px]">
           {/* Tombol toggle tema */}
           <button className="theme-toggle-btn hidden md:block text-red-500 bg-white p-[10px] rounded-[6px] border border-red-500">
             <MoonIcon className="w-[18px] h-[18px]" />

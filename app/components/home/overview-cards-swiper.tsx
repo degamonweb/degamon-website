@@ -23,7 +23,7 @@ export default function OverviewCardsSwiper() {
           grabCursor={true}
           centeredSlides={true}
           slidesPerView={3}
-          initialSlide={7}
+          initialSlide={0}
           spaceBetween={50}
           coverflowEffect={{
             rotate: 0,

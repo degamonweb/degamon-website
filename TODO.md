@@ -45,9 +45,22 @@
   3. Degamon terpopuler x2 (done)
   4. Koleksi terpopuler x2 (done)
 
-## Tanggal Setelahnya
+## 29 November 2025
 
-- Buat komponen rusable HomeSwiper untuk semua swiper yang ada di halaman Home
-- Menggunakan komponen HomePagination pada HomeSwiper
-- Kerjakan TODO
-- Desain halaman home menjadi responsif
+A. Home
+
+- Hover card elemen yang membentuk dunia smooth (done)
+- & Terdapat dropdown
+- Dropdown pilih monster andalanmu (kurang bagian mobile)
+- Hover card monster + hyperlink ke halaman detail (done)
+
+B. Degalog
+
+- Search, filter, sorting monster
+- Hover card monster + hyperlink ke halaman detail (done)
+- Pagination
+
+C. Detail
+
+- Hide statistik (done)
+- Hide tim terbaik (done)
