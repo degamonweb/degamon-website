@@ -1,7 +1,9 @@
+// filter-dropdown.tsx
 "use client";
 
 import { useState, useRef, useEffect } from "react";
 import { CaretDownIcon, CheckIcon } from "@phosphor-icons/react";
+import { XIcon } from "lucide-react";
 
 // --- TIPE PROPS KOMPONEN DROPDOWN ---
 interface FilterDropdownProps {
@@ -13,6 +15,7 @@ interface FilterDropdownProps {
   selected: string[];
   defaultSelected?: string[];
   onChange: (items: string[]) => void;
+  className?: string;
 }
 // --- KOMPONEN DROPDOWN (Reusable) ---
 export default function FilterDropdown({
@@ -24,9 +27,12 @@ export default function FilterDropdown({
   selected,
   defaultSelected = [],
   onChange,
+  className = "relative",
 }: FilterDropdownProps) {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  // State sementara untuk mobile agar user harus klik "Konfirmasi" dulu baru apply
+  const [tempSelected, setTempSelected] = useState<string[]>(selected);
 
   // Effect: Menutup dropdown jika klik di luar area komponen
   useEffect(() => {
@@ -46,27 +52,35 @@ export default function FilterDropdown({
   const handleSelect = (option: string) => {
     if (isSort) {
       // Mode Sort: Hanya boleh pilih 1 (ganti langsung)
-      onChange([option]);
+      setTempSelected([option]);
     } else {
       // Mode Filter: Boleh pilih banyak (toggle)
-      if (selected.includes(option)) {
-        onChange(selected.filter((item) => item !== option)); // Hapus
+      if (tempSelected.includes(option)) {
+        setTempSelected(tempSelected.filter((item) => item !== option)); // Hapus
       } else {
-        onChange([...selected, option]); // Tambah
+        setTempSelected([...tempSelected, option]); // Tambah
       }
     }
   };
 
+  // Logic Confirm
+  const handleConfirm = () => {
+    onChange(tempSelected);
+    setIsOpen(false);
+  };
+
   // Logic Reset
   const handleReset = () => {
+    setTempSelected(defaultSelected);
     onChange(defaultSelected);
+    setIsOpen(false);
   };
 
   // Cek apakah ada filter yang aktif untuk styling tombol
   const isActive = selected.length > 0;
 
   return (
-    <div className="relative" ref={dropdownRef}>
+    <div className={className} ref={dropdownRef}>
       {/* Tombol Trigger */}
       <button
         onClick={() => setIsOpen(!isOpen)}
@@ -84,12 +98,97 @@ export default function FilterDropdown({
         />
       </button>
 
-      {/* Konten Dropdown (Popup) */}
+      {/* Konten Dropdown Mobile (Popup) */}
+
+      {isOpen && (
+        <div className="fixed inset-0 z-50 md:hidden flex flex-col justify-end">
+          {/* Backdrop Gelap */}
+          <div
+            className="absolute inset-0 bg-black/60 backdrop-blur-sm animate-in fade-in duration-300"
+            onClick={() => setIsOpen(false)}
+          />
+
+          {/* Konten Drawer Slide Up */}
+          <div className="relative w-full bg-white rounded-t-[20px] p-5 shadow-2xl animate-in slide-in-from-bottom duration-300 max-h-[85vh] flex flex-col">
+            {/* Header Mobile */}
+            <div className="flex items-center justify-between mb-2 relative">
+              <div className="w-8" /> {/* Spacer */}
+              <h3 className="text-red-500 font-bold text-lg text-center">
+                Filter {label}
+              </h3>
+              <button
+                onClick={() => setIsOpen(false)}
+                className="w-8 h-8 flex items-center justify-center text-neutral-400 hover:text-neutral-600">
+                <XIcon size={24} />
+              </button>
+            </div>
+
+            {/* Garis Separator Header */}
+            <div className="w-full h-[1px] bg-red-100 mb-5 mt-2" />
+
+            {/* List Option Grid */}
+            <div className="grid grid-cols-2 gap-3 overflow-y-auto pr-1 pb-4">
+              {options.map((option, idx) => {
+                const isChecked = tempSelected.includes(option);
+                return (
+                  <label
+                    key={idx}
+                    className={`flex items-center justify-between px-4 py-3 rounded-[8px] border cursor-pointer transition-all duration-200 ${
+                      isChecked
+                        ? "border-red-300 bg-white shadow-sm"
+                        : "border-neutral-200 bg-white text-neutral-400"
+                    }`}>
+                    <span
+                      className={`text-sm font-medium ${
+                        isChecked ? "text-red-400" : "text-neutral-400"
+                      }`}>
+                      {option}
+                    </span>
+                    <input
+                      type="checkbox"
+                      className="hidden"
+                      checked={isChecked}
+                      onChange={() => handleSelect(option)}
+                    />
+                    {/* Custom Checkbox UI Mobile */}
+                    <div
+                      className={`w-5 h-5 rounded-[4px] border flex items-center justify-center transition-colors ${
+                        isChecked
+                          ? "border-red-400 bg-white"
+                          : "border-neutral-300 bg-white"
+                      }`}>
+                      {isChecked && (
+                        <div className="w-3 h-3 bg-red-400 rounded-[2px]" />
+                      )}
+                    </div>
+                  </label>
+                );
+              })}
+            </div>
+
+            {/* Footer Buttons Mobile */}
+            <div className="flex gap-3 mt-4 pt-2 border-t border-neutral-50">
+              <button
+                onClick={handleReset}
+                className="flex-1 py-3 px-4 rounded-[8px] bg-red-50 text-red-500 text-sm font-bold border border-red-100 active:scale-95 transition-transform">
+                Reset
+              </button>
+              <button
+                onClick={handleConfirm}
+                className="flex-1 py-3 px-4 rounded-[8px] bg-red-500 text-white text-sm font-bold shadow-lg shadow-red-200 active:scale-95 transition-transform">
+                Konfirmasi
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Konten Dropdown Desktop (Popup) */}
       {isOpen && (
         <div
           className={`absolute top-[calc(100%+8px)] ${
             align === "right" ? "right-0" : "left-0"
-          } w-[240px] bg-white rounded-[12px] shadow-xl border border-neutral-100 z-50 overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-200`}>
+          } w-[240px] bg-white rounded-[12px] shadow-xl border border-neutral-100 z-50 overflow-hidden hidden md:flex flex-col animate-in fade-in zoom-in-95 duration-200`}>
           {/* Header Mobile (Optional untuk memperjelas konteks di layar kecil) */}
           <div className="p-3 border-b border-neutral-100 md:hidden bg-neutral-50">
             <span className="font-semibold text-red-500 text-sm">{label}</span>
@@ -98,7 +197,7 @@ export default function FilterDropdown({
           {/* List Item */}
           <div className="flex flex-col p-2 max-h-[300px] overflow-y-auto">
             {options.map((option, idx) => {
-              const isChecked = selected.includes(option);
+              const isChecked = tempSelected.includes(option);
               return (
                 <label
                   key={idx}
@@ -140,12 +239,12 @@ export default function FilterDropdown({
           <div className="p-3 bg-white border-t border-neutral-100 flex gap-2">
             <button
               className="flex-1 py-2 px-3 rounded-[6px] border border-red-200 text-red-400 text-xs font-bold hover:bg-red-50 transition-colors"
-              onClick={handleReset}>
+              onClick={() => handleReset()}>
               Reset
             </button>
             <button
               className="flex-1 py-2 px-3 rounded-[6px] bg-red-500 text-white text-xs font-bold hover:bg-red-600 shadow-md shadow-red-200 transition-colors"
-              onClick={() => setIsOpen(false)}>
+              onClick={() => handleConfirm()}>
               Konfirmasi
             </button>
           </div>

@@ -7,30 +7,38 @@ import Link from "next/link";
 
 // Data monster tiruan untuk demonstrasi
 const monsters = [
-  { id: 1, name: "Lumery", likes: 100, label: "Segera Hadir", tag: "#0001" },
-  { id: 2, name: "Lumery", likes: 100, label: "Baru", tag: "#0001" },
-  { id: 3, name: "Lumery", likes: 100, label: "Baru", tag: "#0001" },
-  { id: 4, name: "Lumery", likes: 100, label: null, tag: "#0001" },
-  { id: 5, name: "Lumery", likes: 100, label: null, tag: "#0001" },
-  { id: 6, name: "Lumery", likes: 100, label: null, tag: "#0001" },
-  { id: 7, name: "Lumery", likes: 100, label: null, tag: "#0001" },
-  { id: 8, name: "Lumery", likes: 100, label: null, tag: "#0001" },
-  { id: 9, name: "Lumery", likes: 100, label: null, tag: "#0001" },
-  { id: 10, name: "Lumery", likes: 100, label: null, tag: "#0001" },
-  { id: 11, name: "Lumery", likes: 100, label: null, tag: "#0001" },
-  { id: 12, name: "Lumery", likes: 100, label: null, tag: "#0001" },
-  { id: 13, name: "Lumery", likes: 100, label: null, tag: "#0001" },
-  { id: 14, name: "Lumery", likes: 100, label: null, tag: "#0001" },
-  { id: 15, name: "Lumery", likes: 100, label: null, tag: "#0001" },
-  { id: 16, name: "Lumery", likes: 100, label: null, tag: "#0001" },
+  { id: 1, name: "Lumery1", likes: 100, label: "Segera Hadir", tag: "#0001" },
+  { id: 2, name: "Lumery2", likes: 100, label: "Baru", tag: "#0001" },
+  { id: 3, name: "Lumery3", likes: 100, label: "Baru", tag: "#0001" },
+  { id: 4, name: "Lumery4", likes: 100, label: null, tag: "#0001" },
+  { id: 5, name: "Lumery5", likes: 100, label: null, tag: "#0001" },
+  { id: 6, name: "Lumery6", likes: 100, label: null, tag: "#0001" },
+  { id: 7, name: "Lumery7", likes: 100, label: null, tag: "#0001" },
+  { id: 8, name: "Lumery8", likes: 100, label: null, tag: "#0001" },
+  { id: 9, name: "Lumery9", likes: 100, label: null, tag: "#0001" },
+  { id: 10, name: "Lumery10", likes: 100, label: null, tag: "#0001" },
+  { id: 11, name: "Lumery11", likes: 100, label: null, tag: "#0001" },
+  { id: 12, name: "Lumery12", likes: 100, label: null, tag: "#0001" },
+  { id: 13, name: "Lumery13", likes: 100, label: null, tag: "#0001" },
+  { id: 14, name: "Lumery14", likes: 100, label: null, tag: "#0001" },
+  { id: 15, name: "Lumery15", likes: 100, label: null, tag: "#0001" },
+  { id: 16, name: "Lumery16", likes: 100, label: null, tag: "#0001" },
 ];
 
-export default function Cards() {
+type CardsProps = { query: string; currentPage: number };
+
+export default function Cards({ query, currentPage }: CardsProps) {
   const maxPreviewCard = 8;
+
+  const filteredMonsters = query
+    ? monsters.filter((monster) => {
+        return monster.name.includes(query);
+      })
+    : monsters;
 
   return (
     <div className="monster-cards grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-[20px] lg:gap-[10px] mb-[30px]">
-      {monsters.slice(0, maxPreviewCard).map((monster, i) => {
+      {filteredMonsters.slice(0, maxPreviewCard).map((monster, i) => {
         const monsterId = "000" + String(i + 1);
         return (
           <Link

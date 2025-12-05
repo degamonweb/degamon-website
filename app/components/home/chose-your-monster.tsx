@@ -1,3 +1,6 @@
+// Buatkan komponen filter dropdown khusus untuk tampilan mobile. Saat tombol filter/sortir diklik, komponen akan muncul dari bawah ke atas secara smooth. Tampilan komponennya seperti gambar yang saya cantumkan.
+
+// chose-your-monster.tsx
 "use client";
 
 import { useState } from "react";
@@ -54,7 +57,7 @@ export default function ChoseYourMonster() {
         <div className="flex gap-[10px] lg:gap-[16px] flex-wrap">
           {/* Dropdown 1: Elemen */}
           <FilterDropdown
-            label="Tipe Elemen"
+            label="Elemen"
             options={ELEMENTS}
             icon={
               <DiamondsFourIcon className="w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />

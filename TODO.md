@@ -51,7 +51,7 @@ A. Home
 
 - Hover card elemen yang membentuk dunia smooth (done)
 - & Terdapat dropdown
-- Dropdown pilih monster andalanmu (kurang bagian mobile)
+- Dropdown pilih monster andalanmu (done)
 - Hover card monster + hyperlink ke halaman detail (done)
 
 B. Degalog
