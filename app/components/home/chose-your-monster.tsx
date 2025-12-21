@@ -67,7 +67,7 @@ export default function ChoseYourMonster() {
           />
 
           {/* Dropdown 2: Statistik */}
-          <FilterDropdown
+          {/* <FilterDropdown
             label="Statistik"
             options={STATS}
             icon={
@@ -75,7 +75,7 @@ export default function ChoseYourMonster() {
             }
             selected={filterStats}
             onChange={setFilterStats}
-          />
+          /> */}
 
           {/* Dropdown 3: Kelemahan */}
           <FilterDropdown

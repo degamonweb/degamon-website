@@ -55,7 +55,7 @@ export default function Search({
           />
           {/* Kolom Tombol Filter Desktop */}
           <div className="hidden lg:flex justify-between gap-[10px] md:gap-[16px] flex-wrap sm:flex-nowrap">
-            <div className="grid grid-cols-[auto_1px_auto_1px_auto] md:grid-cols-[auto_1px_auto_1px_auto_1px] w-full gap-[10px] lg:gap-[16px]">
+            <div className="grid grid-cols-[auto_1px_auto] md:grid-cols-[auto_1px_auto_1px] w-full gap-[10px] lg:gap-[16px]">
               {/* Dropdown 1: Elemen */}
               <FilterDropdown
                 label="Elemen"
@@ -72,7 +72,7 @@ export default function Search({
               </div>
 
               {/* Dropdown 2: Statistik */}
-              <FilterDropdown
+              {/* <FilterDropdown
                 label="Statistik"
                 options={STATS}
                 icon={
@@ -80,11 +80,11 @@ export default function Search({
                 }
                 selected={filterStats}
                 onChange={setFilterStats}
-              />
+              /> */}
 
-              <div className="verical-bar-container flex items-center">
+              {/* <div className="verical-bar-container flex items-center">
                 <div className="vertical-bar w-[1px] h-[30px] md:h-full bg-red-500"></div>
-              </div>
+              </div> */}
 
               {/* Dropdown 3: Kelemahan */}
               <FilterDropdown

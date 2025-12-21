@@ -10,6 +10,38 @@ import "swiper/css/navigation";
 
 import Image from "next/image";
 import useWindowSize from "@/hooks/useWindowSize";
+import { MonsterCard } from "@/types";
+
+const monsterCards: MonsterCard[] = [
+  {
+    id: "008",
+    image: "/assets/monster-cards/008 Abyssaurus.webp",
+    name: "Abyssaurus",
+    elements: ["darkness", "lightning"],
+    description: "",
+    creator: "Heris",
+    illustrator: "Heris",
+  },
+  {
+    id: "011",
+    image: "/assets/monster-cards/011 Aemond.webp",
+    name: "Aemond",
+    elements: ["colorless", "lightning"],
+    description: "",
+    creator: "FARIZQI",
+    illustrator: "FARIZQI",
+  },
+  {
+    id: "019",
+    image: "/assets/monster-cards/019 Aisnix.webp",
+    name: "Aisnix",
+    elements: ["darkness", "water"],
+    description: "",
+    creator: "Tika",
+    illustrator: "Tika",
+  },
+  // lanjutkan
+];
 
 export default function OverviewCardsSwiper() {
   // const { width } = useWindowSize();
@@ -40,21 +72,19 @@ export default function OverviewCardsSwiper() {
           }}
           modules={[EffectCoverflow, Pagination]}
           className="swiper_container overview-cards-swiper">
-          {Array(15)
-            .fill(null)
-            .map((_, i) => (
-              <SwiperSlide
-                key={i}
-                className="flex items-center justify-center rounded-2xl">
-                <Image
-                  src={"/assets/koalidra-card.png"}
-                  width={300}
-                  height={300}
-                  alt=""
-                  className="w-full h-auto"
-                />
-              </SwiperSlide>
-            ))}
+          {monsterCards.map((card, i) => (
+            <SwiperSlide
+              key={i}
+              className="flex items-center justify-center rounded-2xl">
+              <Image
+                src={card.image}
+                width={300}
+                height={300}
+                alt=""
+                className="w-full h-auto"
+              />
+            </SwiperSlide>
+          ))}
           <div className="slider-controller pt-10">
             <div className="swiper-pagination"></div>
           </div>

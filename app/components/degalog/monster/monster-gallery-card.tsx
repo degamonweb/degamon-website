@@ -26,13 +26,13 @@ export default function MonsterGalleryCard() {
                 </button>
               </div>
               <div className="monster-gallery-container relative w-full aspect-[380/305]">
-                <Image
+                {/* <Image
                   src="/assets/degalog/monster/monster-gallery.png"
                   alt=""
                   fill
-                  className="monster-gallery"
+                  className="monster-gallery opacity-0"
                   style={{ objectFit: "contain" }}
-                />
+                /> */}
               </div>
             </div>
             <div className="vertical-bar bg-white"></div>
@@ -44,9 +44,9 @@ export default function MonsterGalleryCard() {
                 <button className="shrink-0 px-[20px] py-[10px] bg-red-400 rounded-[8px] border border-red-300 text-red-100">
                   Landscape
                 </button>
-                <button className="shrink-0 px-[20px] py-[10px] bg-red-400 rounded-[8px] border border-red-300 text-red-100">
+                {/* <button className="shrink-0 px-[20px] py-[10px] bg-red-400 rounded-[8px] border border-red-300 text-red-100">
                   Fanart
-                </button>
+                </button> */}
               </div>
               <div className="monster-card-container relative w-full aspect-[380/264]">
                 <Image

@@ -19,7 +19,7 @@ export default function Home() {
       {/* <PopularIllustrators /> */}
       {/* <PopularCollections /> */}
       <FindDegamonWorld />
-      <News />
+      {/* <News /> */}
       <CTACards />
       <Footer />
     </div>

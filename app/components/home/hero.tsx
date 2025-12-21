@@ -89,7 +89,7 @@ export default function Hero() {
         <div className="data-overview grid md:flex grid-cols-2 md:grid-cols-none md:items-center gap-[26px] md:gap-[40px] lg:gap-[50px]">
           <div className="stats-item flex flex-col items-center gap-[2px]">
             <div className="font-sans-headline font-bold text-[36px] md:text-[42px] lg:text-5xl leading-8 md:leading-9 text-center text-red-500">
-              200+
+              50+
             </div>
             <div className="font-sans-paragraph font-normal text-xs lg:text-sm leading-4 lg:leading-5 text-center text-neutral-500">
               Pengunjung
@@ -98,7 +98,7 @@ export default function Hero() {
           <div className="hidden md:block vertical-bar w-[1px] h-[50px] rounded-full bg-neutral-200"></div>
           <div className="stats-item flex flex-col items-center gap-[2px]">
             <div className="font-sans-headline font-bold text-[36px] md:text-[42px] lg:text-5xl leading-9 text-center text-red-500">
-              200
+              15
             </div>
             <div className="font-sans-paragraph font-normal text-xs lg:text-sm leading-4 lg:leading-5 text-center text-neutral-500">
               Ilustrator
@@ -107,7 +107,7 @@ export default function Hero() {
           <div className="hidden md:block vertical-bar w-[1px] h-[50px] rounded-full bg-neutral-200"></div>
           <div className="stats-item flex flex-col items-center gap-[2px]">
             <div className="font-sans-headline font-bold text-[36px] md:text-[42px] lg:text-5xl leading-9 text-center text-red-500">
-              200
+              15
             </div>
             <div className="font-sans-paragraph font-normal text-xs lg:text-sm leading-4 lg:leading-5 text-center text-neutral-500">
               Monster
@@ -116,7 +116,7 @@ export default function Hero() {
           <div className="hidden md:block vertical-bar w-[1px] h-[50px] rounded-full bg-neutral-200"></div>
           <div className="stats-item flex flex-col items-center gap-[2px]">
             <div className="font-sans-headline font-bold text-[36px] md:text-[42px] lg:text-5xl leading-9 text-center text-red-500">
-              200
+              0
             </div>
             <div className="font-sans-paragraph font-normal text-xs lg:text-sm leading-4 lg:leading-5 text-center text-neutral-500">
               Koleksi

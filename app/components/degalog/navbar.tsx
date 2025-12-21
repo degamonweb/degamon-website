@@ -35,9 +35,9 @@ export default function Navbar() {
           <Link href="/degalog" className="nav-link">
             DegaLog
           </Link>
-          <Link href="#" className="nav-link">
+          {/* <Link href="#" className="nav-link">
             Berita
-          </Link>
+          </Link> */}
           <Link href="#" className="nav-link">
             Saluran
           </Link>
