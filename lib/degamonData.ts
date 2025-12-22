@@ -210,7 +210,7 @@ export const degamonData: Degamon[] = [
     releaseVersion: 1,
     description:
       "https://docs.google.com/document/d/18yQS2-3dMdpHtNqx4Q-63Nb1rHc0yyX5sOxfISrbbqM/edit?usp=drivesdk",
-    image: `/assets/degalog/rogypie.webp`,
+    image: `/assets/degalog/Rogypie.webp`,
   },
   {
     number: 23,
