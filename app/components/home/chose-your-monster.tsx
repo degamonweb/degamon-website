@@ -26,14 +26,26 @@ const STATS = [
 const WEAKNESSES = ["Api", "Air", "Tumbuhan", "Tanah", "Kegelapan", "Listrik"];
 const SORT_OPTIONS = ["A sampai Z", "Z sampai A"];
 
+type ChoseYourMonsterProps = {
+  filterElements: string[];
+  filterStats: string[];
+  filterWeakness: string[];
+  defaultSortBy: string[];
+  sortBy: string[];
+  setFilterElements: (data: string[]) => void;
+  setFilterStats: (data: string[]) => void;
+  setFilterWeakness: (data: string[]) => void;
+  setSortBy: (data: string[]) => void;
+};
+
 // --- KOMPONEN UTAMA ---
-export default function ChoseYourMonster() {
+export default function ChoseYourMonster(props: ChoseYourMonsterProps) {
   // State untuk menyimpan pilihan user
-  const [filterElements, setFilterElements] = useState<string[]>([]);
-  const [filterStats, setFilterStats] = useState<string[]>([]);
-  const [filterWeakness, setFilterWeakness] = useState<string[]>([]);
-  const defaultSortBy = ["A sampai Z"];
-  const [sortBy, setSortBy] = useState<string[]>(defaultSortBy);
+  // const [filterElements, setFilterElements] = useState<string[]>([]);
+  // const [filterStats, setFilterStats] = useState<string[]>([]);
+  // const [filterWeakness, setFilterWeakness] = useState<string[]>([]);
+  // const defaultSortBy = ["A sampai Z"];
+  // const [sortBy, setSortBy] = useState<string[]>(defaultSortBy);
 
   return (
     <div className="chose-your-monster flex flex-col gap-[20px] md:gap-[40px] p-[20px] md:p-[30px] bg-white rounded-[12px] border border-neutral-300">
@@ -62,8 +74,8 @@ export default function ChoseYourMonster() {
             icon={
               <DiamondsFourIcon className="w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
             }
-            selected={filterElements}
-            onChange={setFilterElements}
+            selected={props.filterElements}
+            onChange={props.setFilterElements}
           />
 
           {/* Dropdown 2: Statistik */}
@@ -84,8 +96,8 @@ export default function ChoseYourMonster() {
             icon={
               <HeartBreakIcon className="w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
             }
-            selected={filterWeakness}
-            onChange={setFilterWeakness}
+            selected={props.filterWeakness}
+            onChange={props.setFilterWeakness}
           />
         </div>
 
@@ -99,9 +111,9 @@ export default function ChoseYourMonster() {
             icon={
               <FunnelSimpleIcon className="w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
             }
-            selected={sortBy}
-            defaultSelected={defaultSortBy}
-            onChange={setSortBy}
+            selected={props.sortBy}
+            defaultSelected={props.defaultSortBy}
+            onChange={props.setSortBy}
           />
         </div>
       </div>

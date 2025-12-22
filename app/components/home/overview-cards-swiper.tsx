@@ -10,38 +10,7 @@ import "swiper/css/navigation";
 
 import Image from "next/image";
 import useWindowSize from "@/hooks/useWindowSize";
-import { MonsterCard } from "@/types";
-
-const monsterCards: MonsterCard[] = [
-  {
-    id: "008",
-    image: "/assets/monster-cards/008 Abyssaurus.webp",
-    name: "Abyssaurus",
-    elements: ["darkness", "lightning"],
-    description: "",
-    creator: "Heris",
-    illustrator: "Heris",
-  },
-  {
-    id: "011",
-    image: "/assets/monster-cards/011 Aemond.webp",
-    name: "Aemond",
-    elements: ["colorless", "lightning"],
-    description: "",
-    creator: "FARIZQI",
-    illustrator: "FARIZQI",
-  },
-  {
-    id: "019",
-    image: "/assets/monster-cards/019 Aisnix.webp",
-    name: "Aisnix",
-    elements: ["darkness", "water"],
-    description: "",
-    creator: "Tika",
-    illustrator: "Tika",
-  },
-  // lanjutkan
-];
+import { monsterCards } from "@/app/lib/data";
 
 export default function OverviewCardsSwiper() {
   // const { width } = useWindowSize();
@@ -55,7 +24,7 @@ export default function OverviewCardsSwiper() {
           grabCursor={true}
           centeredSlides={true}
           slidesPerView={3}
-          initialSlide={0}
+          initialSlide={4}
           spaceBetween={50}
           coverflowEffect={{
             rotate: 0,

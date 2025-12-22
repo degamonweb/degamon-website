@@ -13,10 +13,10 @@ export default async function Page({
 }: {
   params: Promise<{ monsterId: string }>;
 }) {
-  // const { monster } = await params;
+  const { monsterId } = await params;
   return (
     <div className="detail-main-container relative mt-[20px] md:mt-[50px]">
-      <MonsterBgAbsolute />
+      <MonsterBgAbsolute monsterId={monsterId} />
       <BtnsRightFixed />
       <Breadcrumb />
       <MonsterProfile

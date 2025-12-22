@@ -2,8 +2,15 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { LeafIcon, LightningIcon } from "@phosphor-icons/react";
+import { HeartIcon, LeafIcon, LightningIcon } from "@phosphor-icons/react";
 import Link from "next/link";
+import {
+  MonsterElement,
+  MonsterWeaknessElement,
+} from "../home/chose-your-monster-swiper";
+import { MonsterElementName } from "@/types";
+import { Degamon } from "@/app/types";
+import { degamonData } from "@/lib/degamonData";
 
 // Data monster tiruan untuk demonstrasi
 const monsters = [
@@ -37,64 +44,103 @@ export default function Cards({ query, currentPage }: CardsProps) {
     : monsters;
 
   return (
-    <div className="monster-cards grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-[20px] lg:gap-[10px] mb-[30px]">
-      {filteredMonsters.slice(0, maxPreviewCard).map((monster, i) => {
-        const monsterId = "000" + String(i + 1);
-        return (
-          <Link
-            href={`/degalog/${monsterId}`}
-            key={monster.id}
-            className="monster-card bg-white rounded-[16px] shadow-card overflow-hidden flex flex-col group p-[10px] md:p-[20px] gap-[20px] w-full hover:scale-105 transition-transform">
-            <div className="monster-card-image relative bg-neutral-100 aspect-square w-full">
-              <Image
-                src="/assets/lumery1.png"
-                alt={monster.name}
-                fill
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover rounded-[12px]"
-              />
-            </div>
-            <div className="monster-card-details p-spacing-4 flex flex-col gap-[16px] flex-grow">
-              <div className="monster-card-top-details flex flex-col gap-[5px]">
-                <div className="monster-tag-label-container flex justify-between flex-wrap gap-[10px]">
-                  <div className="monster-tag px-[10px] py-[4px] rounded-[4px] font-sans-paragraph text-xs leading-4 bg-black text-white">
-                    {monster.tag}
-                  </div>
-                  {monster.label && (
-                    <div className="monster-label px-[10px] py-[4px] rounded-[4px] font-sans-paragraph text-xs leading-4 bg-red-500 text-white">
-                      {monster.label}
-                    </div>
-                  )}
-                </div>
-                <div className="monster-name font-sans-paragraph text-[24px] leading-8 font-bold text-black">
-                  {monster.name}
-                </div>
-              </div>
-              <div className="monster-card-element">
-                <div className="flex flex-col gap-[10px]">
-                  <div className="monster-card-element-title font-sans-paragraph text-xs leading-4 font-medium text-black">
-                    Elemen
-                  </div>
-                  <div className="flex gap-[10px]">
-                    <div className="worlds-element-label w-fit flex items-center gap-[5px] p-[10px] rounded-[6px] bg-grassElementLabel-bgColorTrasnparent/30 border border-grassElement-color">
-                      <LeafIcon className="w-[16px] h-[16px] text-grassElement-color" />
-                      <span className="hidden md:inline font-sans-paragraph text-xs leading-4 text-grassElement-color font-medium">
-                        Tumbuhan
-                      </span>
-                    </div>
-                    <div className="worlds-element-label w-fit flex items-center gap-[5px] p-[10px] rounded-[6px] bg-lightningElementLabel-bgColorTrasnparent/30 border border-lightningElement-color">
-                      <LightningIcon className="w-[16px] h-[16px] text-lightningElement-color" />
-                      <span className="hidden md:inline font-sans-paragraph text-xs leading-4 text-lightningElement-color font-medium">
-                        Listrik
-                      </span>
-                    </div>
+    <div className="w-full flex flex-col gap-[30px]">
+      <div className="monster-cards grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-[24px]">
+        {degamonData.map((monster, i) => {
+          return (
+            <div
+              // href={`/degalog/${monster.number}`}
+              key={monster.number}
+              className="monster-card bg-white rounded-[16px] shadow-card overflow-hidden flex flex-col group p-[20px] gap-[20px] w-full hover:scale-105 transition-transform">
+              <div className="monster-card-image relative bg-neutral-100 aspect-square w-full">
+                <Image
+                  src={monster.image ?? ""}
+                  alt={monster.name}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover rounded-[12px]"
+                />
+                <div className="absolute top-[10px] left-[10px] right-[10px] flex justify-between items-start">
+                  {/* {monster.label && (
+                        <div className="monster-card-label font-sans-paragraph bg-red-500 text-white text-[12px] lg:text-[14px] font-medium leading-4 px-[12px] lg:px-[16px] py-[6px] lg:py-[10px] rounded-[8px]">
+                          {monster.label}
+                        </div>
+                      )} */}
+                  <div className="monster-card-like-btn ml-auto bg-white/10 backdrop-blur-sm border border-neutral-200 rounded-[8px] px-[12px] py-[4.5px] lg:py-[6px] flex items-center gap-[10px] text-[12px] lg:text-[14px] text-white cursor-pointer">
+                    <HeartIcon width={14} height={14} />
+                    {/* <span className="font-sans-paragraph">{monster.likes}</span> */}
                   </div>
                 </div>
               </div>
+              <div className="monster-card-details p-spacing-4 flex flex-col gap-[16px] flex-grow">
+                <div className="flex justify-between items-start">
+                  <div className="monster-name font-sans-paragraph text-[24px] leading-8 font-bold text-black">
+                    {monster.name}
+                  </div>
+                  <div className="flex justify-end gap-[5px]">
+                    {/* <div className="complete-label-element w-6 h-6 rounded-[4px] flex items-center justify-center bg-grassElementLabel-bgColorTrasnparent/30 text-grassElement-color border border-grassElement-color">
+                          <LeafIcon width={16} height={16} />
+                        </div>
+                        <div className="complete-label-element w-6 h-6 rounded-[4px] flex items-center justify-center bg-lightningElementLabel-bgColorTrasnparent/30 text-lightningElement-color border border-lightningElement-color">
+                          <LightningIcon width={16} height={16} />
+                        </div> */}
+                    <MonsterElement
+                      elementName={monster.mainElement as MonsterElementName}
+                    />
+                    <MonsterElement
+                      elementName={
+                        monster.additionalElement as MonsterElementName
+                      }
+                    />
+                  </div>
+                </div>
+                <div className="monster-card-weaknesses">
+                  <div className="flex flex-col gap-[10px]">
+                    <div className="monster-card-weaknesses-title font-sans-paragraph text-xs leading-4 font-medium text-black">
+                      Kelemahan
+                    </div>
+                    <div className="flex gap-[10px] flex-wrap">
+                      {monster.weaknessElement
+                        .filter((weakness, i) => weakness !== "colorless")
+                        .map((weakness, i) => (
+                          <MonsterWeaknessElement
+                            key={i}
+                            elementName={weakness as MonsterElementName}
+                          />
+                        ))}
+                    </div>
+                  </div>
+                  {/* <div className="worlds-element-label w-fit flex items-center gap-[5px] p-[10px] rounded-[6px] bg-fireElementLabel-bgColorSolid">
+                            <FireIcon
+                              width={16}
+                              height={16}
+                              className="text-fireElement-color"
+                            />
+                            <span className="font-sans-paragraph text-xs leading-4 text-fireElement-color font-medium">
+                              Api
+                            </span>
+                          </div>
+                          <div className="worlds-element-label w-fit flex items-center gap-[5px] p-[10px] rounded-[6px] bg-waterElementLabel-bgColorSolid">
+                            <DropIcon
+                              width={16}
+                              height={16}
+                              className="text-waterElement-color"
+                            />
+                            <span className="font-sans-paragraph text-xs leading-4 text-waterElement-color font-medium">
+                              Air
+                            </span>
+                          </div> */}
+                </div>
+              </div>
             </div>
-          </Link>
-        );
-      })}
+          );
+        })}
+      </div>
+      {/* <div className="md:hidden view-more-wrapper flex justify-center">
+            <button className="view-more-btn px-[16px] md:px-[18px] py-[10px] rounded-[6px] bg-red-500 text-white font-sans-paragraph font-medium text-xs md:text-[14px] leading-4 md:leading-5">
+              Lihat Selengkapnya
+            </button>
+          </div> */}
     </div>
   );
 }

@@ -24,7 +24,7 @@ export default function Degalog(props: {
       <Suspense key={searchTerm + currentPage} fallback={<LoadingDemo />}>
         <Cards query={searchTerm} currentPage={currentPage} />
       </Suspense>
-      <Pagination currentPage={currentPage} totalPages={totalPages} />
+      {/* <Pagination currentPage={currentPage} totalPages={totalPages} /> */}
     </div>
   );
 }
