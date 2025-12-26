@@ -3,13 +3,13 @@ import {
   FireIcon,
   LeafIcon,
   LightningIcon,
-  Icon, // Icon type for consistency
   MoonStarsIcon, // For Darkness
   SparkleIcon, // For Psychic
   CirclesFourIcon, // For Colorless
   GearSixIcon, // For Steel
   MountainsIcon, // For Ground
 } from "@phosphor-icons/react/ssr";
+import type { Icon } from "@phosphor-icons/react";
 import type { MonsterElementName } from "@/types";
 
 interface ElementProps {
