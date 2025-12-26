@@ -1,5 +1,9 @@
 import { Degamon } from "@/app/types";
-import { getElementProps, getSolidElementProps } from "@/lib/elementUtils";
+import {
+  getDefaultElementProps,
+  getElementProps,
+  getSolidElementProps,
+} from "@/lib/elementUtils";
 import { formatMonsterNumber } from "@/lib/utils";
 import { MonsterElementName } from "@/types";
 import { LeafIcon, LightningIcon } from "@phosphor-icons/react/dist/ssr";
@@ -29,38 +33,46 @@ export default function MonsterProfile({
   tags: string[];
   monster: Degamon;
 }) {
-  const mainElement = getSolidElementProps(
+  const mainElementTheme = getSolidElementProps(
     monster.mainElement as MonsterElementName
   );
-  const additionalElement = getSolidElementProps(
+  const additionalElementTheme = getSolidElementProps(
     monster.additionalElement as MonsterElementName
   );
+
+  const mainTheme = getDefaultElementProps(
+    monster.mainElement as MonsterElementName
+  );
+
+  const textColorClass = mainElementTheme?.textColorClass || "text-black";
+  const bgColorClass = mainElementTheme?.bgColorClass || "bg-gray-200";
+  const bgColorThemeClass = mainTheme?.bgColorClass || "bg-gray-200";
 
   return (
     <div className="flex flex-col gap-[20px] mb-[40px] md:mb-[50px]">
       <div className="monster-profile-top flex items-center gap-[10px]">
         <div className="monster-avatar-container relative w-[100px] h-[100px]">
           <div className="monster-labels-container absolute top-0 right-0 translate-x-3/4 -translate-y-1/2 z-10 flex gap-[4px] md:gap-[5px]">
-            {mainElement && (
+            {mainElementTheme && (
               <WorldsElementLabel
                 icon={
-                  <mainElement.icon
-                    className={`w-[14px] md:w-[16px] h-[14px] md:h-[16px] ${mainElement.textColorClass}`}
+                  <mainElementTheme.icon
+                    className={`w-[14px] md:w-[16px] h-[14px] md:h-[16px] ${mainElementTheme.textColorClass}`}
                   />
                 }
-                bgColorClass={mainElement.bgColorClass}
-                borderColorClass={mainElement.borderColorClass}
+                bgColorClass={mainElementTheme.bgColorClass}
+                borderColorClass={mainElementTheme.borderColorClass}
               />
             )}
-            {additionalElement && (
+            {additionalElementTheme && (
               <WorldsElementLabel
                 icon={
-                  <additionalElement.icon
-                    className={`w-[14px] md:w-[16px] h-[14px] md:h-[16px] ${additionalElement.textColorClass}`}
+                  <additionalElementTheme.icon
+                    className={`w-[14px] md:w-[16px] h-[14px] md:h-[16px] ${additionalElementTheme.textColorClass}`}
                   />
                 }
-                bgColorClass={additionalElement.bgColorClass}
-                borderColorClass={additionalElement.borderColorClass}
+                bgColorClass={additionalElementTheme.bgColorClass}
+                borderColorClass={additionalElementTheme.borderColorClass}
               />
             )}
           </div>
@@ -72,10 +84,12 @@ export default function MonsterProfile({
           />
         </div>
         <div className="monster-name-tag flex items-center gap-[10px]">
-          <div className="monster-name font-sans-headline font-medium text-[38px] md:text-[50px] leading-12.5 text-lightningElement-color">
+          <div
+            className={`monster-name font-sans-headline font-medium text-[38px] md:text-[50px] leading-12.5 ${textColorClass}`}>
             {monster.name}
           </div>
-          <div className="monster-main-tag px-[10px] py-[2px] bg-lightningElement-color rounded-[4px] font-sans-paragraph font-medium text-lg leading-7 text-white">
+          <div
+            className={`monster-main-tag px-[10px] py-[2px] ${bgColorThemeClass} rounded-[4px] font-sans-paragraph font-medium text-lg leading-7 text-white`}>
             {formatMonsterNumber(monster.number)}
           </div>
         </div>

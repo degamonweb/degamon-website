@@ -39,7 +39,7 @@ export default async function Page({
         tags={[id, monsterDetail.mainElement, monsterDetail.additionalElement]}
         monster={monsterDetail}
       />
-      <Btns />
+      <Btns monster={monsterDetail} />
       <MonsterDetails monster={monsterDetail} />
       {/* <MonsterStats /> */}
       <MonsterGalleryCard monster={monsterDetail} />

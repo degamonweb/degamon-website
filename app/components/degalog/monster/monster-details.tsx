@@ -1,4 +1,6 @@
 import type { Degamon } from "@/app/types";
+import { getDefaultElementProps } from "@/lib/elementUtils";
+import { MonsterElementName } from "@/types";
 
 type MonsterDetailsProps = {
   monster: Degamon;
@@ -26,8 +28,15 @@ export default function MonsterDetails({ monster }: MonsterDetailsProps) {
     { attr: "Dirilis pada Versi", value: monster.releaseVersion },
   ];
 
+  const mainTheme = getDefaultElementProps(
+    monster.mainElement as MonsterElementName
+  );
+  const bgColorClass = mainTheme?.bgColorClass || "bg-gray-200";
+  const textColorClass = mainTheme?.textColorClass || "text-black";
+
   return (
-    <div className="monster-details flex flex-col gap-[20px] p-[20px] md:p-[40px] rounded-[24px] bg-red-600 text-white mb-[40px] md:mb-[50px]">
+    <div
+      className={`monster-details flex flex-col gap-[20px] p-[20px] md:p-[40px] rounded-[24px] ${bgColorClass} text-white mb-[40px] md:mb-[50px]`}>
       <div className="monster-details-top flex flex-col gap-[20px]">
         <div className="monster-details-top-title font-sans-paragraph font-bold text-2xl leading-8">
           Rincian
@@ -38,7 +47,8 @@ export default function MonsterDetails({ monster }: MonsterDetailsProps) {
         <div className="monster-details-left flex flex-col gap-[20px] lg:gap-[24px] w-full md:w-fit">
           {tableLeft.map((row, i) => (
             <div key={i} className="flex justify-between gap-[20px]">
-              <div className="w-[200px] md:w-[150px] lg:w-[200px] font-sans-paragraph font-bold text-xs md:text-base leading-4 md:leading-6 text-red-200">
+              <div
+                className={`w-[200px] md:w-[150px] lg:w-[200px] font-sans-paragraph font-bold text-xs md:text-base leading-4 md:leading-6 text-white`}>
                 {row.attr}
               </div>
               <div className="w-[200px] md:w-[150px] lg:w-[200px] font-sans-paragraph font-medium text-xs md:text-base leading-4 md:leading-6 text-white">
@@ -50,7 +60,8 @@ export default function MonsterDetails({ monster }: MonsterDetailsProps) {
         <div className="monster-details-right flex flex-col gap-[20px] lg:gap-[24px] w-full md:w-fit">
           {tableRight.map((row, i) => (
             <div key={i} className="flex justify-between gap-[20px]">
-              <div className="w-[200px] md:w-[150px] lg:w-[200px] font-sans-paragraph font-bold text-xs md:text-base leading-4 md:leading-6 text-red-200">
+              <div
+                className={`w-[200px] md:w-[150px] lg:w-[200px] font-sans-paragraph font-bold text-xs md:text-base leading-4 md:leading-6 text-white`}>
                 {row.attr}
               </div>
               <div className="w-[200px] md:w-[150px] lg:w-[200px] font-sans-paragraph font-medium text-xs md:text-base leading-4 md:leading-6 text-white">

@@ -157,23 +157,23 @@ export const degamonData: Degamon[] = [
   //   image: `/assets/degalog/Muunyo.webp`,
   // cardImage: "/assets/monster-cards/",
   // },
-  {
-    number: 17,
-    name: "Pavostryke",
-    mainElement: "Steel",
-    additionalElement: "", // - is empty
-    category: "Aves",
-    region: "Southern",
-    weight: "45 kg",
-    height: "160 cm",
-    weaknessElement: ["fire", "water"],
-    creator: "RizkyNova",
-    releaseVersion: 1,
-    description:
-      "https://docs.google.com/document/d/1jKu2Bd7eatrvkRGZMnb97F6MpJuGz0zEiYj329VB39E/edit?usp=sharing",
-    image: `/assets/degalog/Pavostryke.webp`,
-    cardImage: "/assets/monster-cards/207 Pavostryke.webp",
-  },
+  // {
+  //   number: 17,
+  //   name: "Pavostryke",
+  //   mainElement: "Steel",
+  //   additionalElement: "", // - is empty
+  //   category: "Aves",
+  //   region: "Southern",
+  //   weight: "45 kg",
+  //   height: "160 cm",
+  //   weaknessElement: ["fire", "water"],
+  //   creator: "RizkyNova",
+  //   releaseVersion: 1,
+  //   description:
+  //     "https://docs.google.com/document/d/1jKu2Bd7eatrvkRGZMnb97F6MpJuGz0zEiYj329VB39E/edit?usp=sharing",
+  //   image: `/assets/degalog/Pavostryke.webp`,
+  //   cardImage: "/assets/monster-cards/207 Pavostryke.webp",
+  // },
   // {
   //   number: 18,
   //   name: "ashfang",

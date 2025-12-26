@@ -20,6 +20,7 @@ interface ElementProps {
   label?: string; // Optional label for display
 }
 
+// FIXME: Satukan semua fungsi menjadi satu kesatuan
 export const getElementProps = (
   elementName: MonsterElementName
 ): ElementProps | null => {
@@ -177,6 +178,89 @@ export const getSolidElementProps = (
       return {
         icon: MountainsIcon,
         bgColorClass: "bg-groundElementLabel-bgColorSolid",
+        textColorClass: "text-groundElement-color",
+        borderColorClass: "border-groundElement-color",
+        label: "Tanah",
+      };
+    default:
+      return null;
+  }
+};
+
+export const getDefaultElementProps = (
+  elementName: MonsterElementName
+): ElementProps | null => {
+  const normalizedElement = elementName.toLowerCase().trim();
+
+  switch (normalizedElement) {
+    case "fire":
+      return {
+        icon: FireIcon,
+        bgColorClass: "bg-fireElement-color",
+        textColorClass: "text-fireElement-color",
+        borderColorClass: "border-fireElement-color",
+        label: "Api",
+      };
+    case "water":
+      return {
+        icon: DropIcon,
+        bgColorClass: "bg-waterElement-color",
+        textColorClass: "text-waterElement-color",
+        borderColorClass: "border-waterElement-color",
+        label: "Air",
+      };
+    case "grass":
+      return {
+        icon: LeafIcon,
+        bgColorClass: "bg-grassElement-color",
+        textColorClass: "text-grassElement-color",
+        borderColorClass: "border-grassElement-color",
+        label: "Rumput",
+      };
+    case "lightning":
+      return {
+        icon: LightningIcon,
+        bgColorClass: "bg-lightningElement-color",
+        textColorClass: "text-lightningElement-color",
+        borderColorClass: "border-lightningElement-color",
+        label: "Listrik",
+      };
+    case "darkness":
+      return {
+        icon: MoonStarsIcon,
+        bgColorClass: "bg-darknessElement-color",
+        textColorClass: "text-darknessElement-color",
+        borderColorClass: "border-darknessElement-color",
+        label: "Kegelapan",
+      };
+    case "psychic":
+      return {
+        icon: SparkleIcon,
+        bgColorClass: "bg-psychicElement-color",
+        textColorClass: "text-psychicElement-color",
+        borderColorClass: "border-psychicElement-color",
+        label: "Psikis",
+      };
+    case "colorless":
+      return {
+        icon: CirclesFourIcon,
+        bgColorClass: "bg-colorlessElement-color",
+        textColorClass: "text-colorlessElement-color",
+        borderColorClass: "border-colorlessElement-color",
+        label: "Tanpa Warna",
+      };
+    case "steel":
+      return {
+        icon: GearSixIcon,
+        bgColorClass: "bg-steelElement-color",
+        textColorClass: "text-steelElement-color",
+        borderColorClass: "border-steelElement-color",
+        label: "Baja",
+      };
+    case "ground":
+      return {
+        icon: MountainsIcon,
+        bgColorClass: "bg-groundElement-color",
         textColorClass: "text-groundElement-color",
         borderColorClass: "border-groundElement-color",
         label: "Tanah",

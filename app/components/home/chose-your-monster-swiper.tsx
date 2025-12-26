@@ -26,6 +26,7 @@ import Link from "next/link";
 import { monsterCards } from "@/app/lib/data";
 import { Degamon } from "@/app/types";
 import { MonsterElementName } from "@/types";
+import { formatMonsterNumber } from "@/lib/utils";
 
 // Data monster tiruan untuk demonstrasi
 const monsters = [
@@ -281,8 +282,8 @@ export default function ChoseYourMonsterSwiper(
       <div className="monster-cards grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-[24px]">
         {props.data.map((monster, i) => {
           return (
-            <div
-              // href={`/degalog/${monster.number}`}
+            <Link
+              href={`/degalog/${formatMonsterNumber(monster.number)}`}
               key={monster.number}
               className="monster-card bg-white rounded-[16px] shadow-card overflow-hidden flex flex-col group p-[20px] gap-[20px] w-full hover:scale-105 transition-transform">
               <div className="monster-card-image relative bg-neutral-100 aspect-square w-full">
@@ -365,7 +366,7 @@ export default function ChoseYourMonsterSwiper(
                       </div> */}
                 </div>
               </div>
-            </div>
+            </Link>
           );
         })}
       </div>
