@@ -1,6 +1,6 @@
 import { getElementProps } from "@/lib/elementUtils";
 import { cn } from "@/lib/utils";
-import { MonsterElementName } from "@/app/types";
+import { MonsterElementName } from "@/types";
 
 interface MonsterElementProps {
   elementName: MonsterElementName;
