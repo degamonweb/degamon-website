@@ -9,7 +9,8 @@ import {
   CirclesFourIcon, // For Colorless
   GearSixIcon, // For Steel
   MountainsIcon, // For Ground
-} from "@phosphor-icons/react";
+} from "@phosphor-icons/react/ssr";
+import type { MonsterElementName } from "@/types";
 
 interface ElementProps {
   icon: Icon;
@@ -19,7 +20,9 @@ interface ElementProps {
   label?: string; // Optional label for display
 }
 
-export const getElementProps = (elementName: string): ElementProps | null => {
+export const getElementProps = (
+  elementName: MonsterElementName
+): ElementProps | null => {
   const normalizedElement = elementName.toLowerCase().trim();
 
   switch (normalizedElement) {
@@ -64,7 +67,6 @@ export const getElementProps = (elementName: string): ElementProps | null => {
         label: "Kegelapan",
       };
     case "psychic":
-    case "phychic": // Handle common typo from degamonData
       return {
         icon: SparkleIcon,
         bgColorClass: "bg-psychicElementLabel-bgColorTrasnparent",
@@ -73,7 +75,6 @@ export const getElementProps = (elementName: string): ElementProps | null => {
         label: "Psikis",
       };
     case "colorless":
-    case "colorles": // Handle common typo from degamonData
       return {
         icon: CirclesFourIcon,
         bgColorClass: "bg-colorlessElementLabel-bgColorTrasnparent",
@@ -93,6 +94,89 @@ export const getElementProps = (elementName: string): ElementProps | null => {
       return {
         icon: MountainsIcon,
         bgColorClass: "bg-groundElementLabel-bgColorTrasnparent",
+        textColorClass: "text-groundElement-color",
+        borderColorClass: "border-groundElement-color",
+        label: "Tanah",
+      };
+    default:
+      return null;
+  }
+};
+
+export const getSolidElementProps = (
+  elementName: MonsterElementName
+): ElementProps | null => {
+  const normalizedElement = elementName.toLowerCase().trim();
+
+  switch (normalizedElement) {
+    case "fire":
+      return {
+        icon: FireIcon,
+        bgColorClass: "bg-fireElementLabel-bgColorSolid",
+        textColorClass: "text-fireElement-color",
+        borderColorClass: "border-fireElement-color",
+        label: "Api",
+      };
+    case "water":
+      return {
+        icon: DropIcon,
+        bgColorClass: "bg-waterElementLabel-bgColorSolid",
+        textColorClass: "text-waterElement-color",
+        borderColorClass: "border-waterElement-color",
+        label: "Air",
+      };
+    case "grass":
+      return {
+        icon: LeafIcon,
+        bgColorClass: "bg-grassElementLabel-bgColorSolid",
+        textColorClass: "text-grassElement-color",
+        borderColorClass: "border-grassElement-color",
+        label: "Rumput",
+      };
+    case "lightning":
+      return {
+        icon: LightningIcon,
+        bgColorClass: "bg-lightningElementLabel-bgColorSolid",
+        textColorClass: "text-lightningElement-color",
+        borderColorClass: "border-lightningElement-color",
+        label: "Listrik",
+      };
+    case "darkness":
+      return {
+        icon: MoonStarsIcon,
+        bgColorClass: "bg-darknessElementLabel-bgColorSolid",
+        textColorClass: "text-darknessElement-color",
+        borderColorClass: "border-darknessElement-color",
+        label: "Kegelapan",
+      };
+    case "psychic":
+      return {
+        icon: SparkleIcon,
+        bgColorClass: "bg-psychicElementLabel-bgColorSolid",
+        textColorClass: "text-psychicElement-color",
+        borderColorClass: "border-psychicElement-color",
+        label: "Psikis",
+      };
+    case "colorless":
+      return {
+        icon: CirclesFourIcon,
+        bgColorClass: "bg-colorlessElementLabel-bgColorSolid",
+        textColorClass: "text-colorlessElement-color",
+        borderColorClass: "border-colorlessElement-color",
+        label: "Tanpa Warna",
+      };
+    case "steel":
+      return {
+        icon: GearSixIcon,
+        bgColorClass: "bg-steelElementLabel-bgColorSolid",
+        textColorClass: "text-steelElement-color",
+        borderColorClass: "border-steelElement-color",
+        label: "Baja",
+      };
+    case "ground":
+      return {
+        icon: MountainsIcon,
+        bgColorClass: "bg-groundElementLabel-bgColorSolid",
         textColorClass: "text-groundElement-color",
         borderColorClass: "border-groundElement-color",
         label: "Tanah",

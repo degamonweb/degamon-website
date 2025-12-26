@@ -64,3 +64,23 @@ C. Detail
 
 - Hide statistik (done)
 - Hide tim terbaik (done)
+
+## 26 Desember 2025
+
+Z. General
+
+- Cek ulang data monster
+
+A. Home
+
+- Dropdown elemen yang membentuk dunia
+- Filter dan sorting
+
+B. Degalog
+
+- Search, filter, sorting
+
+C. Detail
+
+- Warna dinamis berdasarkan elemen
+- Informasi detail monster

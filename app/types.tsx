@@ -19,6 +19,7 @@ export type DegamonWorldCardType = {
 export interface Degamon {
   number: number;
   image?: string;
+  cardImage?: string;
   name: string;
   mainElement: string;
   additionalElement: string;

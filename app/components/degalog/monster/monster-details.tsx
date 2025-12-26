@@ -1,18 +1,29 @@
-export default function MonsterDetails() {
+import type { Degamon } from "@/app/types";
+
+type MonsterDetailsProps = {
+  monster: Degamon;
+};
+
+export default function MonsterDetails({ monster }: MonsterDetailsProps) {
+  const elementsValue = [monster.mainElement, monster.additionalElement].join(
+    ", "
+  );
+  const weaknessesValue = monster.weaknessElement.join(", ");
+
   const tableLeft = [
-    { attr: "Nama Monster", value: "Lumery" },
-    { attr: "Elemen", value: "Listrik, Tumbuhan" },
-    { attr: "Kategori", value: "Burung" },
-    { attr: "Berat", value: "20kg" },
-    { attr: "Tinggi", value: "132cm" },
+    { attr: "Nama Monster", value: monster.name },
+    { attr: "Elemen", value: elementsValue },
+    { attr: "Kategori", value: monster.category },
+    { attr: "Berat", value: monster.weight },
+    { attr: "Tinggi", value: monster.height },
   ];
 
   const tableRight = [
     { attr: "Jenis Kelamin", value: "Tidak Diketahui" },
-    { attr: "Kelemahan", value: "Api, Air" },
-    { attr: "Total Evolusi", value: "3" },
-    { attr: "Ilustrator", value: "Nasywa" },
-    { attr: "Dirilis pada Versi", value: "1.0" },
+    { attr: "Kelemahan", value: weaknessesValue },
+    { attr: "Total Evolusi", value: "0" },
+    { attr: "Ilustrator", value: monster.creator },
+    { attr: "Dirilis pada Versi", value: monster.releaseVersion },
   ];
 
   return (

@@ -43,14 +43,17 @@ export default function Cards({ query, currentPage }: CardsProps) {
       })
     : monsters;
 
+  const formatMonsterNumber = (num: number) => String(num).padStart(4, "0");
+
   return (
     <div className="w-full flex flex-col gap-[30px]">
       <div className="monster-cards grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-[24px]">
         {degamonData.map((monster, i) => {
+          const monsterNumber = formatMonsterNumber(monster.number);
           return (
-            <div
-              // href={`/degalog/${monster.number}`}
-              key={monster.number}
+            <Link
+              href={`/degalog/${monsterNumber}`}
+              key={monsterNumber}
               className="monster-card bg-white rounded-[16px] shadow-card overflow-hidden flex flex-col group p-[20px] gap-[20px] w-full hover:scale-105 transition-transform">
               <div className="monster-card-image relative bg-neutral-100 aspect-square w-full">
                 <Image
@@ -132,7 +135,7 @@ export default function Cards({ query, currentPage }: CardsProps) {
                           </div> */}
                 </div>
               </div>
-            </div>
+            </Link>
           );
         })}
       </div>

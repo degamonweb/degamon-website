@@ -1,6 +1,7 @@
+import { Degamon } from "@/app/types";
 import Image from "next/image";
 
-export default function MonsterGalleryCard() {
+export default function MonsterGalleryCard({ monster }: { monster: Degamon }) {
   return (
     <div className="monster-gallery-card rounded-[24px] p-[40px] bg-red-600 text-white mb-[40px]">
       <div className="w-full overflow-x-scroll md:overflow-hidden">
@@ -50,7 +51,7 @@ export default function MonsterGalleryCard() {
               </div>
               <div className="monster-card-container relative w-full aspect-[380/264]">
                 <Image
-                  src="/assets/degalog/monster/monster-card.png"
+                  src={monster.cardImage || ""}
                   alt=""
                   fill
                   className="monster-card"

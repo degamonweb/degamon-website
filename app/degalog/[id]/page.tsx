@@ -7,27 +7,42 @@ import MonsterDetails from "@/app/components/degalog/monster/monster-details";
 import MonsterGalleryCard from "@/app/components/degalog/monster/monster-gallery-card";
 import MonsterProfile from "@/app/components/degalog/monster/monster-profile";
 import MonsterStats from "@/app/components/degalog/monster/monster-stats";
+import { Degamon } from "@/app/types";
+import { degamonData } from "@/lib/degamonData";
 
 export default async function Page({
   params,
 }: {
-  params: Promise<{ monsterId: string }>;
+  params: Promise<{ id: string }>;
 }) {
-  const { monsterId } = await params;
+  const getMonsterDetail = (id: string): Degamon | undefined => {
+    const monsterNumber = parseInt(id);
+    const monster = degamonData.find(
+      (monster) => monster.number === monsterNumber
+    );
+    return monster;
+  };
+
+  const { id } = await params;
+  const monsterDetail = getMonsterDetail(id);
+
+  if (!monsterDetail) {
+    return <div>Monster tidak ditemukan</div>;
+  }
+
   return (
     <div className="detail-main-container relative mt-[20px] md:mt-[50px]">
-      <MonsterBgAbsolute monsterId={monsterId} />
-      <BtnsRightFixed />
-      <Breadcrumb />
+      <MonsterBgAbsolute monster={monsterDetail} />
+      <BtnsRightFixed monster={monsterDetail} />
+      <Breadcrumb monster={monsterDetail} />
       <MonsterProfile
-        monsterId="0001"
-        name="Lumery"
-        tags={["0001", "Tumbuhan", "Listrik", "Penyerang Spesial"]}
+        tags={[id, monsterDetail.mainElement, monsterDetail.additionalElement]}
+        monster={monsterDetail}
       />
       <Btns />
-      <MonsterDetails />
+      <MonsterDetails monster={monsterDetail} />
       {/* <MonsterStats /> */}
-      <MonsterGalleryCard />
+      <MonsterGalleryCard monster={monsterDetail} />
       {/* <BestTeams /> */}
     </div>
   );

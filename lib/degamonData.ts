@@ -19,6 +19,7 @@ export const degamonData: Degamon[] = [
   //   description:
   //     "https://drive.google.com/file/d/1WWPO5z0QtXXgwY1p2Pba-32pW6iKJsU8/view?usp=drive_link",
   //   image: `/assets/degalog/Lyndragar.webp`,
+  //   cardImage: "/assets/monster-cards/175 Lyndragar.webp",
   // },
   {
     number: 3,
@@ -35,6 +36,7 @@ export const degamonData: Degamon[] = [
     description:
       "https://drive.google.com/file/d/1YKdddnfrNipcrgRR5Nxmx69nzTdPwBxw/view?usp=sharing",
     image: `/assets/degalog/Aisnix.webp`,
+    cardImage: "/assets/monster-cards/019 Aisnix.webp",
   },
   {
     number: 6,
@@ -51,6 +53,7 @@ export const degamonData: Degamon[] = [
     description:
       "https://drive.google.com/file/d/1YC6on7p57tDWRKwA0UfPN0gygwF4mnyJ/view?usp=sharing",
     image: `/assets/degalog/Yoopi.webp`,
+    cardImage: "/assets/monster-cards/286 Yoopi.webp",
   },
   {
     number: 7,
@@ -67,6 +70,7 @@ export const degamonData: Degamon[] = [
     description:
       "https://drive.google.com/file/d/1g1wGNChgq4ACP5lU0jUDLnMNPfQL6zsu/view?usp=sharing",
     image: `/assets/degalog/Woltiez.webp`,
+    cardImage: "/assets/monster-cards/Woltiez-283.webp",
   },
   {
     number: 8,
@@ -83,6 +87,7 @@ export const degamonData: Degamon[] = [
     description:
       "https://drive.google.com/file/d/1MJJRu1ybgEiQ7BhaDL23myg7L_PNnLKU/view?usp=sharing",
     image: `/assets/degalog/Metal.webp`,
+    cardImage: "/assets/monster-cards/180 Metal.webp",
   },
   {
     number: 9,
@@ -99,6 +104,7 @@ export const degamonData: Degamon[] = [
     description:
       "https://docs.google.com/document/d/1mDNB6E6laQem4dIGsEJZK5ylJymJNTzY9K9VyJ9-Zys/edit?usp=sharing",
     image: `/assets/degalog/Aemond.webp`,
+    cardImage: "/assets/monster-cards/011 Aemond.webp",
   },
   // {
   //   number: 10,
@@ -115,6 +121,7 @@ export const degamonData: Degamon[] = [
   //   description:
   //     "https://docs.google.com/document/d/1qI9l8KVZiLqSGO5h0R4znguf7fHSbK00mquSG2fXcXA/edit?usp=sharing",
   //   image: `/assets/degalog/Dungkel.webp`,
+  //   cardImage: "/assets/monster-cards/092 Dungkel.webp",
   // },
   {
     number: 19,
@@ -131,6 +138,7 @@ export const degamonData: Degamon[] = [
     description:
       "https://docs.google.com/document/d/18Osx_dbSb33Q2uayQ99ejK2uHNNFNZA-onsku77rERM/edit?usp=sharing",
     image: `/assets/degalog/Voltazura.webp`,
+    cardImage: "/assets/monster-cards/280 Voltazura.webp",
   },
   // {
   //   number: 12,
@@ -147,6 +155,7 @@ export const degamonData: Degamon[] = [
   //   description:
   //     "https://docs.google.com/document/d/1LTI7Hba8EFAgHU-fWp7SKkyP1S1DbsI1Kf9Lj62qMNE/edit?usp=sharing",
   //   image: `/assets/degalog/Muunyo.webp`,
+  // cardImage: "/assets/monster-cards/",
   // },
   {
     number: 17,
@@ -163,6 +172,7 @@ export const degamonData: Degamon[] = [
     description:
       "https://docs.google.com/document/d/1jKu2Bd7eatrvkRGZMnb97F6MpJuGz0zEiYj329VB39E/edit?usp=sharing",
     image: `/assets/degalog/Pavostryke.webp`,
+    cardImage: "/assets/monster-cards/207 Pavostryke.webp",
   },
   // {
   //   number: 18,
@@ -179,6 +189,7 @@ export const degamonData: Degamon[] = [
   //   description:
   //     "https://docs.google.com/document/d/18sWvutiWirmMVxqCIP5-Vzu8I7JgR9ElP-xvBwwwbvM/edit?usp=drivesdk",
   //   image: `/assets/degalog/ashfang.webp`,
+  //   cardImage: "/assets/monster-cards/033 Ashfang.webp",
   // },
   {
     number: 11,
@@ -195,6 +206,7 @@ export const degamonData: Degamon[] = [
     description:
       "https://docs.google.com/document/d/14nTpE0MD-eT3QePfOZ6id1OZAAVRr1nUX6-SeiQ_TPc/edit?usp=drives",
     image: `/assets/degalog/Varoddax.webp`,
+    cardImage: "/assets/monster-cards/270 Varoddax.webp",
   },
   {
     number: 20,
@@ -211,6 +223,7 @@ export const degamonData: Degamon[] = [
     description:
       "https://docs.google.com/document/d/18yQS2-3dMdpHtNqx4Q-63Nb1rHc0yyX5sOxfISrbbqM/edit?usp=drivesdk",
     image: `/assets/degalog/Rogypie.webp`,
+    cardImage: "/assets/monster-cards/224 Rogypie.webp",
   },
   {
     number: 23,
@@ -227,5 +240,6 @@ export const degamonData: Degamon[] = [
     description:
       "https://drive.google.com/file/d/1kyadDXlsKYq-LpzjEga5Hyky7YoQwJaq/view?usp=drivesdk",
     image: `/assets/degalog/Lupearth.webp`,
+    cardImage: "/assets/monster-cards/170 Lupearth.webp",
   },
 ];

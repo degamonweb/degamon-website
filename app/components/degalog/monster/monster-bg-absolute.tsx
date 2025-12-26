@@ -1,15 +1,9 @@
+import { Degamon } from "@/app/types";
 import { degamonData } from "@/lib/degamonData";
+import { formatMonsterNumber } from "@/lib/utils";
 import Image from "next/image";
 
-export default function MonsterBgAbsolute({
-  monsterId,
-}: {
-  monsterId: string;
-}) {
-  const monster = degamonData.find(
-    (monster) => monster.number.toString() === monsterId
-  );
-
+export default function MonsterBgAbsolute({ monster }: { monster: Degamon }) {
   console.log(monster);
 
   if (!monster || !monster.image) {
