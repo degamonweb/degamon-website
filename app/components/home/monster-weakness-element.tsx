@@ -1,5 +1,6 @@
 import { getElementProps } from "@/lib/elementUtils";
 import { cn } from "@/lib/utils";
+import { MonsterElementName } from "@/types";
 
 interface MonsterWeaknessElementProps {
   elementName: string;
@@ -8,7 +9,7 @@ interface MonsterWeaknessElementProps {
 export default function MonsterWeaknessElement({
   elementName,
 }: MonsterWeaknessElementProps) {
-  const elementProps = getElementProps(elementName);
+  const elementProps = getElementProps(elementName as MonsterElementName);
 
   if (!elementProps) {
     return null; // Or render a placeholder for unknown elements
