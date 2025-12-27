@@ -110,7 +110,6 @@ export function MonsterElement({
         </div>
       );
     default:
-      console.log("elementName", elementName);
       return <div className="complete-label-element w-6 h-6"></div>;
   }
 }
@@ -235,7 +234,6 @@ export function MonsterWeaknessElement({
         </div>
       );
     default:
-      console.log("elementName", elementName);
       return (
         <div className="worlds-element-label w-fit flex items-center gap-[5px] p-[10px] rounded-[6px] bg-neutral-200">
           <span className="font-sans-paragraph text-xs leading-4 text-neutral-500 font-medium">
@@ -337,14 +335,18 @@ export default function ChoseYourMonsterSwiper(
                       Kelemahan
                     </div>
                     <div className="flex gap-[10px] flex-wrap">
-                      {monster.weaknessElement
-                        .filter((weakness, i) => weakness !== "colorless")
-                        .map((weakness, i) => (
+                      {monster.weaknessElement.length > 0 ? (
+                        monster.weaknessElement.map((element, i) => (
                           <MonsterWeaknessElement
                             key={i}
-                            elementName={weakness as MonsterElementName}
+                            elementName={element as MonsterElementName}
                           />
-                        ))}
+                        ))
+                      ) : (
+                        <div className="text-neutral-500 text-xs">
+                          Tidak ada kelemahan
+                        </div>
+                      )}
                     </div>
                   </div>
                   {/* <div className="worlds-element-label w-fit flex items-center gap-[5px] p-[10px] rounded-[6px] bg-fireElementLabel-bgColorSolid">

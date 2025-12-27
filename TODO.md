@@ -79,7 +79,7 @@ A. Home
 - Dropdown elemen yang membentuk dunia
 - Urgent: Filter dan sorting (done)
 - Tambahkan tombol "lihat selengkapnya" pada pilih (done)
-- Mini: link lihat selengkapnya, card yang tidak memiliki kelemahan diberi placeholder
+- Mini: link lihat selengkapnya (done), card yang tidak memiliki kelemahan diberi placeholder (done)
 
 B. Degalog
 
@@ -90,4 +90,5 @@ C. Detail
 - Warna dinamis berdasarkan elemen (done)
 - Informasi detail monster (done)
 - Urgent: fix error http://localhost:3000/degalog/0023 (done)
-- Mini: penanganan tag kelemahan kosong
+- Mini: penanganan tag kosong (done)
+- Ganti tulisan B. Inggris ke B. Indonesia
