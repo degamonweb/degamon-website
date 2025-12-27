@@ -48,15 +48,15 @@ const WEAKNESSES = [
 const SORT_OPTIONS = ["A sampai Z", "Z sampai A"];
 
 const elementsDictionary: { [key: string]: MonsterElementName } = {
-  Api: "fire",
-  Air: "water",
-  Tumbuhan: "grass",
-  Tanah: "ground",
-  Kegelapan: "darkness",
-  Listrik: "lightning",
-  Netral: "colorless",
-  Baja: "steel",
-  Psikis: "psychic",
+  api: "fire",
+  air: "water",
+  tumbuhan: "grass",
+  tanah: "ground",
+  kegelapan: "darkness",
+  listrik: "lightning",
+  netral: "colorless",
+  baja: "steel",
+  psikis: "psychic",
 };
 
 type ChoseYourMonsterProps = {
@@ -81,12 +81,16 @@ export default function ChoseYourMonster(props: ChoseYourMonsterProps) {
   // const [sortBy, setSortBy] = useState<string[]>(defaultSortBy);
 
   const handleFilterElementsChange = (selected: string[]) => {
-    const translated = selected.map((item) => elementsDictionary[item]);
+    const translated = selected.map(
+      (item) => elementsDictionary[item.toLowerCase()]
+    );
     props.setFilterElements(translated);
   };
 
   const handleFilterWeaknessChange = (selected: string[]) => {
-    const translated = selected.map((item) => elementsDictionary[item]);
+    const translated = selected.map(
+      (item) => elementsDictionary[item.toLowerCase()]
+    );
     props.setFilterWeakness(translated);
   };
 

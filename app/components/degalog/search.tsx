@@ -11,9 +11,20 @@ import {
 import { useDebouncedCallback } from "use-debounce";
 import FilterDropdown from "./filter-dropdown";
 import { useState } from "react";
+import { MonsterElementName } from "@/types";
 
 // --- DATA STATIS ---
-const ELEMENTS = ["Api", "Air", "Tumbuhan", "Tanah", "Kegelapan", "Listrik"];
+const ELEMENTS = [
+  "Api",
+  "Air",
+  "Tumbuhan",
+  "Tanah",
+  "Kegelapan",
+  "Listrik",
+  "Netral",
+  "Baja",
+  "Psikis",
+];
 const STATS = [
   "HP",
   "Serangan",
@@ -22,24 +33,62 @@ const STATS = [
   "Bertahan Spesial",
   "Kecepatan",
 ];
-const WEAKNESSES = ["Api", "Air", "Tumbuhan", "Tanah", "Kegelapan", "Listrik"];
+const WEAKNESSES = [
+  "Api",
+  "Air",
+  "Tumbuhan",
+  "Tanah",
+  "Kegelapan",
+  "Listrik",
+  "Netral",
+  "Baja",
+  "Psikis",
+];
 const SORT_OPTIONS = ["A sampai Z", "Z sampai A"];
 
-export default function Search({
-  onSearch,
-}: {
-  onSearch: (searchTerm: string) => void;
-}) {
-  // State untuk menyimpan pilihan user
-  const [filterElements, setFilterElements] = useState<string[]>([]);
-  const [filterStats, setFilterStats] = useState<string[]>([]);
-  const [filterWeakness, setFilterWeakness] = useState<string[]>([]);
-  const defaultSortBy = ["A sampai Z"];
-  const [sortBy, setSortBy] = useState<string[]>(defaultSortBy);
+const elementsDictionary: { [key: string]: MonsterElementName } = {
+  api: "fire",
+  air: "water",
+  tumbuhan: "grass",
+  tanah: "ground",
+  kegelapan: "darkness",
+  listrik: "lightning",
+  netral: "colorless",
+  baja: "steel",
+  psikis: "psychic",
+};
 
+type SearchProps = {
+  filterElements: string[];
+  filterStats: string[];
+  filterWeakness: string[];
+  defaultSortBy: string[];
+  sortBy: string[];
+  setFilterElements: (data: string[]) => void;
+  setFilterStats: (data: string[]) => void;
+  setFilterWeakness: (data: string[]) => void;
+  setSortBy: (data: string[]) => void;
+  setSearchTerm: (searchTerm: string) => void;
+};
+
+export default function Search(props: SearchProps) {
   const handleSearch = useDebouncedCallback((searchTerm: string) => {
-    onSearch(searchTerm);
+    props.setSearchTerm(searchTerm);
   }, 400);
+
+  const handleFilterElementsChange = (selected: string[]) => {
+    const translated = selected.map(
+      (item) => elementsDictionary[item.toLowerCase()]
+    );
+    props.setFilterElements(translated);
+  };
+
+  const handleFilterWeaknessChange = (selected: string[]) => {
+    const translated = selected.map(
+      (item) => elementsDictionary[item.toLowerCase()]
+    );
+    props.setFilterWeakness(translated);
+  };
 
   return (
     <div className="search-filter-container flex flex-col gap-[10px] md:gap-[20px] mb-[40px]">
@@ -63,8 +112,8 @@ export default function Search({
                 icon={
                   <DiamondsFourIcon className="w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
                 }
-                selected={filterElements}
-                onChange={setFilterElements}
+                selected={props.filterElements}
+                onChange={handleFilterElementsChange}
               />
 
               <div className="verical-bar-container flex items-center">
@@ -93,8 +142,8 @@ export default function Search({
                 icon={
                   <HeartBreakIcon className="w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
                 }
-                selected={filterWeakness}
-                onChange={setFilterWeakness}
+                selected={props.filterWeakness}
+                onChange={handleFilterWeaknessChange}
               />
 
               <div className="verical-bar-container hidden md:flex md:items-center">
@@ -110,9 +159,9 @@ export default function Search({
                 icon={
                   <FunnelSimpleIcon className="shrink-0 w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
                 }
-                selected={sortBy}
-                defaultSelected={defaultSortBy}
-                onChange={setSortBy}
+                selected={props.sortBy}
+                defaultSelected={props.defaultSortBy}
+                onChange={props.setSortBy}
               />
             </div>
           </div>
@@ -126,15 +175,15 @@ export default function Search({
           icon={
             <FunnelSimpleIcon className="shrink-0 w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
           }
-          selected={sortBy}
-          defaultSelected={defaultSortBy}
-          onChange={setSortBy}
+          selected={props.sortBy}
+          defaultSelected={props.defaultSortBy}
+          onChange={props.setSortBy}
           className="relative flex md:hidden"
         />
       </div>
       {/* Kolom Tombol Filter Mobile dan Tablet */}
       <div className="flex lg:hidden justify-between gap-[10px] md:gap-[16px] flex-wrap sm:flex-nowrap">
-        <div className="grid grid-cols-[auto_1px_auto_1px_auto] md:grid-cols-[auto_1px_auto_1px_auto_1px] w-full gap-[10px] lg:gap-[16px]">
+        <div className="grid grid-cols-[auto_1px_auto] md:grid-cols-[auto_1px_auto_1px] w-full gap-[10px] lg:gap-[16px]">
           {/* Dropdown 1: Elemen */}
           <FilterDropdown
             label="Elemen"
@@ -142,8 +191,8 @@ export default function Search({
             icon={
               <DiamondsFourIcon className="hidden md:block w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
             }
-            selected={filterElements}
-            onChange={setFilterElements}
+            selected={props.filterElements}
+            onChange={handleFilterElementsChange}
           />
 
           <div className="verical-bar-container flex items-center">
@@ -151,19 +200,19 @@ export default function Search({
           </div>
 
           {/* Dropdown 2: Statistik */}
-          <FilterDropdown
+          {/* <FilterDropdown
             label="Statistik"
             options={STATS}
             icon={
               <ChartDonutIcon className="hidden md:block w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
             }
-            selected={filterStats}
-            onChange={setFilterStats}
+            selected={props.filterStats}
+            onChange={props.setFilterStats}
           />
 
           <div className="verical-bar-container flex items-center">
             <div className="vertical-bar w-[1px] h-[30px] md:h-full bg-red-500"></div>
-          </div>
+          </div> */}
 
           {/* Dropdown 3: Kelemahan */}
           <FilterDropdown
@@ -172,8 +221,8 @@ export default function Search({
             icon={
               <HeartBreakIcon className="hidden md:block w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
             }
-            selected={filterWeakness}
-            onChange={setFilterWeakness}
+            selected={props.filterWeakness}
+            onChange={handleFilterWeaknessChange}
           />
           <div className="verical-bar-container hidden md:flex md:items-center">
             <div className="vertical-bar w-[1px] h-[30px] md:h-full bg-red-500"></div>
@@ -188,9 +237,9 @@ export default function Search({
             icon={
               <FunnelSimpleIcon className="w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
             }
-            selected={sortBy}
-            defaultSelected={defaultSortBy}
-            onChange={setSortBy}
+            selected={props.sortBy}
+            defaultSelected={props.defaultSortBy}
+            onChange={props.setSortBy}
             className="relative flex"
           />
         </div>

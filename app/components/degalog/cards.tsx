@@ -11,44 +11,47 @@ import {
 import { MonsterElementName } from "@/types";
 import { Degamon } from "@/app/types";
 import { degamonData } from "@/lib/degamonData";
+import { formatMonsterNumber } from "@/lib/utils";
 
 // Data monster tiruan untuk demonstrasi
-const monsters = [
-  { id: 1, name: "Lumery1", likes: 100, label: "Segera Hadir", tag: "#0001" },
-  { id: 2, name: "Lumery2", likes: 100, label: "Baru", tag: "#0001" },
-  { id: 3, name: "Lumery3", likes: 100, label: "Baru", tag: "#0001" },
-  { id: 4, name: "Lumery4", likes: 100, label: null, tag: "#0001" },
-  { id: 5, name: "Lumery5", likes: 100, label: null, tag: "#0001" },
-  { id: 6, name: "Lumery6", likes: 100, label: null, tag: "#0001" },
-  { id: 7, name: "Lumery7", likes: 100, label: null, tag: "#0001" },
-  { id: 8, name: "Lumery8", likes: 100, label: null, tag: "#0001" },
-  { id: 9, name: "Lumery9", likes: 100, label: null, tag: "#0001" },
-  { id: 10, name: "Lumery10", likes: 100, label: null, tag: "#0001" },
-  { id: 11, name: "Lumery11", likes: 100, label: null, tag: "#0001" },
-  { id: 12, name: "Lumery12", likes: 100, label: null, tag: "#0001" },
-  { id: 13, name: "Lumery13", likes: 100, label: null, tag: "#0001" },
-  { id: 14, name: "Lumery14", likes: 100, label: null, tag: "#0001" },
-  { id: 15, name: "Lumery15", likes: 100, label: null, tag: "#0001" },
-  { id: 16, name: "Lumery16", likes: 100, label: null, tag: "#0001" },
-];
+// const monsters = [
+//   { id: 1, name: "Lumery1", likes: 100, label: "Segera Hadir", tag: "#0001" },
+//   { id: 2, name: "Lumery2", likes: 100, label: "Baru", tag: "#0001" },
+//   { id: 3, name: "Lumery3", likes: 100, label: "Baru", tag: "#0001" },
+//   { id: 4, name: "Lumery4", likes: 100, label: null, tag: "#0001" },
+//   { id: 5, name: "Lumery5", likes: 100, label: null, tag: "#0001" },
+//   { id: 6, name: "Lumery6", likes: 100, label: null, tag: "#0001" },
+//   { id: 7, name: "Lumery7", likes: 100, label: null, tag: "#0001" },
+//   { id: 8, name: "Lumery8", likes: 100, label: null, tag: "#0001" },
+//   { id: 9, name: "Lumery9", likes: 100, label: null, tag: "#0001" },
+//   { id: 10, name: "Lumery10", likes: 100, label: null, tag: "#0001" },
+//   { id: 11, name: "Lumery11", likes: 100, label: null, tag: "#0001" },
+//   { id: 12, name: "Lumery12", likes: 100, label: null, tag: "#0001" },
+//   { id: 13, name: "Lumery13", likes: 100, label: null, tag: "#0001" },
+//   { id: 14, name: "Lumery14", likes: 100, label: null, tag: "#0001" },
+//   { id: 15, name: "Lumery15", likes: 100, label: null, tag: "#0001" },
+//   { id: 16, name: "Lumery16", likes: 100, label: null, tag: "#0001" },
+// ];
 
-type CardsProps = { query: string; currentPage: number };
+type CardsProps = { query: string; currentPage: number; data: Degamon[] };
 
-export default function Cards({ query, currentPage }: CardsProps) {
+export default function Cards({ query, currentPage, data }: CardsProps) {
   const maxPreviewCard = 8;
 
-  const filteredMonsters = query
-    ? monsters.filter((monster) => {
-        return monster.name.includes(query);
-      })
-    : monsters;
+  // console.log("data", data);
 
-  const formatMonsterNumber = (num: number) => String(num).padStart(4, "0");
+  // const filteredMonsters = query
+  //   ? monsters.filter((monster) => {
+  //       return monster.name.includes(query);
+  //     })
+  //   : monsters;
+
+  // const formatMonsterNumber = (num: number) => String(num).padStart(4, "0");
 
   return (
     <div className="w-full flex flex-col gap-[30px]">
       <div className="monster-cards grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-[24px]">
-        {degamonData.map((monster, i) => {
+        {data.map((monster, i) => {
           const monsterNumber = formatMonsterNumber(monster.number);
           return (
             <Link
