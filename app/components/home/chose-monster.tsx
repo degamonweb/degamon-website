@@ -25,11 +25,16 @@ export default function ChoseMonster() {
   const filteredDegamonData = sortedDegamonData.filter((degamon) => {
     const elementMatch =
       filterElements.length === 0 ||
-      filterElements.some(
-        (filter) =>
+      filterElements.some((filter) => {
+        console.log("filter", filter);
+        console.log("degamon.mainElement", degamon.mainElement);
+        console.log("degamon.additionalElement", degamon.additionalElement);
+        // BUG: Perbedaan bahasa membuat filter tidak berfungsi dengan benar
+        return (
           degamon.mainElement.toLowerCase() === filter.toLowerCase() ||
-          degamon.additionalElement.toLowerCase() === filter.toLowerCase()
-      );
+          degamon.additionalElement?.toLowerCase() === filter.toLowerCase()
+        );
+      });
 
     const weaknessMatch =
       filterWeakness.length === 0 ||
@@ -55,6 +60,8 @@ export default function ChoseMonster() {
     setFilterWeakness,
     setSortBy,
   };
+
+  // console.log("Filtered Degamon Data:", filteredDegamonData);
 
   return (
     <>

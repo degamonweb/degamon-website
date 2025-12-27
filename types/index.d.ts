@@ -1,4 +1,4 @@
-type MonsterElementName =
+export type MonsterElementName =
   | "fire"
   | "ground"
   | "water"

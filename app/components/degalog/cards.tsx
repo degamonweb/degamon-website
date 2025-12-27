@@ -90,11 +90,13 @@ export default function Cards({ query, currentPage }: CardsProps) {
                     <MonsterElement
                       elementName={monster.mainElement as MonsterElementName}
                     />
-                    <MonsterElement
-                      elementName={
-                        monster.additionalElement as MonsterElementName
-                      }
-                    />
+                    {monster.additionalElement && (
+                      <MonsterElement
+                        elementName={
+                          monster.additionalElement as MonsterElementName
+                        }
+                      />
+                    )}
                   </div>
                 </div>
                 <div className="monster-card-weaknesses">

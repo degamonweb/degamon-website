@@ -12,9 +12,20 @@ import {
   CompassRoseIcon,
 } from "@phosphor-icons/react";
 import FilterDropdown from "./filter-dropdown";
+import { MonsterElementName } from "@/types";
 
 // --- DATA STATIS ---
-const ELEMENTS = ["Api", "Air", "Tumbuhan", "Tanah", "Kegelapan", "Listrik"];
+const ELEMENTS = [
+  "Api",
+  "Air",
+  "Tumbuhan",
+  "Tanah",
+  "Kegelapan",
+  "Listrik",
+  "Netral",
+  "Baja",
+  "Psikis",
+];
 const STATS = [
   "HP",
   "Serangan",
@@ -23,8 +34,30 @@ const STATS = [
   "Bertahan Spesial",
   "Kecepatan",
 ];
-const WEAKNESSES = ["Api", "Air", "Tumbuhan", "Tanah", "Kegelapan", "Listrik"];
+const WEAKNESSES = [
+  "Api",
+  "Air",
+  "Tumbuhan",
+  "Tanah",
+  "Kegelapan",
+  "Listrik",
+  "Netral",
+  "Baja",
+  "Psikis",
+];
 const SORT_OPTIONS = ["A sampai Z", "Z sampai A"];
+
+const elementsDictionary: { [key: string]: MonsterElementName } = {
+  Api: "fire",
+  Air: "water",
+  Tumbuhan: "grass",
+  Tanah: "ground",
+  Kegelapan: "darkness",
+  Listrik: "lightning",
+  Netral: "colorless",
+  Baja: "steel",
+  Psikis: "psychic",
+};
 
 type ChoseYourMonsterProps = {
   filterElements: string[];
@@ -46,6 +79,16 @@ export default function ChoseYourMonster(props: ChoseYourMonsterProps) {
   // const [filterWeakness, setFilterWeakness] = useState<string[]>([]);
   // const defaultSortBy = ["A sampai Z"];
   // const [sortBy, setSortBy] = useState<string[]>(defaultSortBy);
+
+  const handleFilterElementsChange = (selected: string[]) => {
+    const translated = selected.map((item) => elementsDictionary[item]);
+    props.setFilterElements(translated);
+  };
+
+  const handleFilterWeaknessChange = (selected: string[]) => {
+    const translated = selected.map((item) => elementsDictionary[item]);
+    props.setFilterWeakness(translated);
+  };
 
   return (
     <div className="chose-your-monster flex flex-col gap-[20px] md:gap-[40px] p-[20px] md:p-[30px] bg-white rounded-[12px] border border-neutral-300">
@@ -75,7 +118,7 @@ export default function ChoseYourMonster(props: ChoseYourMonsterProps) {
               <DiamondsFourIcon className="w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
             }
             selected={props.filterElements}
-            onChange={props.setFilterElements}
+            onChange={handleFilterElementsChange}
           />
 
           {/* Dropdown 2: Statistik */}
@@ -97,7 +140,7 @@ export default function ChoseYourMonster(props: ChoseYourMonsterProps) {
               <HeartBreakIcon className="w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
             }
             selected={props.filterWeakness}
-            onChange={props.setFilterWeakness}
+            onChange={handleFilterWeaknessChange}
           />
         </div>
 

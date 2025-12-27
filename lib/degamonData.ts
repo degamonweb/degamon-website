@@ -1,14 +1,11 @@
 import { Degamon } from "@/app/types";
 
-// Helper function to format monster numbers
-const formatMonsterNumber = (num: number) => String(num).padStart(3, "0");
-
 export const degamonData: Degamon[] = [
   // {
   //   number: 2,
   //   name: "Lyndragar",
   //   mainElement: "psychic",
-  //   additionalElement: "Colorless",
+  //   additionalElement: "colorless",
   //   category: "mamalia",
   //   region: "southern",
   //   weight: "45 kg",
@@ -24,8 +21,8 @@ export const degamonData: Degamon[] = [
   {
     number: 3,
     name: "Aisnix",
-    mainElement: "Water",
-    additionalElement: "Darkness",
+    mainElement: "water",
+    additionalElement: "darkness",
     category: "mamalia",
     region: "southern",
     weight: "5 kg",
@@ -42,7 +39,7 @@ export const degamonData: Degamon[] = [
     number: 6,
     name: "Yoopi",
     mainElement: "psychic",
-    additionalElement: "Water",
+    additionalElement: "water",
     category: "mamalia",
     region: "eastern",
     weight: "4 kg",
@@ -58,8 +55,8 @@ export const degamonData: Degamon[] = [
   {
     number: 7,
     name: "Woltiez",
-    mainElement: "Steel",
-    additionalElement: "Colorless",
+    mainElement: "steel",
+    additionalElement: "colorless",
     category: "mamalia",
     region: "western",
     weight: "87 kg",
@@ -76,7 +73,7 @@ export const degamonData: Degamon[] = [
     number: 8,
     name: "Metal",
     mainElement: "psychic",
-    additionalElement: "Steel",
+    additionalElement: "steel",
     category: "mamalia",
     region: "eastern",
     weight: "15 kg",
@@ -92,8 +89,8 @@ export const degamonData: Degamon[] = [
   {
     number: 9,
     name: "Aemond",
-    mainElement: "Colorless",
-    additionalElement: "Lightning",
+    mainElement: "colorless",
+    additionalElement: "lightning",
     category: "Aves",
     region: "western",
     weight: "5.5 kg",
@@ -110,7 +107,7 @@ export const degamonData: Degamon[] = [
   //   number: 10,
   //   name: "Dungkel",
   //   mainElement: "Darkness",
-  //   additionalElement: "Lightning",
+  //   additionalElement: "lightning",
   //   category: "Amfibi",
   //   region: "Southern",
   //   weight: "4,5 kg",
@@ -126,8 +123,8 @@ export const degamonData: Degamon[] = [
   {
     number: 19,
     name: "Voltazura",
-    mainElement: "Ground",
-    additionalElement: "Lightning",
+    mainElement: "ground",
+    additionalElement: "lightning",
     category: "Mamalia",
     region: "western",
     weight: "30 kg",
@@ -160,7 +157,7 @@ export const degamonData: Degamon[] = [
   // {
   //   number: 17,
   //   name: "Pavostryke",
-  //   mainElement: "Steel",
+  //   mainElement: "steel",
   //   additionalElement: "", // - is empty
   //   category: "Aves",
   //   region: "Southern",
@@ -229,7 +226,7 @@ export const degamonData: Degamon[] = [
     number: 23,
     name: "Lupearth",
     mainElement: "ground",
-    additionalElement: "", // empty
+    additionalElement: null, // empty
     category: "mamalia",
     region: "Southern dan north (north yg dipelihara)",
     weight: "", // empty

@@ -321,11 +321,13 @@ export default function ChoseYourMonsterSwiper(
                     <MonsterElement
                       elementName={monster.mainElement as MonsterElementName}
                     />
-                    <MonsterElement
-                      elementName={
-                        monster.additionalElement as MonsterElementName
-                      }
-                    />
+                    {monster.additionalElement && (
+                      <MonsterElement
+                        elementName={
+                          monster.additionalElement as MonsterElementName
+                        }
+                      />
+                    )}
                   </div>
                 </div>
                 <div className="monster-card-weaknesses">

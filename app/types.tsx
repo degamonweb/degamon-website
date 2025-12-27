@@ -16,23 +16,6 @@ export type DegamonWorldCardType = {
   isDisabled: boolean;
 };
 
-export interface Degamon {
-  number: number;
-  image?: string;
-  cardImage?: string;
-  name: string;
-  mainElement: string;
-  additionalElement: string;
-  category: string;
-  region: string;
-  weight: string;
-  height: string;
-  weaknessElement: string[];
-  creator: string;
-  releaseVersion: number;
-  description: string;
-}
-
 export type MonsterElementName =
   | "fire"
   | "water"
@@ -42,5 +25,21 @@ export type MonsterElementName =
   | "psychic"
   | "colorless"
   | "steel"
-  | "ground"
-  | "";
+  | "ground";
+
+export interface Degamon {
+  number: number;
+  image?: string;
+  cardImage?: string;
+  name: string;
+  mainElement: MonsterElementName;
+  additionalElement: MonsterElementName | null;
+  category: string;
+  region: string;
+  weight: string;
+  height: string;
+  weaknessElement: MonsterElementName[];
+  creator: string;
+  releaseVersion: number;
+  description: string;
+}
