@@ -105,9 +105,9 @@ export const getElementProps = (
 };
 
 export const getSolidElementProps = (
-  elementName: MonsterElementName
+  elementName: MonsterElementName | null
 ): ElementProps | null => {
-  const normalizedElement = elementName.toLowerCase().trim();
+  const normalizedElement = elementName?.toLowerCase().trim();
 
   switch (normalizedElement) {
     case "fire":

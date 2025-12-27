@@ -30,15 +30,18 @@ export default async function Page({
     return <div>Monster tidak ditemukan</div>;
   }
 
+  const tags = [id, monsterDetail.mainElement];
+
+  if (monsterDetail.additionalElement) {
+    tags.push(monsterDetail.additionalElement);
+  }
+
   return (
     <div className="detail-main-container relative mt-[20px] md:mt-[50px]">
       <MonsterBgAbsolute monster={monsterDetail} />
       <BtnsRightFixed monster={monsterDetail} />
       <Breadcrumb monster={monsterDetail} />
-      <MonsterProfile
-        tags={[id, monsterDetail.mainElement, monsterDetail.additionalElement]}
-        monster={monsterDetail}
-      />
+      <MonsterProfile tags={tags} monster={monsterDetail} />
       <Btns monster={monsterDetail} />
       <MonsterDetails monster={monsterDetail} />
       {/* <MonsterStats /> */}

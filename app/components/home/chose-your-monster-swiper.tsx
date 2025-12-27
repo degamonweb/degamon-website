@@ -255,6 +255,7 @@ export default function ChoseYourMonsterSwiper(
 ) {
   const [slidesPerView, setSlidesPerView] = useState(4);
   const maxPreviewCard = slidesPerView === 1 ? 3 : 2 * slidesPerView;
+  const previewData = props.data.slice(0, maxPreviewCard);
 
   const updateSlidesPerView = () => {
     const windowWidth = window.innerWidth;
@@ -280,7 +281,7 @@ export default function ChoseYourMonsterSwiper(
   return (
     <div className="w-full flex flex-col gap-[30px]">
       <div className="monster-cards grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-[24px]">
-        {props.data.map((monster, i) => {
+        {previewData.map((monster, i) => {
           return (
             <Link
               href={`/degalog/${formatMonsterNumber(monster.number)}`}
@@ -372,11 +373,11 @@ export default function ChoseYourMonsterSwiper(
           );
         })}
       </div>
-      {/* <div className="md:hidden view-more-wrapper flex justify-center">
+      <div className="md:hidden view-more-wrapper flex justify-center">
         <button className="view-more-btn px-[16px] md:px-[18px] py-[10px] rounded-[6px] bg-red-500 text-white font-sans-paragraph font-medium text-xs md:text-[14px] leading-4 md:leading-5">
           Lihat Selengkapnya
         </button>
-      </div> */}
+      </div>
     </div>
   );
 }

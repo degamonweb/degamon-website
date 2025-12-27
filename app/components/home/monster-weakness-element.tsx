@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 import { MonsterElementName } from "@/types";
 
 interface MonsterWeaknessElementProps {
-  elementName: string;
+  elementName: MonsterElementName;
 }
 
 export default function MonsterWeaknessElement({

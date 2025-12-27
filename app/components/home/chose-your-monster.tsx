@@ -13,6 +13,7 @@ import {
 } from "@phosphor-icons/react";
 import FilterDropdown from "./filter-dropdown";
 import { MonsterElementName } from "@/types";
+import Link from "next/link";
 
 // --- DATA STATIS ---
 const ELEMENTS = [
@@ -106,9 +107,11 @@ export default function ChoseYourMonster(props: ChoseYourMonsterProps) {
             Pilih monster andalanmu!
           </div>
         </div>
-        <div className="hidden md:block font-sans-paragraph text-sm font-semibold text-red-400 cursor-pointer hover:underline">
+        <Link
+          href="/degalog"
+          className="hidden md:block font-sans-paragraph text-sm font-semibold text-red-500 cursor-pointer hover:underline">
           Lihat selengkapnya
-        </div>
+        </Link>
       </div>
 
       {/* Baris Tombol Filter */}
