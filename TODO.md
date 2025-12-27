@@ -65,22 +65,25 @@ C. Detail
 - Hide statistik (done)
 - Hide tim terbaik (done)
 
-## 26 Desember 2025
+## 26 Desember 2025 - 27 Desember 2025
 
 Z. General
 
-- Cek ulang data monster
+- Ganti nama elemen dari B. Inggris ke B. Indonesia (done)
+- Fix bug
+- Refactor kode
+- Cek ulang data monster dan perbaiki jika ada yang salah/kurang
 
 A. Home
 
 - Dropdown elemen yang membentuk dunia
-- Filter dan sorting
+- Urgent: Filter dan sorting
 
 B. Degalog
 
-- Search, filter, sorting
+- Urgent: Search, filter, sorting
 
 C. Detail
 
-- Warna dinamis berdasarkan elemen
-- Informasi detail monster
+- Warna dinamis berdasarkan elemen (done)
+- Informasi detail monster (done)

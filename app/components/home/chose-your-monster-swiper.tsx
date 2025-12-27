@@ -152,7 +152,7 @@ export function MonsterWeaknessElement({
             className="text-grassElement-color"
           />
           <span className="font-sans-paragraph text-xs leading-4 text-grassElement-color font-medium">
-            Earth
+            Tumbuhan
           </span>
         </div>
       );
@@ -165,7 +165,7 @@ export function MonsterWeaknessElement({
             className="text-groundElement-color"
           />
           <span className="font-sans-paragraph text-xs leading-4 text-groundElement-color font-medium">
-            Earth
+            Tanah
           </span>
         </div>
       );
@@ -178,7 +178,7 @@ export function MonsterWeaknessElement({
             className="text-psychicElement-color"
           />
           <span className="font-sans-paragraph text-xs leading-4 text-psychicElement-color font-medium">
-            Psychic
+            Psikis
           </span>
         </div>
       );
@@ -191,7 +191,7 @@ export function MonsterWeaknessElement({
             className="text-steelElement-color"
           />
           <span className="font-sans-paragraph text-xs leading-4 text-steelElement-color font-medium">
-            Steel
+            Baja
           </span>
         </div>
       );
@@ -204,7 +204,7 @@ export function MonsterWeaknessElement({
             className="text-lightningElement-color"
           />
           <span className="font-sans-paragraph text-xs leading-4 text-lightningElement-color font-medium">
-            Lightning
+            Listrik
           </span>
         </div>
       );
@@ -217,7 +217,7 @@ export function MonsterWeaknessElement({
             className="text-darknessElement-color"
           />
           <span className="font-sans-paragraph text-xs leading-4 text-darknessElement-color font-medium">
-            Darkness
+            Kegelapan
           </span>
         </div>
       );
@@ -230,7 +230,7 @@ export function MonsterWeaknessElement({
             className="text-colorlessElement-color"
           />
           <span className="font-sans-paragraph text-xs leading-4 text-colorlessElement-color font-medium">
-            Colorless
+            Netral
           </span>
         </div>
       );
@@ -239,7 +239,7 @@ export function MonsterWeaknessElement({
       return (
         <div className="worlds-element-label w-fit flex items-center gap-[5px] p-[10px] rounded-[6px] bg-neutral-200">
           <span className="font-sans-paragraph text-xs leading-4 text-neutral-500 font-medium">
-            Unknown
+            Tidak Diketahui
           </span>
         </div>
       );
