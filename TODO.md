@@ -77,11 +77,11 @@ Z. General
 A. Home
 
 - Dropdown elemen yang membentuk dunia
-- Urgent: Filter dan sorting
+- Urgent: Filter dan sorting (done)
 
 B. Degalog
 
-- Urgent: Search, filter, sorting
+- Urgent: Search, filter, sorting (done)
 
 C. Detail
 

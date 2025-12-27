@@ -104,7 +104,7 @@ export default function Search(props: SearchProps) {
           />
           {/* Kolom Tombol Filter Desktop */}
           <div className="hidden lg:flex justify-between gap-[10px] md:gap-[16px] flex-wrap sm:flex-nowrap">
-            <div className="grid grid-cols-[auto_1px_auto] md:grid-cols-[auto_1px_auto_1px] w-full gap-[10px] lg:gap-[16px]">
+            <div className="grid grid-cols-[auto_1px_auto] md:grid-cols-[220px_1px_220px_1px] w-full gap-[10px] lg:gap-[16px]">
               {/* Dropdown 1: Elemen */}
               <FilterDropdown
                 label="Elemen"
