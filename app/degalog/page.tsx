@@ -32,6 +32,8 @@ export default function Degalog(props: {
   });
 
   const filteredDegamonData = sortedDegamonData.filter((degamon) => {
+    const searchMatch = new RegExp(searchTerm, "i").test(degamon.name);
+
     const elementMatch =
       filterElements.length === 0 ||
       filterElements.some((filter) => {
@@ -51,7 +53,7 @@ export default function Degalog(props: {
 
     // const statsMatch = filterStats.length === 0 || ...;
 
-    return elementMatch && weaknessMatch;
+    return searchMatch && elementMatch && weaknessMatch;
   });
 
   const searchProps = {
