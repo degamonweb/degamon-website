@@ -1,5 +1,6 @@
 import { Degamon } from "@/app/types";
 
+// TODO: Sesuaikan isi data dengan data.ts
 export const degamonData: Degamon[] = [
   // {
   //   number: 2,
@@ -103,23 +104,23 @@ export const degamonData: Degamon[] = [
     image: `/assets/degalog/Aemond.webp`,
     cardImage: "/assets/monster-cards/011 Aemond.webp",
   },
-  // {
-  //   number: 10,
-  //   name: "Dungkel",
-  //   mainElement: "Darkness",
-  //   additionalElement: "lightning",
-  //   category: "Amfibi",
-  //   region: "Southern",
-  //   weight: "4,5 kg",
-  //   height: "35 cm",
-  //   weaknessElement: ["colorless", "ground", "lightning"],
-  //   creator: "Alfero",
-  //   releaseVersion: 1,
-  //   description:
-  //     "https://docs.google.com/document/d/1qI9l8KVZiLqSGO5h0R4znguf7fHSbK00mquSG2fXcXA/edit?usp=sharing",
-  //   image: `/assets/degalog/Dungkel.webp`,
-  //   cardImage: "/assets/monster-cards/092 Dungkel.webp",
-  // },
+  {
+    number: 10,
+    name: "Dungkel",
+    mainElement: "darkness",
+    additionalElement: "lightning",
+    category: "Amfibi",
+    region: "Southern",
+    weight: "4,5 kg",
+    height: "35 cm",
+    weaknessElement: ["colorless", "ground", "lightning"],
+    creator: "Alfero",
+    releaseVersion: 1,
+    description:
+      "https://docs.google.com/document/d/1qI9l8KVZiLqSGO5h0R4znguf7fHSbK00mquSG2fXcXA/edit?usp=sharing",
+    image: `/assets/degalog/Dungkel.webp`,
+    cardImage: "/assets/monster-cards/092 Dungkel.webp",
+  },
   {
     number: 19,
     name: "Voltazura",
@@ -207,7 +208,7 @@ export const degamonData: Degamon[] = [
   },
   {
     number: 20,
-    name: "rogypie",
+    name: "Rogypie",
     mainElement: "grass",
     additionalElement: "darkness",
     category: "pengerat",
@@ -228,7 +229,7 @@ export const degamonData: Degamon[] = [
     mainElement: "ground",
     additionalElement: null, // empty
     category: "mamalia",
-    region: "Southern dan north (north yg dipelihara)",
+    region: "southern dan north (north yg dipelihara)",
     weight: "", // empty
     height: "7,5 feet",
     weaknessElement: ["ground"],
@@ -238,5 +239,38 @@ export const degamonData: Degamon[] = [
       "https://drive.google.com/file/d/1kyadDXlsKYq-LpzjEga5Hyky7YoQwJaq/view?usp=drivesdk",
     image: `/assets/degalog/Lupearth.webp`,
     cardImage: "/assets/monster-cards/170 Lupearth.webp",
+  },
+  {
+    number: 24,
+    name: "Aquos",
+    mainElement: "lightning",
+    additionalElement: "water",
+    category: "(tidak diketahui)",
+    region: "(tidak diketahui)",
+    weight: "(tidak diketahui)",
+    height: "(tidak diketahui)",
+    weaknessElement: [],
+    creator: "(tidak diketahui)",
+    releaseVersion: 1,
+    description: "",
+    image: `/assets/degalog/Aquos.webp`,
+    cardImage: "/assets/monster-cards/027 Aquos.webp",
+  },
+  {
+    number: 25,
+    name: "Geburah",
+    mainElement: "grass",
+    additionalElement: null,
+    category: "mamalia",
+    region: "eastern",
+    weight: "420 kg",
+    height: "180 cm",
+    weaknessElement: ["fire"],
+    creator: "sheva",
+    releaseVersion: 1,
+    description:
+      "https://drive.google.com/drive/u/1/folders/1BPV4RJ3PjvOrzcwopywNUBUu5har0CT7",
+    image: `/assets/degalog/Geburah.webp`,
+    cardImage: "/assets/monster-cards/109 Geburah.webp",
   },
 ];

@@ -56,7 +56,7 @@ A. Home
 
 B. Degalog
 
-- Search, filter, sorting monster
+- Search, filter, sorting monster (done)
 - Hover card monster + hyperlink ke halaman detail (done)
 - Pagination
 
@@ -78,6 +78,7 @@ A. Home
 
 - Dropdown elemen yang membentuk dunia
 - Urgent: Filter dan sorting (done)
+- Tambahkan tombol "lihat selengkapnya" pada pilih monster
 
 B. Degalog
 
@@ -87,3 +88,4 @@ C. Detail
 
 - Warna dinamis berdasarkan elemen (done)
 - Informasi detail monster (done)
+- Urgent: fix error http://localhost:3000/degalog/0023
