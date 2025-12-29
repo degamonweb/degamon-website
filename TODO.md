@@ -92,3 +92,8 @@ C. Detail
 - Urgent: fix error http://localhost:3000/degalog/0023 (done)
 - Mini: penanganan tag kosong (done)
 - Ganti tulisan B. Inggris ke B. Indonesia
+
+## Tanggal selanjutnya
+
+- Tambahkan kolom additionalElement pada tabel monsters di Supabase
+- Lanjutkan AsyncChoseMonster
