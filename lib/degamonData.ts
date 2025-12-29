@@ -1,7 +1,7 @@
 import { Degamon } from "@/app/types";
 
 // TODO: Sesuaikan isi data dengan data.ts
-/* export const degamonData: Degamon[] = [
+export const degamonData: Degamon[] = [
   // {
   //   number: 2,
   //   name: "Lyndragar",
@@ -273,5 +273,5 @@ import { Degamon } from "@/app/types";
     image: `/assets/degalog/Geburah.webp`,
     cardImage: "/assets/monster-cards/109 Geburah.webp",
   },
-]; */
-export const degamonData: Degamon[] = [];
+];
+// export const degamonData: Degamon[] = [];

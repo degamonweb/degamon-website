@@ -1,5 +1,8 @@
 "use client";
 
+import { elements } from "@/generated/prisma/browser";
+import { MonsterElementName } from "@/types";
+import { capitalize } from "@mui/material";
 import {
   CircleDashedIcon,
   DropIcon,
@@ -172,16 +175,18 @@ const cardTWStyles = {
   },
 };
 
-export default function WorldsElements() {
+export default function WorldsElements({ elements }: { elements: elements[] }) {
   {
     /* TODO: Tambahkan efek dropdown deskripsi ketika elemen di-hover */
   }
 
   return (
     <div className="worlds-elements-grid grid grid-cols-1 md:grid-cols-3 gap-[20px] max-w-[1100px]">
-      {worldsElements.map((el) => {
-        const Icon = el.icon;
-        const twStyle = cardTWStyles[el.elementName];
+      {elements.map((el) => {
+        const Icon = worldsElements.find(
+          (worldEl) => worldEl.name === el.name
+        )?.icon;
+        const twStyle = cardTWStyles[el.name as MonsterElementName];
         return (
           <div
             key={el.name}
@@ -189,10 +194,16 @@ export default function WorldsElements() {
             {/* Label */}
             <div
               className={`worlds-element-label w-fit flex items-center gap-[5px] p-[10px] rounded-[6px] border-[1px] ${twStyle.bgColor} ${twStyle.borderColor}`}>
-              <Icon width={16} height={16} className={`${twStyle.textColor}`} />
+              {Icon && (
+                <Icon
+                  width={16}
+                  height={16}
+                  className={`${twStyle.textColor}`}
+                />
+              )}
               <span
                 className={`font-sans-paragraph text-xs leading-4 ${twStyle.textColor}`}>
-                {el.name}
+                {capitalize(el.indonesian_name)}
               </span>
             </div>
             {/* Description */}
