@@ -8,6 +8,7 @@ import Title from "../components/degalog/title";
 import LoadingDemo from "../components/loading-demo";
 import { degamonData } from "@/lib/degamonData";
 import { Degamon } from "../types";
+import NoMonsterFound from "../components/home/no-monster-found";
 
 export default function Degalog(props: {
   searchParams?: Promise<{
@@ -74,11 +75,15 @@ export default function Degalog(props: {
       <Title />
       <Search {...searchProps} />
       <Suspense key={searchTerm + currentPage} fallback={<LoadingDemo />}>
-        <Cards
-          query={searchTerm}
-          currentPage={currentPage}
-          data={filteredDegamonData}
-        />
+        {filteredDegamonData.length > 0 ? (
+          <Cards
+            query={searchTerm}
+            currentPage={currentPage}
+            data={filteredDegamonData}
+          />
+        ) : (
+          <NoMonsterFound />
+        )}
       </Suspense>
       {/* <Pagination currentPage={currentPage} totalPages={totalPages} /> */}
     </div>

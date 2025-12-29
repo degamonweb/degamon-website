@@ -1,6 +1,6 @@
 import { MonsterCard } from "@/types";
 
-export const monsterCards: MonsterCard[] = [
+/* export const monsterCards: MonsterCard[] = [
   {
     id: "033",
     image: "/assets/monster-cards/secret-card-1.png",
@@ -181,4 +181,6 @@ export const monsterCards: MonsterCard[] = [
     creator: "Woltiez",
     illustrator: "Woltiez",
   },
-];
+]; */
+
+export const monsterCards: MonsterCard[] = [];

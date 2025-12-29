@@ -43,13 +43,13 @@ export default function Btns({ monster }: { monster: Degamon }) {
           <span>Buku Konsep</span>
           <LockIcon className="w-[16px] lg:w-[18px] h-[16px] lg:h-[18px]" />
         </button>
-        <button
+        {/* <button
           className={`flex justify-center items-center gap-[8px] px-[20px] lg:px-[30px] py-[10px] lg:py-[15px] rounded-[8px] ${bgColorClass} border ${borderColorThemeClass} font-sans-paragraph font-medium text-xs lg:text-base leading-4 lg:leading-6 ${textColorThemeClass}`}>
           <span>Unduh Aset</span>
           <LockIcon className="w-[16px] lg:w-[18px] h-[16px] lg:h-[18px]" />
-        </button>
+        </button> */}
       </div>
-      <div
+      {/* <div
         className={`btns-right hidden md:flex items-center p-[14px] md:px-[20px] md:py-[10px] rounded-[8px] ${bgColorClass} border-[0.5px] ${borderColorThemeClass}`}>
         <div className="btn-right-group flex items-center gap-[20px]">
           <button className="btn-right">
@@ -72,7 +72,7 @@ export default function Btns({ monster }: { monster: Degamon }) {
             />
           </button>
         </div>
-      </div>
+      </div> */}
     </div>
   );
 }

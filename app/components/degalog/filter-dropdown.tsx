@@ -92,18 +92,21 @@ export default function FilterDropdown({
           {!isSort && (
             <div className="flex items-center gap-[5px] md:gap-[10px]">
               <span className="font-sans-paragraph font-medium text-xs md:text-base leading-4 md:leading-6">
-                {label} {isActive && `(${selected.length})`}
+                {label}
               </span>
             </div>
           )}
         </div>
         {!isSort && (
-          <CaretDownIcon
-            weight="bold"
-            className={`w-[14px] lg:w-[16px] h-[14px] lg:h-[16px] transition-transform duration-200 ${
-              isOpen ? "rotate-180" : ""
-            }`}
-          />
+          <span className="flex items-center gap-[2.5px] md:gap-[5px]">
+            {isActive && !isSort && <span>({selected.length})</span>}
+            <CaretDownIcon
+              weight="bold"
+              className={`w-[14px] lg:w-[16px] h-[14px] lg:h-[16px] transition-transform duration-200 ${
+                isOpen ? "rotate-180" : ""
+              }`}
+            />
+          </span>
         )}
       </button>
 

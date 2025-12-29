@@ -39,7 +39,7 @@ export default async function Page({
   return (
     <div className="detail-main-container relative mt-[20px] md:mt-[50px]">
       <MonsterBgAbsolute monster={monsterDetail} />
-      <BtnsRightFixed monster={monsterDetail} />
+      {/* <BtnsRightFixed monster={monsterDetail} /> */}
       <Breadcrumb monster={monsterDetail} />
       <MonsterProfile tags={tags} monster={monsterDetail} />
       <Btns monster={monsterDetail} />

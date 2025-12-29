@@ -72,10 +72,10 @@ export default function Cards({ query, currentPage, data }: CardsProps) {
                           {monster.label}
                         </div>
                       )} */}
-                  <div className="monster-card-like-btn ml-auto bg-white/10 backdrop-blur-sm border border-neutral-200 rounded-[8px] px-[12px] py-[4.5px] lg:py-[6px] flex items-center gap-[10px] text-[12px] lg:text-[14px] text-white cursor-pointer">
+                  {/* <div className="monster-card-like-btn ml-auto bg-white/10 backdrop-blur-sm border border-neutral-200 rounded-[8px] px-[12px] py-[4.5px] lg:py-[6px] flex items-center gap-[10px] text-[12px] lg:text-[14px] text-white cursor-pointer">
                     <HeartIcon width={14} height={14} />
-                    {/* <span className="font-sans-paragraph">{monster.likes}</span> */}
-                  </div>
+                    <span className="font-sans-paragraph">{monster.likes}</span>
+                  </div> */}
                 </div>
               </div>
               <div className="monster-card-details p-spacing-4 flex flex-col gap-[16px] flex-grow">

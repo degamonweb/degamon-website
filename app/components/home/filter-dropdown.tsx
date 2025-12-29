@@ -88,14 +88,17 @@ export default function FilterDropdown({
           bg-red-500 text-white`}>
         {icon}
         <span className="hidden md:inline font-sans-paragraph font-semibold">
-          {label} {isActive && !isSort && `(${selected.length})`}
+          {label}
         </span>
-        <CaretDownIcon
-          weight="bold"
-          className={`w-[14px] lg:w-[16px] h-[14px] lg:h-[16px] transition-transform duration-200 ${
-            isOpen ? "rotate-180" : ""
-          }`}
-        />
+        <span className="flex items-center gap-[2.5px] md:gap-[5px]">
+          {isActive && !isSort && <span>({selected.length})</span>}
+          <CaretDownIcon
+            weight="bold"
+            className={`w-[14px] lg:w-[16px] h-[14px] lg:h-[16px] transition-transform duration-200 ${
+              isOpen ? "rotate-180" : ""
+            }`}
+          />
+        </span>
       </button>
 
       {/* Konten Dropdown Mobile (Popup) */}

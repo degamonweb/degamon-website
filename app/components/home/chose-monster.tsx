@@ -7,6 +7,7 @@ import ChoseYourMonsterSwiper from "./chose-your-monster-swiper";
 import RunningText from "./running-text";
 import { degamonData } from "@/lib/degamonData";
 import { Degamon } from "@/app/types";
+import NoMonsterFound from "./no-monster-found";
 
 export default function ChoseMonster() {
   const [filterElements, setFilterElements] = useState<string[]>([]);
@@ -71,7 +72,11 @@ export default function ChoseMonster() {
         <div className="content-section px-[20px] md:px-[40px]">
           <div className="content-subsection max-w-[1536px] mx-auto flex flex-col gap-[32px] md:gap-[40px]">
             <ChoseYourMonster {...choseYourMonsterProps} />
-            <ChoseYourMonsterSwiper data={filteredDegamonData} />
+            {filteredDegamonData.length > 0 ? (
+              <ChoseYourMonsterSwiper data={filteredDegamonData} />
+            ) : (
+              <NoMonsterFound />
+            )}
           </div>
         </div>
       </section>
