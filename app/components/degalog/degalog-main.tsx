@@ -1,0 +1,96 @@
+"use client";
+
+import { Suspense, useState } from "react";
+import Cards from "./cards";
+import Pagination from "./pagination";
+import Search from "./search";
+import Title from "./title";
+import LoadingDemo from "../loading-demo";
+// import { degamonData } from "@/lib/degamonData";
+import { Degamon, MonsterWithDetails } from "@/app/types";
+import NoMonsterFound from "../home/no-monster-found";
+import { elements as Element } from "@/generated/prisma/client";
+
+export default function DegalogMain({
+  monsters,
+  elements,
+}: {
+  monsters: MonsterWithDetails[];
+  elements: Element[];
+}) {
+  const [filterElements, setFilterElements] = useState<string[]>([]);
+  const [filterStats, setFilterStats] = useState<string[]>([]);
+  const [filterWeakness, setFilterWeakness] = useState<string[]>([]);
+  const defaultSortBy = ["A sampai Z"];
+  const [sortBy, setSortBy] = useState<string[]>(defaultSortBy);
+  const [searchTerm, setSearchTerm] = useState<string>("");
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const totalPages = 4;
+
+  const sortedDegamonData = monsters.sort(
+    (a: MonsterWithDetails, b: MonsterWithDetails) => {
+      if (sortBy.includes("A sampai Z")) {
+        return a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1;
+      }
+      return b.name.toLowerCase() < a.name.toLowerCase() ? -1 : 1;
+    }
+  );
+
+  const filteredDegamonData = sortedDegamonData.filter((degamon) => {
+    const searchMatch = new RegExp(searchTerm, "i").test(degamon.name);
+
+    const elementMatch =
+      filterElements.length === 0 ||
+      filterElements.some((filter) => {
+        return (
+          degamon.element.name.toLowerCase() === filter.toLowerCase() ||
+          degamon.additionalElement?.name.toLowerCase() === filter.toLowerCase()
+        );
+      });
+
+    const weaknessMatch =
+      filterWeakness.length === 0 ||
+      filterWeakness.some((filter) =>
+        degamon.weaknesses.some(
+          (weakness) => weakness.name.toLowerCase() === filter.toLowerCase()
+        )
+      );
+
+    // const statsMatch = filterStats.length === 0 || ...;
+
+    return searchMatch && elementMatch && weaknessMatch;
+  });
+
+  const searchProps = {
+    elements,
+    filterElements,
+    filterStats,
+    filterWeakness,
+    defaultSortBy,
+    sortBy,
+    setFilterElements,
+    setFilterStats,
+    setFilterWeakness,
+    setSortBy,
+    setSearchTerm,
+  };
+
+  return (
+    <div className="degalog-main-container mt-[40px] md:mt-[40px]">
+      <Title />
+      <Search {...searchProps} />
+      <Suspense key={searchTerm + currentPage} fallback={<LoadingDemo />}>
+        {filteredDegamonData.length > 0 ? (
+          <Cards
+            query={searchTerm}
+            currentPage={currentPage}
+            data={filteredDegamonData}
+          />
+        ) : (
+          <NoMonsterFound />
+        )}
+      </Suspense>
+      {/* <Pagination currentPage={currentPage} totalPages={totalPages} /> */}
+    </div>
+  );
+}

@@ -9,7 +9,7 @@ import {
   MonsterWeaknessElement,
 } from "../home/chose-your-monster-swiper";
 import { MonsterElementName } from "@/types";
-import { Degamon } from "@/app/types";
+import { Degamon, MonsterWithDetails } from "@/app/types";
 import { degamonData } from "@/lib/degamonData";
 import { formatMonsterNumber } from "@/lib/utils";
 
@@ -33,7 +33,11 @@ import { formatMonsterNumber } from "@/lib/utils";
 //   { id: 16, name: "Lumery16", likes: 100, label: null, tag: "#0001" },
 // ];
 
-type CardsProps = { query: string; currentPage: number; data: Degamon[] };
+type CardsProps = {
+  query: string;
+  currentPage: number;
+  data: MonsterWithDetails[];
+};
 
 export default function Cards({ query, currentPage, data }: CardsProps) {
   const maxPreviewCard = 8;
@@ -91,12 +95,12 @@ export default function Cards({ query, currentPage, data }: CardsProps) {
                           <LightningIcon width={16} height={16} />
                         </div> */}
                     <MonsterElement
-                      elementName={monster.mainElement as MonsterElementName}
+                      elementName={monster.element.name as MonsterElementName}
                     />
                     {monster.additionalElement && (
                       <MonsterElement
                         elementName={
-                          monster.additionalElement as MonsterElementName
+                          monster.additionalElement.name as MonsterElementName
                         }
                       />
                     )}
@@ -108,12 +112,12 @@ export default function Cards({ query, currentPage, data }: CardsProps) {
                       Kelemahan
                     </div>
                     <div className="flex gap-[10px] flex-wrap">
-                      {monster.weaknessElement
-                        .filter((weakness, i) => weakness !== "colorless")
+                      {monster.weaknesses
+                        .filter((weakness, i) => weakness.name !== "colorless")
                         .map((weakness, i) => (
                           <MonsterWeaknessElement
                             key={i}
-                            elementName={weakness as MonsterElementName}
+                            elementName={weakness.name as MonsterElementName}
                           />
                         ))}
                     </div>

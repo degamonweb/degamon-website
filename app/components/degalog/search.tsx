@@ -12,9 +12,10 @@ import { useDebouncedCallback } from "use-debounce";
 import FilterDropdown from "./filter-dropdown";
 import { useState } from "react";
 import { MonsterElementName } from "@/types";
+import { elements as Element } from "@/generated/prisma/client";
 
 // --- DATA STATIS ---
-const ELEMENTS = [
+const ELEMENT_NAMES = [
   "Api",
   "Air",
   "Tumbuhan",
@@ -33,17 +34,17 @@ const STATS = [
   "Bertahan Spesial",
   "Kecepatan",
 ];
-const WEAKNESSES = [
-  "Api",
-  "Air",
-  "Tumbuhan",
-  "Tanah",
-  "Kegelapan",
-  "Listrik",
-  "Netral",
-  "Baja",
-  "Psikis",
-];
+// const WEAKNESSES = [
+//   "Api",
+//   "Air",
+//   "Tumbuhan",
+//   "Tanah",
+//   "Kegelapan",
+//   "Listrik",
+//   "Netral",
+//   "Baja",
+//   "Psikis",
+// ];
 const SORT_OPTIONS = ["A sampai Z", "Z sampai A"];
 
 const elementsDictionary: { [key: string]: MonsterElementName } = {
@@ -59,6 +60,7 @@ const elementsDictionary: { [key: string]: MonsterElementName } = {
 };
 
 type SearchProps = {
+  elements: Element[];
   filterElements: string[];
   filterStats: string[];
   filterWeakness: string[];
@@ -72,6 +74,10 @@ type SearchProps = {
 };
 
 export default function Search(props: SearchProps) {
+  const indoElementNames = props.elements.map(
+    (element) => element.indonesian_name
+  );
+
   const handleSearch = useDebouncedCallback((searchTerm: string) => {
     props.setSearchTerm(searchTerm);
   }, 400);
@@ -108,7 +114,7 @@ export default function Search(props: SearchProps) {
               {/* Dropdown 1: Elemen */}
               <FilterDropdown
                 label="Elemen"
-                options={ELEMENTS}
+                options={indoElementNames}
                 icon={
                   <DiamondsFourIcon className="w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
                 }
@@ -138,7 +144,7 @@ export default function Search(props: SearchProps) {
               {/* Dropdown 3: Kelemahan */}
               <FilterDropdown
                 label="Kelemahan"
-                options={WEAKNESSES}
+                options={indoElementNames}
                 icon={
                   <HeartBreakIcon className="w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
                 }
@@ -187,7 +193,7 @@ export default function Search(props: SearchProps) {
           {/* Dropdown 1: Elemen */}
           <FilterDropdown
             label="Elemen"
-            options={ELEMENTS}
+            options={indoElementNames}
             icon={
               <DiamondsFourIcon className="hidden md:block w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
             }
@@ -217,7 +223,7 @@ export default function Search(props: SearchProps) {
           {/* Dropdown 3: Kelemahan */}
           <FilterDropdown
             label="Kelemahan"
-            options={WEAKNESSES}
+            options={indoElementNames}
             icon={
               <HeartBreakIcon className="hidden md:block w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
             }

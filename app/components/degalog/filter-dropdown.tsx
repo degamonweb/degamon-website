@@ -4,6 +4,7 @@
 import { useState, useRef, useEffect } from "react";
 import { CaretDownIcon, CheckIcon } from "@phosphor-icons/react";
 import { XIcon } from "lucide-react";
+import { capitalize } from "@/lib/utils";
 
 // --- TIPE PROPS KOMPONEN DROPDOWN ---
 interface FilterDropdownProps {
@@ -154,7 +155,7 @@ export default function FilterDropdown({
                       className={`text-sm font-medium ${
                         isChecked ? "text-red-400" : "text-neutral-400"
                       }`}>
-                      {option}
+                      {capitalize(option)}
                     </span>
                     <input
                       type="checkbox"
@@ -220,7 +221,7 @@ export default function FilterDropdown({
                         ? "text-red-500 font-semibold"
                         : "text-neutral-600 group-hover:text-red-500"
                     }`}>
-                    {option}
+                    {capitalize(option)}
                   </span>
 
                   {/* Input Hidden (Logic ditangani JS) */}
