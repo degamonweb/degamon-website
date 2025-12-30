@@ -95,5 +95,5 @@ C. Detail
 
 ## Tanggal selanjutnya
 
-- Tambahkan kolom additionalElement pada tabel monsters di Supabase
+- Tambahkan kolom additionalElementId pada tabel monsters di Supabase
 - Lanjutkan AsyncChoseMonster

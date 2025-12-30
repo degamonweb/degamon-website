@@ -9,30 +9,33 @@ datasource db {
 
 /// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model elements {
-  id              Int        @id @default(autoincrement())
-  name            String     @db.VarChar
-  indonesian_name String     @db.VarChar
-  description     String
-  created_at      DateTime   @default(now()) @db.Timestamptz(6)
-  monsters        monsters[]
+  id                                              Int        @id @default(autoincrement())
+  name                                            String     @db.VarChar
+  indonesian_name                                 String     @db.VarChar
+  description                                     String
+  created_at                                      DateTime   @default(now()) @db.Timestamptz(6)
+  monsters                                        monsters[] @relation("MonsterElement")
+  monstersWithThisAsAdditionalElement             monsters[] @relation("MonsterAdditionalElement")
 }
 
 /// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model monsters {
-  id               BigInt   @id @default(autoincrement())
-  elementId        Int
-  number           Int
-  name             String   @db.VarChar
-  category         String?  @db.VarChar
-  region           String?  @db.VarChar
-  weight           String?  @db.VarChar
-  height           String?  @db.VarChar
-  creator          String?  @db.VarChar
-  releaseVersion   String?  @db.VarChar
-  description      String?
-  image            String?  @db.VarChar
-  cardImage        String?  @db.VarChar
-  weaknessElements String[]
-  created_at       DateTime @default(now()) @db.Timestamptz(6)
-  elements         elements @relation(fields: [elementId], references: [id])
+  id                                              BigInt    @id @default(autoincrement())
+  elementId                                       Int
+  number                                          Int
+  name                                            String    @db.VarChar
+  category                                        String?   @db.VarChar
+  region                                          String?   @db.VarChar
+  weight                                          String?   @db.VarChar
+  height                                          String?   @db.VarChar
+  creator                                         String?   @db.VarChar
+  releaseVersion                                  String?   @db.VarChar
+  description                                     String?
+  image                                           String?   @db.VarChar
+  cardImage                                       String?   @db.VarChar
+  weaknessElements                                String[]
+  created_at                                      DateTime  @default(now()) @db.Timestamptz(6)
+  additionalElementId                             Int?
+  additionalElement                               elements? @relation("MonsterAdditionalElement", fields: [additionalElementId], references: [id], onDelete: Restrict)
+  element                                         elements  @relation("MonsterElement", fields: [elementId], references: [id])
 }

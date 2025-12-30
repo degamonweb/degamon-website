@@ -8,8 +8,17 @@ import ChoseMonster from "../components/home/chose-monster";
 import FindDegamonWorld from "../components/home/find-degamon-world";
 import News from "../components/home/news";
 import CTACards from "../components/home/cta-cards";
+import prisma from "@/lib/prisma";
 
-export default function Home() {
+export default async function Home() {
+  const monsters = await prisma.monsters.findMany({
+    include: {
+      element: true,
+      additionalElement: true,
+    },
+  });
+  console.log("monsters", monsters);
+
   return (
     <div className="home-main-container">
       <Hero />
