@@ -27,6 +27,7 @@ import { monsterCards } from "@/app/lib/data";
 import { Degamon } from "@/app/types";
 import { MonsterElementName } from "@/types";
 import { formatMonsterNumber } from "@/lib/utils";
+import { MonsterWithDetails } from "./chose-monster";
 
 // Data monster tiruan untuk demonstrasi
 const monsters = [
@@ -244,9 +245,9 @@ export function MonsterWeaknessElement({
   }
 }
 
-type ChoseYourMonsterSwiperProps = {
-  data: Degamon[];
-};
+interface ChoseYourMonsterSwiperProps {
+  data: MonsterWithDetails[];
+}
 
 export default function ChoseYourMonsterSwiper(
   props: ChoseYourMonsterSwiperProps
@@ -318,12 +319,12 @@ export default function ChoseYourMonsterSwiper(
                       <LightningIcon width={16} height={16} />
                     </div> */}
                     <MonsterElement
-                      elementName={monster.mainElement as MonsterElementName}
+                      elementName={monster.element.name as MonsterElementName}
                     />
                     {monster.additionalElement && (
                       <MonsterElement
                         elementName={
-                          monster.additionalElement as MonsterElementName
+                          monster.additionalElement.name as MonsterElementName
                         }
                       />
                     )}
@@ -335,15 +336,15 @@ export default function ChoseYourMonsterSwiper(
                       Kelemahan
                     </div>
                     <div className="flex gap-[10px] flex-wrap">
-                      {monster.weaknessElement.length > 0 ? (
-                        monster.weaknessElement.map((element, i) => (
+                      {monster.weaknesses.length > 0 ? (
+                        monster.weaknesses.map((element, i) => (
                           <MonsterWeaknessElement
                             key={i}
-                            elementName={element as MonsterElementName}
+                            elementName={element.name as MonsterElementName}
                           />
                         ))
                       ) : (
-                        <div className="text-neutral-500 text-xs">
+                        <div className="text-neutral-500 texpt-xs">
                           Tidak ada kelemahan
                         </div>
                       )}

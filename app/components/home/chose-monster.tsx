@@ -5,18 +5,31 @@ import { useState } from "react";
 import ChoseYourMonster from "./chose-your-monster";
 import ChoseYourMonsterSwiper from "./chose-your-monster-swiper";
 import RunningText from "./running-text";
-import { degamonData } from "@/lib/degamonData";
-import { Degamon } from "@/app/types";
 import NoMonsterFound from "./no-monster-found";
+import { Prisma } from "@prisma/client";
 
-export default function ChoseMonster() {
+// Define a type for the monster data fetched from Prisma, including all relations.
+export type MonsterWithDetails = Prisma.monstersGetPayload<{
+  include: {
+    element: true;
+    additionalElement: true;
+    weaknesses: true;
+  };
+}>;
+
+interface ChoseMonsterProps {
+  monsters: MonsterWithDetails[];
+}
+
+export default function ChoseMonster({ monsters }: ChoseMonsterProps) {
   const [filterElements, setFilterElements] = useState<string[]>([]);
   const [filterStats, setFilterStats] = useState<string[]>([]);
   const [filterWeakness, setFilterWeakness] = useState<string[]>([]);
   const defaultSortBy = ["A sampai Z"];
   const [sortBy, setSortBy] = useState<string[]>(defaultSortBy);
 
-  const sortedDegamonData = degamonData.sort((a: Degamon, b: Degamon) => {
+  // Use the monsters prop from the database instead of static data
+  const sortedDegamonData = [...monsters].sort((a, b) => {
     if (sortBy.includes("A sampai Z")) {
       return a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1;
     }
@@ -24,20 +37,21 @@ export default function ChoseMonster() {
   });
 
   const filteredDegamonData = sortedDegamonData.filter((degamon) => {
+    // Updated filtering logic for the new data structure
     const elementMatch =
       filterElements.length === 0 ||
       filterElements.some((filter) => {
         return (
-          degamon.mainElement.toLowerCase() === filter.toLowerCase() ||
-          degamon.additionalElement?.toLowerCase() === filter.toLowerCase()
+          degamon.element.name.toLowerCase() === filter.toLowerCase() ||
+          degamon.additionalElement?.name.toLowerCase() === filter.toLowerCase()
         );
       });
 
     const weaknessMatch =
       filterWeakness.length === 0 ||
       filterWeakness.some((filter) =>
-        degamon.weaknessElement.some(
-          (weakness) => weakness.toLowerCase() === filter.toLowerCase()
+        degamon.weaknesses.some(
+          (weakness) => weakness.name.toLowerCase() === filter.toLowerCase()
         )
       );
 
