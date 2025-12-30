@@ -16,6 +16,7 @@ model elements {
   created_at                                      DateTime   @default(now()) @db.Timestamptz(6)
   monsters                                        monsters[] @relation("MonsterElement")
   monstersWithThisAsAdditionalElement             monsters[] @relation("MonsterAdditionalElement")
+  weakAgainst                                     monsters[] @relation("MonsterWeaknesses")
 }
 
 /// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
@@ -33,7 +34,7 @@ model monsters {
   description                                     String?
   image                                           String?   @db.VarChar
   cardImage                                       String?   @db.VarChar
-  weaknessElements                                String[]
+  weaknesses                                      elements[] @relation("MonsterWeaknesses")
   created_at                                      DateTime  @default(now()) @db.Timestamptz(6)
   additionalElementId                             Int?
   additionalElement                               elements? @relation("MonsterAdditionalElement", fields: [additionalElementId], references: [id], onDelete: Restrict)

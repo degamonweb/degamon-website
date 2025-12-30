@@ -1,0 +1,21 @@
+npx tsx scripts/migrate-weaknesses.ts
+Starting script to migrate weaknesses data...
+PrismaClientKnownRequestError: 
+Invalid `prisma.elements.findMany()` invocation in
+E:\next-project\degamon\scripts\migrate-weaknesses.ts:9:42
+
+  6 console.log("Starting script to migrate weaknesses data...");
+  7
+  8 // 1. Get all element names and their IDs
+→ 9 const elements = await prisma.elements.findMany(
+
+    at qr.handleRequestError (E:\next-project\degamon\node_modules\@prisma\client\src\runtime\RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (E:\next-project\degamon\node_modules\@prisma\client\src\runtime\RequestHandler.ts:174:12)
+    at qr.request (E:\next-project\degamon\node_modules\@prisma\client\src\runtime\RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async a (E:\next-project\degamon\node_modules\@prisma\client\src\runtime\getPrismaClient.ts:805:24)
+    at async main (E:\next-project\degamon\scripts\migrate-weaknesses.ts:9:20) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'elements' },
+  clientVersion: '7.2.0'
+}
