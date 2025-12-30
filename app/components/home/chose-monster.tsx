@@ -6,7 +6,7 @@ import ChoseYourMonster from "./chose-your-monster";
 import ChoseYourMonsterSwiper from "./chose-your-monster-swiper";
 import RunningText from "./running-text";
 import NoMonsterFound from "./no-monster-found";
-import { Prisma } from "@prisma/client";
+import { Prisma } from "@/generated/prisma/client";
 
 // Define a type for the monster data fetched from Prisma, including all relations.
 export type MonsterWithDetails = Prisma.monstersGetPayload<{
