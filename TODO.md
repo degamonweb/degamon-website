@@ -93,7 +93,11 @@ C. Detail
 - Mini: penanganan tag kosong (done)
 - Ganti tulisan B. Inggris ke B. Indonesia
 
+## 30 Desember 2025
+
+- Tambahkan kolom additionalElementId pada tabel monsters di Supabase (done)
+- Lanjutkan AsyncChoseMonster (aborted)
+
 ## Tanggal selanjutnya
 
-- Tambahkan kolom additionalElementId pada tabel monsters di Supabase
-- Lanjutkan AsyncChoseMonster
+- Tambahkan animasi loading.tsx skeleton pada halaman home, degalog, section worlds element pada home.
