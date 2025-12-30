@@ -6,22 +6,20 @@ import ChoseYourMonster from "./chose-your-monster";
 import ChoseYourMonsterSwiper from "./chose-your-monster-swiper";
 import RunningText from "./running-text";
 import NoMonsterFound from "./no-monster-found";
-import { Prisma } from "@/generated/prisma/client";
+import { MonsterWithDetails } from "@/app/types";
+import { elements as Element } from "@/generated/prisma/client";
 
 // Define a type for the monster data fetched from Prisma, including all relations.
-export type MonsterWithDetails = Prisma.monstersGetPayload<{
-  include: {
-    element: true;
-    additionalElement: true;
-    weaknesses: true;
-  };
-}>;
 
 interface ChoseMonsterProps {
   monsters: MonsterWithDetails[];
+  elements: Element[];
 }
 
-export default function ChoseMonster({ monsters }: ChoseMonsterProps) {
+export default function ChoseMonster({
+  monsters,
+  elements,
+}: ChoseMonsterProps) {
   const [filterElements, setFilterElements] = useState<string[]>([]);
   const [filterStats, setFilterStats] = useState<string[]>([]);
   const [filterWeakness, setFilterWeakness] = useState<string[]>([]);
@@ -61,6 +59,7 @@ export default function ChoseMonster({ monsters }: ChoseMonsterProps) {
   });
 
   const choseYourMonsterProps = {
+    elements,
     filterElements,
     filterStats,
     filterWeakness,

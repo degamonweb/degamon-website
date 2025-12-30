@@ -1,9 +1,6 @@
-// Buatkan komponen filter dropdown khusus untuk tampilan mobile. Saat tombol filter/sortir diklik, komponen akan muncul dari bawah ke atas secara smooth. Tampilan komponennya seperti gambar yang saya cantumkan.
-
 // chose-your-monster.tsx
 "use client";
 
-import { useState } from "react";
 import {
   FunnelSimpleIcon,
   DiamondsFourIcon,
@@ -14,9 +11,10 @@ import {
 import FilterDropdown from "./filter-dropdown";
 import { MonsterElementName } from "@/types";
 import Link from "next/link";
+import { elements as Element } from "@/generated/prisma/client";
 
 // --- DATA STATIS ---
-const ELEMENTS = [
+const ELEMENT_NAMES = [
   "Api",
   "Air",
   "Tumbuhan",
@@ -35,17 +33,6 @@ const STATS = [
   "Bertahan Spesial",
   "Kecepatan",
 ];
-const WEAKNESSES = [
-  "Api",
-  "Air",
-  "Tumbuhan",
-  "Tanah",
-  "Kegelapan",
-  "Listrik",
-  "Netral",
-  "Baja",
-  "Psikis",
-];
 const SORT_OPTIONS = ["A sampai Z", "Z sampai A"];
 
 const elementsDictionary: { [key: string]: MonsterElementName } = {
@@ -61,6 +48,7 @@ const elementsDictionary: { [key: string]: MonsterElementName } = {
 };
 
 type ChoseYourMonsterProps = {
+  elements: Element[];
   filterElements: string[];
   filterStats: string[];
   filterWeakness: string[];
@@ -80,6 +68,10 @@ export default function ChoseYourMonster(props: ChoseYourMonsterProps) {
   // const [filterWeakness, setFilterWeakness] = useState<string[]>([]);
   // const defaultSortBy = ["A sampai Z"];
   // const [sortBy, setSortBy] = useState<string[]>(defaultSortBy);
+
+  const indoElementNames = props.elements.map(
+    (element) => element.indonesian_name
+  );
 
   const handleFilterElementsChange = (selected: string[]) => {
     const translated = selected.map(
@@ -120,7 +112,7 @@ export default function ChoseYourMonster(props: ChoseYourMonsterProps) {
           {/* Dropdown 1: Elemen */}
           <FilterDropdown
             label="Elemen"
-            options={ELEMENTS}
+            options={indoElementNames}
             icon={
               <DiamondsFourIcon className="w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
             }
@@ -142,7 +134,7 @@ export default function ChoseYourMonster(props: ChoseYourMonsterProps) {
           {/* Dropdown 3: Kelemahan */}
           <FilterDropdown
             label="Kelemahan"
-            options={WEAKNESSES}
+            options={indoElementNames}
             icon={
               <HeartBreakIcon className="w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
             }

@@ -1,3 +1,4 @@
+import { Prisma } from "@/generated/prisma/client";
 import type { Icon } from "@phosphor-icons/react";
 
 export type WorldsElementType = {
@@ -43,3 +44,11 @@ export interface Degamon {
   releaseVersion: number;
   description: string;
 }
+
+export type MonsterWithDetails = Prisma.monstersGetPayload<{
+  include: {
+    element: true;
+    additionalElement: true;
+    weaknesses: true;
+  };
+}>;

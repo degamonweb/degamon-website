@@ -18,13 +18,14 @@ export default async function Home() {
       weaknesses: true,
     },
   });
-  console.log("monsters", monsters);
+  // console.log("monsters", monsters);
+  const elements = await prisma.elements.findMany();
 
   return (
     <div className="home-main-container">
       <Hero />
       <Overview />
-      <ChoseMonster monsters={monsters} />
+      <ChoseMonster monsters={monsters} elements={elements} />
       {/* <PopularDegamon /> */}
       {/* <PopularIllustrators /> */}
       {/* <PopularCollections /> */}

@@ -27,7 +27,7 @@ import { monsterCards } from "@/app/lib/data";
 import { Degamon } from "@/app/types";
 import { MonsterElementName } from "@/types";
 import { formatMonsterNumber } from "@/lib/utils";
-import { MonsterWithDetails } from "./chose-monster";
+import { MonsterWithDetails } from "@/app/types";
 
 // Data monster tiruan untuk demonstrasi
 const monsters = [
