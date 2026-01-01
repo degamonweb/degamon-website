@@ -114,13 +114,13 @@ export default function FilterDropdown({
       <button
         onClick={() => setIsOpen(!isOpen)}
         className={`btn flex items-center gap-[5px] md:gap-[10px] px-[10px] md:px-[20px] py-[10px] rounded-[8px] transition-colors duration-200 border border-transparent
-          bg-red-500 text-white`}>
+          bg-red-500 text-white cursor-pointer`}>
         {icon}
         <span className="hidden md:inline font-sans-paragraph font-semibold">
           {/* {label} */}
           {selectedLabel}
         </span>
-        <span className="flex items-center gap-[2.5px] md:gap-[5px]">
+        <span className="flex items-center gap-[2.5px] md:gap-[5px] text-sm md:text-base">
           {isActive && !isSort && <span>({selected.length})</span>}
           <CaretDownIcon
             weight="bold"

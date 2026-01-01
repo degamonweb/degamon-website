@@ -101,5 +101,8 @@ C. Detail
 ## 1 Januari 2026
 
 - Tambahkan animasi loading.tsx skeleton pada halaman home, degalog, section worlds element pada home. (done)
-- Ubah hardcoded elemen utillity seperti elementsDictionary pada elementUtils.ts menjadi dinamis
-- Ubah nama elemen listrik menjadi petir
+- Ubah hardcoded elemen utillity seperti elementsDictionary pada elementUtils.ts menjadi dinamis (done)
+- Ubah nama elemen listrik menjadi petir (done)
+- Fix bug pada BUGS.md (done)
+- Ubah tombol sortir menjadi seperti tombol filter
+- Tombol filter di degalog, ketika dipilih elemen a, b, c, lalu ganti viewport ke mobile, select filter pada tampilan tablet dan mobile masih unchecked

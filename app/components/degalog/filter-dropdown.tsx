@@ -109,8 +109,8 @@ export default function FilterDropdown({
       : label;
 
   const btnClassName = isSort
-    ? "btn flex items-center justify-center gap-[5px] md:gap-[10px] px-[10px] md:px-[12px] py-[10px] rounded-[8px] bg-red-500 text-white"
-    : "btn w-full flex items-center justify-between gap-[5px] md:gap-[10px] px-[10px] md:px-[20px] py-[10px] rounded-[8px] bg-red-500 text-white";
+    ? "btn flex items-center justify-center gap-[5px] md:gap-[10px] px-[10px] md:px-[12px] py-[10px] rounded-[8px] bg-red-500 text-white cursor-pointer"
+    : "btn w-full flex items-center justify-between gap-[5px] md:gap-[10px] px-[10px] md:px-[20px] py-[10px] rounded-[8px] bg-red-500 text-white cursor-pointer";
 
   return (
     <div className={className} ref={dropdownRef}>
@@ -127,7 +127,7 @@ export default function FilterDropdown({
           )}
         </div>
         {!isSort && (
-          <span className="flex items-center gap-[2.5px] md:gap-[5px]">
+          <span className="flex items-center gap-[2.5px] md:gap-[5px] text-xs md:text-base">
             {isActive && !isSort && <span>({selected.length})</span>}
             <CaretDownIcon
               weight="bold"
