@@ -98,6 +98,8 @@ C. Detail
 - Tambahkan kolom additionalElementId pada tabel monsters di Supabase (done)
 - Lanjutkan AsyncChoseMonster (aborted)
 
-## Tanggal selanjutnya
+## 1 Januari 2026
 
 - Tambahkan animasi loading.tsx skeleton pada halaman home, degalog, section worlds element pada home. (done)
+- Ubah hardcoded elemen utillity seperti elementsDictionary pada elementUtils.ts menjadi dinamis
+- Ubah nama elemen listrik menjadi petir

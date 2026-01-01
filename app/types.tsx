@@ -28,6 +28,17 @@ export type MonsterElementName =
   | "steel"
   | "ground";
 
+export type MonsterIndoElementName =
+  | "api"
+  | "air"
+  | "tumbuhan"
+  | "petir"
+  | "kegelapan"
+  | "psikis"
+  | "netral"
+  | "baja"
+  | "tanah";
+
 export interface Degamon {
   number: number;
   image?: string;

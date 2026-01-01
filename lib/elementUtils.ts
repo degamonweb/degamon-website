@@ -11,6 +11,8 @@ import {
 } from "@phosphor-icons/react/ssr";
 import type { Icon } from "@phosphor-icons/react";
 import type { MonsterElementName } from "@/types";
+import { elements as Element } from "@/generated/prisma/client";
+import { MonsterIndoElementName } from "@/app/types";
 
 interface ElementProps {
   icon: Icon;
@@ -292,4 +294,37 @@ export const reverseElementsDictionary: { [key: string]: string } = {
   colorless: "netral",
   steel: "baja",
   psychic: "psikis",
+};
+
+export const translateElementName = (
+  indoElementName: string,
+  elements: Element[] | undefined
+) => {
+  const found = elements?.find((element) => {
+    return element.indonesian_name === indoElementName.toLowerCase();
+  });
+
+  if (!found) {
+    console.log("translateElementName: Element not found");
+    return null;
+  }
+
+  return found.name;
+};
+
+export const reverseTranslateElementName = (
+  elementName: string,
+  elements: Element[] | undefined
+) => {
+  // console.log("reverseTranslateElementName elementName", elementName);
+  const found = elements?.find((element) => {
+    return element.name === elementName.toLowerCase();
+  });
+
+  if (!found) {
+    console.log("reverseTranslateElementName: Element not found");
+    return null;
+  }
+
+  return found.indonesian_name;
 };

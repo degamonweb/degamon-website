@@ -13,6 +13,7 @@ import FilterDropdown from "./filter-dropdown";
 import { useState } from "react";
 import { MonsterElementName } from "@/types";
 import { elements as Element } from "@/generated/prisma/client";
+import { elementsDictionary, translateElementName } from "@/lib/elementUtils";
 
 // --- DATA STATIS ---
 const ELEMENT_NAMES = [
@@ -47,17 +48,17 @@ const STATS = [
 // ];
 const SORT_OPTIONS = ["A sampai Z", "Z sampai A"];
 
-const elementsDictionary: { [key: string]: MonsterElementName } = {
-  api: "fire",
-  air: "water",
-  tumbuhan: "grass",
-  tanah: "ground",
-  kegelapan: "darkness",
-  listrik: "lightning",
-  netral: "colorless",
-  baja: "steel",
-  psikis: "psychic",
-};
+// const elementsDictionary: { [key: string]: MonsterElementName } = {
+//   api: "fire",
+//   air: "water",
+//   tumbuhan: "grass",
+//   tanah: "ground",
+//   kegelapan: "darkness",
+//   listrik: "lightning",
+//   netral: "colorless",
+//   baja: "steel",
+//   psikis: "psychic",
+// };
 
 type SearchProps = {
   elements: Element[];
@@ -83,16 +84,16 @@ export default function Search(props: SearchProps) {
   }, 400);
 
   const handleFilterElementsChange = (selected: string[]) => {
-    const translated = selected.map(
-      (item) => elementsDictionary[item.toLowerCase()]
-    );
+    const translated = selected
+      .map((item) => translateElementName(item.toLowerCase(), props.elements))
+      .filter((item) => item !== null);
     props.setFilterElements(translated);
   };
 
   const handleFilterWeaknessChange = (selected: string[]) => {
-    const translated = selected.map(
-      (item) => elementsDictionary[item.toLowerCase()]
-    );
+    const translated = selected
+      .map((item) => translateElementName(item.toLowerCase(), props.elements))
+      .filter((item) => item !== null);
     props.setFilterWeakness(translated);
   };
 
@@ -115,6 +116,7 @@ export default function Search(props: SearchProps) {
               <FilterDropdown
                 label="Elemen"
                 options={indoElementNames}
+                elements={props.elements}
                 icon={
                   <DiamondsFourIcon className="w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
                 }
@@ -145,6 +147,7 @@ export default function Search(props: SearchProps) {
               <FilterDropdown
                 label="Kelemahan"
                 options={indoElementNames}
+                elements={props.elements}
                 icon={
                   <HeartBreakIcon className="w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
                 }
@@ -194,6 +197,7 @@ export default function Search(props: SearchProps) {
           <FilterDropdown
             label="Elemen"
             options={indoElementNames}
+            elements={props.elements}
             icon={
               <DiamondsFourIcon className="hidden md:block w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
             }
@@ -224,6 +228,7 @@ export default function Search(props: SearchProps) {
           <FilterDropdown
             label="Kelemahan"
             options={indoElementNames}
+            elements={props.elements}
             icon={
               <HeartBreakIcon className="hidden md:block w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
             }

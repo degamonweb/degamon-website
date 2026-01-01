@@ -12,7 +12,7 @@ import FilterDropdown from "./filter-dropdown";
 import { MonsterElementName } from "@/types";
 import Link from "next/link";
 import { elements as Element } from "@/generated/prisma/client";
-import { elementsDictionary } from "@/lib/elementUtils";
+import { elementsDictionary, translateElementName } from "@/lib/elementUtils";
 
 // --- DATA STATIS ---
 const ELEMENT_NAMES = [
@@ -63,16 +63,16 @@ export default function ChoseYourMonster(props: ChoseYourMonsterProps) {
   );
 
   const handleFilterElementsChange = (selected: string[]) => {
-    const translated = selected.map(
-      (item) => elementsDictionary[item.toLowerCase()]
-    );
+    const translated = selected
+      .map((item) => translateElementName(item.toLowerCase(), props.elements))
+      .filter((item) => item !== null);
     props.setFilterElements(translated);
   };
 
   const handleFilterWeaknessChange = (selected: string[]) => {
-    const translated = selected.map(
-      (item) => elementsDictionary[item.toLowerCase()]
-    );
+    const translated = selected
+      .map((item) => translateElementName(item.toLowerCase(), props.elements))
+      .filter((item) => item !== null);
     props.setFilterWeakness(translated);
   };
 
@@ -102,6 +102,7 @@ export default function ChoseYourMonster(props: ChoseYourMonsterProps) {
           <FilterDropdown
             label="Elemen"
             options={indoElementNames}
+            elements={props.elements}
             icon={
               <DiamondsFourIcon className="w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
             }
@@ -124,6 +125,7 @@ export default function ChoseYourMonster(props: ChoseYourMonsterProps) {
           <FilterDropdown
             label="Kelemahan"
             options={indoElementNames}
+            elements={props.elements}
             icon={
               <HeartBreakIcon className="w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
             }

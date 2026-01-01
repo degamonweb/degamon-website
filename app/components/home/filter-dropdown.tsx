@@ -5,9 +5,11 @@ import { useState, useRef, useEffect } from "react";
 import { CaretDownIcon, CheckIcon } from "@phosphor-icons/react";
 import { XIcon } from "lucide-react";
 import { capitalize } from "@/lib/utils";
+import { elements as Element } from "@/generated/prisma/client";
 import {
   elementsDictionary,
   reverseElementsDictionary,
+  reverseTranslateElementName,
 } from "@/lib/elementUtils";
 
 // --- TIPE PROPS KOMPONEN DROPDOWN ---
@@ -15,6 +17,7 @@ interface FilterDropdownProps {
   label: string;
   icon: React.ReactNode;
   options: string[];
+  elements?: Element[];
   align?: "left" | "right";
   isSort?: boolean; // True = behavior seperti radio button (pilih 1), False = checkbox (pilih banyak)
   selected: string[];
@@ -27,6 +30,7 @@ export default function FilterDropdown({
   label,
   icon,
   options,
+  elements,
   align = "left",
   isSort = false,
   selected,
@@ -34,6 +38,10 @@ export default function FilterDropdown({
   onChange,
   className = "relative",
 }: FilterDropdownProps) {
+  if (!isSort && !elements) {
+    throw new Error("'elements' is required for isSort = false");
+  }
+
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   // State sementara untuk mobile agar user harus klik "Konfirmasi" dulu baru apply
@@ -87,7 +95,10 @@ export default function FilterDropdown({
   const indoSelected = isSort
     ? []
     : selected.map((elementName) =>
-        capitalize(reverseElementsDictionary[elementName])
+        capitalize(
+          reverseTranslateElementName(elementName, elements) ??
+            "Tidak Diketahui"
+        )
       );
 
   const selectedLabel =
