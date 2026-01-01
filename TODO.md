@@ -100,4 +100,4 @@ C. Detail
 
 ## Tanggal selanjutnya
 
-- Tambahkan animasi loading.tsx skeleton pada halaman home, degalog, section worlds element pada home.
+- Tambahkan animasi loading.tsx skeleton pada halaman home, degalog, section worlds element pada home. (done)

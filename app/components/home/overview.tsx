@@ -1,10 +1,8 @@
 import { PawPrintIcon, PuzzlePieceIcon } from "@phosphor-icons/react/dist/ssr";
-import WorldsElements from "./worlds-elements";
 import OverviewCardsSwiper from "./overview-cards-swiper";
 import { Suspense } from "react";
-import prisma from "@/lib/prisma";
-import { elements } from "@/generated/prisma/browser";
 import AsyncWorldsElements from "./async-worlds-elements";
+import WorldsElementsSkeleton from "./worlds-elements-skeleton";
 
 export default async function Overview() {
   return (
@@ -59,8 +57,7 @@ export default async function Overview() {
                 </div>
               </div>
             </div>
-            {/* TODO: Tambahkan loading skeletone */}
-            <Suspense fallback={<div>Loading...</div>}>
+            <Suspense fallback={<WorldsElementsSkeleton />}>
               <AsyncWorldsElements />
             </Suspense>
           </div>
