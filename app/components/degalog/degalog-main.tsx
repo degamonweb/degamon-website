@@ -5,11 +5,11 @@ import Cards from "./cards";
 import Pagination from "./pagination";
 import Search from "./search";
 import Title from "./title";
-import LoadingDemo from "../loading-demo";
 // import { degamonData } from "@/lib/degamonData";
 import { Degamon, MonsterWithDetails } from "@/app/types";
 import NoMonsterFound from "../home/no-monster-found";
 import { elements as Element } from "@/generated/prisma/client";
+import LoadingSpinner from "../loading-spinner";
 
 export default function DegalogMain({
   monsters,
@@ -79,7 +79,7 @@ export default function DegalogMain({
     <div className="degalog-main-container mt-[40px] md:mt-[40px]">
       <Title />
       <Search {...searchProps} />
-      <Suspense key={searchTerm + currentPage} fallback={<LoadingDemo />}>
+      <Suspense key={searchTerm + currentPage} fallback={<LoadingSpinner />}>
         {filteredDegamonData.length > 0 ? (
           <Cards
             query={searchTerm}
