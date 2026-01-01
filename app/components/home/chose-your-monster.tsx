@@ -12,6 +12,7 @@ import FilterDropdown from "./filter-dropdown";
 import { MonsterElementName } from "@/types";
 import Link from "next/link";
 import { elements as Element } from "@/generated/prisma/client";
+import { elementsDictionary } from "@/lib/elementUtils";
 
 // --- DATA STATIS ---
 const ELEMENT_NAMES = [
@@ -34,18 +35,6 @@ const STATS = [
   "Kecepatan",
 ];
 const SORT_OPTIONS = ["A sampai Z", "Z sampai A"];
-
-const elementsDictionary: { [key: string]: MonsterElementName } = {
-  api: "fire",
-  air: "water",
-  tumbuhan: "grass",
-  tanah: "ground",
-  kegelapan: "darkness",
-  listrik: "lightning",
-  netral: "colorless",
-  baja: "steel",
-  psikis: "psychic",
-};
 
 type ChoseYourMonsterProps = {
   elements: Element[];

@@ -5,6 +5,10 @@ import { useState, useRef, useEffect } from "react";
 import { CaretDownIcon, CheckIcon } from "@phosphor-icons/react";
 import { XIcon } from "lucide-react";
 import { capitalize } from "@/lib/utils";
+import {
+  elementsDictionary,
+  reverseElementsDictionary,
+} from "@/lib/elementUtils";
 
 // --- TIPE PROPS KOMPONEN DROPDOWN ---
 interface FilterDropdownProps {
@@ -80,6 +84,19 @@ export default function FilterDropdown({
   // Cek apakah ada filter yang aktif untuk styling tombol
   const isActive = selected.length > 0;
 
+  const indoSelected = isSort
+    ? []
+    : selected.map((elementName) =>
+        capitalize(reverseElementsDictionary[elementName])
+      );
+
+  const selectedLabel =
+    indoSelected.length > 0
+      ? indoSelected.join(", ").length >= 20
+        ? indoSelected.join(", ").slice(0, 20) + "..."
+        : indoSelected.join(", ")
+      : label;
+
   return (
     <div className={className} ref={dropdownRef}>
       {/* Tombol Trigger */}
@@ -89,7 +106,8 @@ export default function FilterDropdown({
           bg-red-500 text-white`}>
         {icon}
         <span className="hidden md:inline font-sans-paragraph font-semibold">
-          {label}
+          {/* {label} */}
+          {selectedLabel}
         </span>
         <span className="flex items-center gap-[2.5px] md:gap-[5px]">
           {isActive && !isSort && <span>({selected.length})</span>}

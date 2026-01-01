@@ -269,3 +269,27 @@ export const getDefaultElementProps = (
       return null;
   }
 };
+
+export const elementsDictionary: { [key: string]: MonsterElementName } = {
+  api: "fire",
+  air: "water",
+  tumbuhan: "grass",
+  tanah: "ground",
+  kegelapan: "darkness",
+  listrik: "lightning",
+  netral: "colorless",
+  baja: "steel",
+  psikis: "psychic",
+};
+
+export const reverseElementsDictionary: { [key: string]: string } = {
+  fire: "api",
+  water: "air",
+  grass: "tumbuhan",
+  ground: "tanah",
+  darkness: "kegelapan",
+  lightning: "listrik",
+  colorless: "netral",
+  steel: "baja",
+  psychic: "psikis",
+};
