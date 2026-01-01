@@ -8,6 +8,7 @@ import {
   openSans,
   merriweather,
 } from "./fonts";
+import { GoogleTagManager } from "@next/third-parties/google";
 
 export const metadata: Metadata = {
   title: "Degamon",
@@ -30,6 +31,7 @@ export default function RootLayout({
 
   return (
     <html lang="id">
+      <GoogleTagManager gtmId="G-048EZN7RTM" />
       <body
         className={`root-layout ${fontVariables.join(
           " "
