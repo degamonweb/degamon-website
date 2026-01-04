@@ -5,7 +5,7 @@ export default function Footer() {
   return (
     <footer className="footer px-[20px] md:px-[40px] pt-[30px] pb-[20px] md:pb-[40px]">
       <div
-        className="footer-contents-wrapper max-w-[1536px] mx-auto relative flex flex-col gap-0 md:gap-[100px] md:pt-[52px] bg-[url(/assets/bg-footer-mobile.png)] md:bg-[url(/assets/bg-footer.png)] bg-no-repeat"
+        className="footer-contents-wrapper max-w-[1536px] mx-auto relative flex flex-col gap-0 md:gap-[100px] md:pt-[52px] bg-[url(/assets/bg-footer-mobile.webp)] md:bg-[url(/assets/bg-footer.webp)] bg-no-repeat"
         style={{ backgroundSize: "100% 100%" }}>
         <div className="footer-text-contents-wrapper flex flex-col md:flex-row justify-between gap-[30px] md:gap-[50px] px-[20px] md:px-[40px] py-[40px]">
           <div className="tagline-title font-sans-paragraph font-bold text-4xl lg:text-5xl leading-10 lg:leading-12 text-white text-center md:text-left">

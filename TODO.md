@@ -107,7 +107,7 @@ C. Detail
 - Tombol filter di degalog, ketika dipilih elemen a, b, c, lalu ganti viewport ke mobile, select filter pada tampilan tablet dan mobile masih unchecked (done)
 - Ubah tombol sortir pada degalog tampilan mobile meniadi rasio 1x1 (done)
 - Integrasi channel WA pada CTA (done)
-- Migrasi gambar ke format webp
+- Migrasi gambar ke format webp (dohe)
 - Quality control
 
 ## Selanjutnya

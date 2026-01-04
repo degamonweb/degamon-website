@@ -12,11 +12,11 @@ export default function Hero() {
     <section className="hero-section px-[20px] md:px-[40px] py-[40px] pb-0">
       <div className="top-section w-full max-w-[1536px] mx-auto relative">
         <div
-          className="home-section relative w-full flex flex-col gap-[30px] lg:gap-[10px] bg-[url(/assets/home/bg-hero-transparent-mobile.png)] md:bg-[url(/assets/home/bg-hero-transparent.png)] bg-no-repeat rounded-xl rounded-bl-none rounded-br-none z-10"
+          className="home-section relative w-full flex flex-col gap-[30px] lg:gap-[10px] bg-[url(/assets/home/bg-hero-transparent-mobile.webp)] md:bg-[url(/assets/home/bg-hero-transparent.webp)] bg-no-repeat rounded-xl rounded-bl-none rounded-br-none z-10"
           style={{ backgroundSize: "100% 100%" }}>
           <div className="absolute flex justify-center items-center w-full h-[40px]">
             <div
-              className="w-[52px] md:w-[74px] lg:w-[90px] h-[24px] md:h-[34px] lg:h-[41px] bg-[url(/assets/degamon-logo.png)] bg-no-repeat"
+              className="w-[52px] md:w-[74px] lg:w-[90px] h-[24px] md:h-[34px] lg:h-[41px] bg-[url(/assets/degamon-logo.webp)] bg-no-repeat"
               style={{ backgroundSize: "100% 100%" }}></div>
           </div>
           {/* navbarSection */}

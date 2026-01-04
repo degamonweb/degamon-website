@@ -20,7 +20,7 @@ export default function Navbar() {
         <div className="relative logo-container w-[87px] md:w-[120px] h-[40px] md:h-[55px]">
           <Link href="/">
             <Image
-              src="/assets/degamon-logo-large.png"
+              src="/assets/degamon-logo-large.webp"
               alt="Logo Degamon"
               fill
             />
