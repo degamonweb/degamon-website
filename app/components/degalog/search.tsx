@@ -182,7 +182,7 @@ export default function Search(props: SearchProps) {
           align="right"
           isSort={true}
           icon={
-            <FunnelSimpleIcon className="shrink-0 w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
+            <FunnelSimpleIcon className="shrink-0 w-[24px] md:w-[20px] lg:w-[24px] h-[24px] md:h-[20px] lg:h-[24px]" />
           }
           selected={props.sortBy}
           defaultSelected={props.defaultSortBy}

@@ -109,7 +109,7 @@ export default function FilterDropdown({
       : label;
 
   const btnClassName = isSort
-    ? "btn flex items-center justify-center gap-[5px] md:gap-[10px] px-[10px] md:px-[12px] py-[10px] rounded-[8px] bg-red-500 text-white cursor-pointer"
+    ? "btn flex items-center justify-center gap-[5px] md:gap-[10px] px-[16px] md:px-[12px] py-[10px] _aspect-square _md:aspect-auto rounded-[8px] bg-red-500 text-white cursor-pointer"
     : "btn w-full flex items-center justify-between gap-[5px] md:gap-[10px] px-[10px] md:px-[20px] py-[10px] rounded-[8px] bg-red-500 text-white cursor-pointer";
 
   return (

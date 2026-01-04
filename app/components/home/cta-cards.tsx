@@ -9,9 +9,12 @@ export default function CTACards() {
             <div className="cta-card-text font-sans-paragraph font-semibold text-[18px] lg:text-[20px] leading-7 text-white text-center">
               Ikuti Perkembangan Website Degamon
             </div>
-            <button className="cta-card-btn font-sans-paragraph font-semibold text-xs leading-4 text-black px-[16px] py-[8px] rounded-[4px] bg-white">
+            <a
+              href="https://whatsapp.com/channel/0029Vb6A7hFH5JLvy6mJ5a3w"
+              target="_blank"
+              className="cta-card-btn font-sans-paragraph font-semibold text-xs leading-4 text-black px-[16px] py-[8px] rounded-[4px] bg-white">
               Gabung Channel WhatsApp
-            </button>
+            </a>
           </div>
           <div className="cta-card md:hidden h-[216px] cta-card-empty bg-neutral-200 rounded-[16px] rounded-r-none"></div>
           <div className="cta-card md:hidden h-[216px] cta-card-empty bg-neutral-200 rounded-[16px] rounded-l-none"></div>

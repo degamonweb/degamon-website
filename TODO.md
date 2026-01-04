@@ -98,11 +98,19 @@ C. Detail
 - Tambahkan kolom additionalElementId pada tabel monsters di Supabase (done)
 - Lanjutkan AsyncChoseMonster (aborted)
 
-## 1 Januari 2026
+## 1, 4 Januari 2026
 
 - Tambahkan animasi loading.tsx skeleton pada halaman home, degalog, section worlds element pada home. (done)
 - Ubah hardcoded elemen utillity seperti elementsDictionary pada elementUtils.ts menjadi dinamis (done)
 - Ubah nama elemen listrik menjadi petir (done)
 - Fix bug pada BUGS.md (done)
-- Ubah tombol sortir menjadi seperti tombol filter
 - Tombol filter di degalog, ketika dipilih elemen a, b, c, lalu ganti viewport ke mobile, select filter pada tampilan tablet dan mobile masih unchecked
+- Ubah tombol sortir pada degalog tampilan mobile meniadi rasio 1x1 (done)
+- Integrasi channel WA pada CTA (done)
+- Migrasi gambar ke format webp
+- Quality control
+
+## Selanjutnya
+
+- Tambah data monster ke DB
+- Buat statistik home dinamis
