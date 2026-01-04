@@ -92,20 +92,13 @@ export default function FilterDropdown({
   // Cek apakah ada filter yang aktif untuk styling tombol
   const isActive = selected.length > 0;
 
-  const indoSelected = isSort
-    ? []
-    : selected.map((elementName) =>
-        capitalize(
-          reverseTranslateElementName(elementName, elements) ??
-            "Tidak Diketahui"
-        )
-      );
+  const capitalizedSelected = isSort ? [] : selected.map((s) => capitalize(s));
 
   const selectedLabel =
-    indoSelected.length > 0
-      ? indoSelected.join(", ").length >= 20
-        ? indoSelected.join(", ").slice(0, 20) + "..."
-        : indoSelected.join(", ")
+    capitalizedSelected.length > 0
+      ? capitalizedSelected.join(", ").length >= 10
+        ? capitalizedSelected.join(", ").slice(0, 10) + "..."
+        : capitalizedSelected.join(", ")
       : label;
 
   return (

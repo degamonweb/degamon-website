@@ -12,7 +12,11 @@ import FilterDropdown from "./filter-dropdown";
 import { MonsterElementName } from "@/types";
 import Link from "next/link";
 import { elements as Element } from "@/generated/prisma/client";
-import { elementsDictionary, translateElementName } from "@/lib/elementUtils";
+import {
+  elementsDictionary,
+  reverseTranslateElementName,
+  translateElementName,
+} from "@/lib/elementUtils";
 
 // --- DATA STATIS ---
 const ELEMENT_NAMES = [
@@ -62,6 +66,18 @@ export default function ChoseYourMonster(props: ChoseYourMonsterProps) {
     (element) => element.indonesian_name
   );
 
+  const indoFilterElements = props.filterElements
+    .map((elementName) =>
+      reverseTranslateElementName(elementName, props.elements)
+    )
+    .filter((s) => s !== null);
+
+  const indoFilterWeakness = props.filterWeakness
+    .map((elementName) =>
+      reverseTranslateElementName(elementName, props.elements)
+    )
+    .filter((s) => s !== null);
+
   const handleFilterElementsChange = (selected: string[]) => {
     const translated = selected
       .map((item) => translateElementName(item.toLowerCase(), props.elements))
@@ -100,13 +116,14 @@ export default function ChoseYourMonster(props: ChoseYourMonsterProps) {
         <div className="flex gap-[10px] lg:gap-[16px] flex-wrap">
           {/* Dropdown 1: Elemen */}
           <FilterDropdown
+            key={`home-filter-element-${props.filterElements.join()}`}
             label="Elemen"
             options={indoElementNames}
             elements={props.elements}
             icon={
               <DiamondsFourIcon className="w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
             }
-            selected={props.filterElements}
+            selected={indoFilterElements}
             onChange={handleFilterElementsChange}
           />
 
@@ -123,13 +140,14 @@ export default function ChoseYourMonster(props: ChoseYourMonsterProps) {
 
           {/* Dropdown 3: Kelemahan */}
           <FilterDropdown
+            key={`home-filter-weakness-${props.filterWeakness.join()}`}
             label="Kelemahan"
             options={indoElementNames}
             elements={props.elements}
             icon={
               <HeartBreakIcon className="w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
             }
-            selected={props.filterWeakness}
+            selected={indoFilterWeakness}
             onChange={handleFilterWeaknessChange}
           />
         </div>
@@ -137,6 +155,7 @@ export default function ChoseYourMonster(props: ChoseYourMonsterProps) {
         {/* Dropdown 4: Urutkan (Align Right & Mode Radio) */}
         <div className="">
           <FilterDropdown
+            key={`home-sort-${props.sortBy.join()}`}
             label="Urutkan Berdasarkan"
             options={SORT_OPTIONS}
             align="right"

@@ -26,6 +26,7 @@ interface FilterDropdownProps {
   className?: string;
 }
 // --- KOMPONEN DROPDOWN (Reusable) ---
+// FIXME: Struktur kode buruk
 export default function FilterDropdown({
   label,
   icon,
@@ -39,7 +40,9 @@ export default function FilterDropdown({
   className = "relative",
 }: FilterDropdownProps) {
   if (!isSort && !elements) {
-    throw new Error("'elements' is required for isSort = false");
+    throw new Error(
+      "'elements' is required in <FilterDropdown /> for isSort = false"
+    );
   }
 
   const [isOpen, setIsOpen] = useState(false);
@@ -92,20 +95,13 @@ export default function FilterDropdown({
   // Cek apakah ada filter yang aktif untuk styling tombol
   const isActive = selected.length > 0;
 
-  const indoSelected = isSort
-    ? []
-    : selected.map((elementName) =>
-        capitalize(
-          reverseTranslateElementName(elementName, elements) ??
-            "Tidak Diketahui"
-        )
-      );
+  const capitalizedSelected = isSort ? [] : selected.map((s) => capitalize(s));
 
   const selectedLabel =
-    indoSelected.length > 0
-      ? indoSelected.join(", ").length >= 10
-        ? indoSelected.join(", ").slice(0, 10) + "..."
-        : indoSelected.join(", ")
+    capitalizedSelected.length > 0
+      ? capitalizedSelected.join(", ").length >= 10
+        ? capitalizedSelected.join(", ").slice(0, 10) + "..."
+        : capitalizedSelected.join(", ")
       : label;
 
   const btnClassName = isSort

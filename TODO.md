@@ -104,7 +104,7 @@ C. Detail
 - Ubah hardcoded elemen utillity seperti elementsDictionary pada elementUtils.ts menjadi dinamis (done)
 - Ubah nama elemen listrik menjadi petir (done)
 - Fix bug pada BUGS.md (done)
-- Tombol filter di degalog, ketika dipilih elemen a, b, c, lalu ganti viewport ke mobile, select filter pada tampilan tablet dan mobile masih unchecked
+- Tombol filter di degalog, ketika dipilih elemen a, b, c, lalu ganti viewport ke mobile, select filter pada tampilan tablet dan mobile masih unchecked (done)
 - Ubah tombol sortir pada degalog tampilan mobile meniadi rasio 1x1 (done)
 - Integrasi channel WA pada CTA (done)
 - Migrasi gambar ke format webp

@@ -10,10 +10,14 @@ import {
 } from "@phosphor-icons/react";
 import { useDebouncedCallback } from "use-debounce";
 import FilterDropdown from "./filter-dropdown";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { MonsterElementName } from "@/types";
 import { elements as Element } from "@/generated/prisma/client";
-import { elementsDictionary, translateElementName } from "@/lib/elementUtils";
+import {
+  elementsDictionary,
+  reverseTranslateElementName,
+  translateElementName,
+} from "@/lib/elementUtils";
 
 // --- DATA STATIS ---
 const ELEMENT_NAMES = [
@@ -79,6 +83,18 @@ export default function Search(props: SearchProps) {
     (element) => element.indonesian_name
   );
 
+  const indoFilterElements = props.filterElements
+    .map((elementName) =>
+      reverseTranslateElementName(elementName, props.elements)
+    )
+    .filter((s) => s !== null);
+
+  const indoFilterWeakness = props.filterWeakness
+    .map((elementName) =>
+      reverseTranslateElementName(elementName, props.elements)
+    )
+    .filter((s) => s !== null);
+
   const handleSearch = useDebouncedCallback((searchTerm: string) => {
     props.setSearchTerm(searchTerm);
   }, 400);
@@ -114,13 +130,14 @@ export default function Search(props: SearchProps) {
             <div className="grid grid-cols-[auto_1px_auto] md:grid-cols-[220px_1px_220px_1px] w-full gap-[10px] lg:gap-[16px]">
               {/* Dropdown 1: Elemen */}
               <FilterDropdown
+                key={`degalog-filter-element-pc-${props.filterElements.join()}`}
                 label="Elemen"
                 options={indoElementNames}
                 elements={props.elements}
                 icon={
                   <DiamondsFourIcon className="w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
                 }
-                selected={props.filterElements}
+                selected={indoFilterElements}
                 onChange={handleFilterElementsChange}
               />
 
@@ -145,13 +162,14 @@ export default function Search(props: SearchProps) {
 
               {/* Dropdown 3: Kelemahan */}
               <FilterDropdown
+                key={`degalog-filter-weakness-pc-${props.filterWeakness.join()}`}
                 label="Kelemahan"
                 options={indoElementNames}
                 elements={props.elements}
                 icon={
                   <HeartBreakIcon className="w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
                 }
-                selected={props.filterWeakness}
+                selected={indoFilterWeakness}
                 onChange={handleFilterWeaknessChange}
               />
 
@@ -161,6 +179,7 @@ export default function Search(props: SearchProps) {
             </div>
             <div className="hidden md:flex">
               <FilterDropdown
+                key={`degalog-sort-pc-${props.sortBy.join()}`}
                 label="Urutkan Berdasarkan"
                 options={SORT_OPTIONS}
                 align="right"
@@ -177,6 +196,7 @@ export default function Search(props: SearchProps) {
         </div>
         {/* Tombol filter mobile */}
         <FilterDropdown
+          key={`degalog-sort-mobile-${props.sortBy.join()}`}
           label="Urutkan Berdasarkan"
           options={SORT_OPTIONS}
           align="right"
@@ -195,13 +215,14 @@ export default function Search(props: SearchProps) {
         <div className="grid grid-cols-[auto_1px_auto] md:grid-cols-[auto_1px_auto_1px] w-full gap-[10px] lg:gap-[16px]">
           {/* Dropdown 1: Elemen */}
           <FilterDropdown
+            key={`degalog-filter-element-mobile-${props.filterElements.join()}`}
             label="Elemen"
             options={indoElementNames}
             elements={props.elements}
             icon={
               <DiamondsFourIcon className="hidden md:block w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
             }
-            selected={props.filterElements}
+            selected={indoFilterElements}
             onChange={handleFilterElementsChange}
           />
 
@@ -226,13 +247,14 @@ export default function Search(props: SearchProps) {
 
           {/* Dropdown 3: Kelemahan */}
           <FilterDropdown
+            key={`degalog-filter-weakness-mobile-${props.filterWeakness.join()}`}
             label="Kelemahan"
             options={indoElementNames}
             elements={props.elements}
             icon={
               <HeartBreakIcon className="hidden md:block w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
             }
-            selected={props.filterWeakness}
+            selected={indoFilterWeakness}
             onChange={handleFilterWeaknessChange}
           />
           <div className="verical-bar-container hidden md:flex md:items-center">
@@ -241,6 +263,7 @@ export default function Search(props: SearchProps) {
         </div>
         <div className="hidden md:flex">
           <FilterDropdown
+            key={`degalog-sort-tablet-${props.sortBy.join()}`}
             label="Urutkan Berdasarkan"
             options={SORT_OPTIONS}
             align="right"
