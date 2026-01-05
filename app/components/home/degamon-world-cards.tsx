@@ -13,6 +13,7 @@ import {
 } from "@phosphor-icons/react";
 import type { DegamonWorldCardType } from "@/app/types";
 import useWindowSize from "@/hooks/useWindowSize";
+import { useState } from "react";
 
 const cards: DegamonWorldCardType[] = [
   {
@@ -73,6 +74,11 @@ const cards: DegamonWorldCardType[] = [
 
 export default function DegamonWorldCards() {
   const { width } = useWindowSize();
+  const [isSeeAll, setIsSeeAll] = useState(false);
+
+  const handleSeeMore = () => {
+    setIsSeeAll(!isSeeAll);
+  };
 
   return (
     <section className="degamon-world-cards flex flex-col gap-[30px]">
@@ -84,7 +90,8 @@ export default function DegamonWorldCards() {
             const textBlue = card.isDisabled
               ? "text-blue-200"
               : "text-blue-500";
-            const displayClassName = width < 768 && i >= 3 ? "hidden" : "flex";
+            const displayClassName =
+              width < 768 && !isSeeAll && i >= 3 ? "hidden" : "flex";
 
             return (
               <div
@@ -120,8 +127,10 @@ export default function DegamonWorldCards() {
           })}
       </div>
       <div className="md:hidden view-more-wrapper flex justify-center">
-        <button className="view-more-btn px-[16px] md:px-[18px] py-[10px] rounded-[6px] bg-blue-500 text-white font-sans-paragraph font-medium text-xs md:text-[14px] leading-4 md:leading-5">
-          Lihat Selengkapnya
+        <button
+          onClick={handleSeeMore}
+          className="view-more-btn px-[16px] md:px-[18px] py-[10px] rounded-[6px] bg-blue-500 text-white font-sans-paragraph font-medium text-xs md:text-[14px] leading-4 md:leading-5">
+          {isSeeAll ? "Lihat Lebih Sedikit" : "Lihat Selengkapnya"}
         </button>
       </div>
     </section>

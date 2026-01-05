@@ -110,6 +110,16 @@ C. Detail
 - Migrasi gambar ke format webp (dohe)
 - Quality control
 
+## 5 Januari 2025
+
+- Mengganti nama elemen: (done)
+  1. Listrik -> Petir
+  2. Baja -> Metal
+  3. Tumbuhan -> Alam
+- Tambahkan fungsionalitas pada tombol lihat selengkapnya pada section find degamon world (done)
+- Warna bg container "belum ada monster" perlu diselaraskan dengan bg section (home dan degalog) (done)
+- Mengubah text aligment pada tombol CTA menjadi center (done)
+
 ## Selanjutnya
 
 - Tambah data monster ke DB
