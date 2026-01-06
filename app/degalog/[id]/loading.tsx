@@ -1,4 +1,5 @@
+import LoadingSpinner from "@/app/components/loading-spinner";
+
 export default function Loading() {
-  return <div>Loading...</div>;
+  return <LoadingSpinner />;
 }
-// TODO: Tambahkan animasi loading
