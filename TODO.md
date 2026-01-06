@@ -131,6 +131,7 @@ C. Detail
 - Tambah data monster ke DB
 - Lengkapi record DB
 - Cek kebenaran DB
+- Pastikan objek monster pada gambar arts berada di tengah
 - Tambah GTAG
 - Buat statistik home dinamis
 - Tambahkan redirect untuk degamon-rose.vercel.app
