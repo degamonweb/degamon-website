@@ -32,6 +32,8 @@ CREATE TABLE "monsters" (
     "illustratorId" INTEGER NOT NULL,
     "releaseDate" DATE,
     "wave" VARCHAR,
+    "avatar" VARCHAR,
+    "artsImage" VARCHAR,
 
     CONSTRAINT "monsters_pkey" PRIMARY KEY ("id")
 );
@@ -40,6 +42,13 @@ CREATE TABLE "monsters" (
 CREATE TABLE "creators" (
     "id" SERIAL NOT NULL,
     "name" VARCHAR NOT NULL,
+    "profilePicture" TEXT,
+    "bio" TEXT,
+    "portfolioUrl" TEXT,
+    "socialMedia" JSONB,
+    "country" TEXT,
+    "isFeatured" BOOLEAN NOT NULL DEFAULT false,
+    "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     CONSTRAINT "creators_pkey" PRIMARY KEY ("id")
 );
@@ -48,6 +57,13 @@ CREATE TABLE "creators" (
 CREATE TABLE "illustrators" (
     "id" SERIAL NOT NULL,
     "name" VARCHAR NOT NULL,
+    "profilePicture" TEXT,
+    "bio" TEXT,
+    "portfolioUrl" TEXT,
+    "socialMedia" JSONB,
+    "country" TEXT,
+    "isFeatured" BOOLEAN NOT NULL DEFAULT false,
+    "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     CONSTRAINT "illustrators_pkey" PRIMARY KEY ("id")
 );

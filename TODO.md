@@ -123,5 +123,6 @@ C. Detail
 ## Selanjutnya
 
 - Tambah data monster ke DB
+- Lengkapi record DB
+- Cek kebenaran DB
 - Buat statistik home dinamis
--
