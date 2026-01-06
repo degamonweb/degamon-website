@@ -1,6 +1,6 @@
 "use client";
 
-import { Degamon } from "@/app/types";
+import { Degamon, MonsterWithDetails } from "@/app/types";
 import {
   getDefaultElementProps,
   getSolidElementProps,
@@ -13,12 +13,12 @@ import {
   ShareIcon,
 } from "@phosphor-icons/react";
 
-export default function Btns({ monster }: { monster: Degamon }) {
+export default function Btns({ monster }: { monster: MonsterWithDetails }) {
   const mainElementTheme = getSolidElementProps(
-    monster.mainElement as MonsterElementName
+    monster.element.name as MonsterElementName
   );
   const mainTheme = getDefaultElementProps(
-    monster.mainElement as MonsterElementName
+    monster.element.name as MonsterElementName
   );
   const bgColorClass = mainElementTheme?.bgColorClass || "bg-gray-200";
   const borderColorThemeClass =

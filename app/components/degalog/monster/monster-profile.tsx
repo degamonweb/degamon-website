@@ -1,4 +1,4 @@
-import { Degamon } from "@/app/types";
+import { Degamon, MonsterWithDetails } from "@/app/types";
 import {
   getDefaultElementProps,
   getElementProps,
@@ -31,17 +31,17 @@ export default function MonsterProfile({
   monster,
 }: {
   tags: string[];
-  monster: Degamon;
+  monster: MonsterWithDetails;
 }) {
   const mainElementTheme = getSolidElementProps(
-    monster.mainElement as MonsterElementName
+    monster.element.name as MonsterElementName
   );
   const additionalElementTheme = getSolidElementProps(
-    monster.additionalElement as MonsterElementName
+    monster.additionalElement?.name as MonsterElementName
   );
 
   const mainTheme = getDefaultElementProps(
-    monster.mainElement as MonsterElementName
+    monster.element.name as MonsterElementName
   );
 
   const textColorClass = mainElementTheme?.textColorClass || "text-black";
@@ -90,7 +90,7 @@ export default function MonsterProfile({
           </div>
           <div
             className={`monster-main-tag px-[10px] py-[2px] ${bgColorThemeClass} rounded-[4px] font-sans-paragraph font-medium text-lg leading-7 text-white`}>
-            {formatMonsterNumber(monster.number)}
+            {monster.number}
           </div>
         </div>
       </div>

@@ -1,9 +1,13 @@
-import { Degamon } from "@/app/types";
+import { Degamon, MonsterWithDetails } from "@/app/types";
 import { degamonData } from "@/lib/degamonData";
 import { formatMonsterNumber } from "@/lib/utils";
 import Image from "next/image";
 
-export default function MonsterBgAbsolute({ monster }: { monster: Degamon }) {
+export default function MonsterBgAbsolute({
+  monster,
+}: {
+  monster: MonsterWithDetails;
+}) {
   console.log(monster);
 
   if (!monster || !monster.image) {

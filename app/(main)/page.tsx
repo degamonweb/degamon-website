@@ -12,14 +12,14 @@ import prisma from "@/lib/prisma";
 import { MonsterWithDetails } from "../types";
 
 export default async function Home() {
-  // const monsters = await prisma.monsters.findMany({
-  //   include: {
-  //     element: true,
-  //     additionalElement: true,
-  //     weaknesses: true,
-  //   },
-  // });
-  const monsters: MonsterWithDetails[] = [];
+  const monsters = await prisma.monsters.findMany({
+    include: {
+      element: true,
+      additionalElement: true,
+      weaknesses: true,
+    },
+  });
+  // const monsters: MonsterWithDetails[] = [];
   // console.log("monsters", monsters);
   const elements = await prisma.elements.findMany();
 

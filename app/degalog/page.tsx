@@ -8,14 +8,14 @@ export default async function Degalog(props: {
     page?: string;
   }>;
 }) {
-  // const monsters = await prisma.monsters.findMany({
-  //   include: {
-  //     element: true,
-  //     additionalElement: true,
-  //     weaknesses: true,
-  //   },
-  // });
-  const monsters: MonsterWithDetails[] = [];
+  const monsters = await prisma.monsters.findMany({
+    include: {
+      element: true,
+      additionalElement: true,
+      weaknesses: true,
+    },
+  });
+  // const monsters: MonsterWithDetails[] = [];
   // console.log("monsters", monsters);
   const elements = await prisma.elements.findMany();
 

@@ -125,3 +125,4 @@ C. Detail
 - Tambah data monster ke DB
 - Tambah GTAG
 - Buat statistik home dinamis
+- Tambahkan redirect untuk degamon-rose.vercel.app

@@ -9,31 +9,38 @@ import MonsterProfile from "@/app/components/degalog/monster/monster-profile";
 import MonsterStats from "@/app/components/degalog/monster/monster-stats";
 import { Degamon } from "@/app/types";
 import { degamonData } from "@/lib/degamonData";
+import prisma from "@/lib/prisma";
+import { MonsterWithDetails } from "@/app/types";
 
 export default async function Page({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
-  const getMonsterDetail = (id: string): Degamon | undefined => {
-    const monsterNumber = parseInt(id);
-    const monster = degamonData.find(
-      (monster) => monster.number === monsterNumber
-    );
-    return monster;
-  };
+  // const monster
+
+  // const getMonsterDetail = (id: string): Degamon | undefined => {
+  //   const monsterNumber = parseInt(id);
+  //   const monster = degamonData.find(
+  //     (monster) => monster.number === monsterNumber
+  //   );
+  //   return monster;
+  // };
 
   const { id } = await params;
-  const monsterDetail = getMonsterDetail(id);
+  const monsterDetail = await prisma.monsters.findFirst({
+    where: { number: id },
+    include: { element: true, additionalElement: true, weaknesses: true },
+  });
 
   if (!monsterDetail) {
     return <div>Monster tidak ditemukan</div>;
   }
 
-  const tags = [id, monsterDetail.mainElement];
+  const tags = [id, monsterDetail.element.indonesian_name];
 
   if (monsterDetail.additionalElement) {
-    tags.push(monsterDetail.additionalElement);
+    tags.push(monsterDetail.additionalElement.indonesian_name);
   }
 
   return (

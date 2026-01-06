@@ -1,16 +1,19 @@
-import type { Degamon } from "@/app/types";
+import type { Degamon, MonsterWithDetails } from "@/app/types";
 import { getDefaultElementProps } from "@/lib/elementUtils";
 import { MonsterElementName } from "@/types";
 
 type MonsterDetailsProps = {
-  monster: Degamon;
+  monster: MonsterWithDetails;
 };
 
 export default function MonsterDetails({ monster }: MonsterDetailsProps) {
-  const elementsValue = [monster.mainElement, monster.additionalElement].join(
-    ", "
-  );
-  const weaknessesValue = monster.weaknessElement.join(", ");
+  const elementsValue = [
+    monster.element.indonesian_name,
+    monster.additionalElement?.indonesian_name,
+  ].join(", ");
+  const weaknessesValue = monster.weaknesses
+    .map((weakness) => weakness.indonesian_name)
+    .join(", ");
 
   const tableLeft = [
     { attr: "Nama Monster", value: monster.name },
@@ -24,12 +27,12 @@ export default function MonsterDetails({ monster }: MonsterDetailsProps) {
     { attr: "Jenis Kelamin", value: "Tidak Diketahui" },
     { attr: "Kelemahan", value: weaknessesValue },
     { attr: "Total Evolusi", value: "0" },
-    { attr: "Ilustrator", value: monster.creator },
+    { attr: "Ilustrator", value: monster. },
     { attr: "Dirilis pada Versi", value: monster.releaseVersion },
   ];
 
   const mainTheme = getDefaultElementProps(
-    monster.mainElement as MonsterElementName
+    monster.element.name as MonsterElementName
   );
   const bgColorClass = mainTheme?.bgColorClass || "bg-gray-200";
   const textColorClass = mainTheme?.textColorClass || "text-black";

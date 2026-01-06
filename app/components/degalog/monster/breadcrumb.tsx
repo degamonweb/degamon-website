@@ -1,12 +1,16 @@
 "use client";
 
-import { Degamon } from "@/app/types";
+import { Degamon, MonsterWithDetails } from "@/app/types";
 import { getSolidElementProps } from "@/lib/elementUtils";
 import { MonsterElementName } from "@/types";
 import { CaretRightIcon } from "@phosphor-icons/react";
 import Link from "next/link";
 
-export default function Breadcrumb({ monster }: { monster: Degamon }) {
+export default function Breadcrumb({
+  monster,
+}: {
+  monster: MonsterWithDetails;
+}) {
   // const color = getSolidElementProps(monster.mainElement as MonsterElementName);
   const bgColorClass = /* color ? color.bgColorClass : */ "bg-red-50";
   const bgColorClass2 = /* color ? color.bgColorClass : */ "bg-red-500";
