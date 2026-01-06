@@ -27,9 +27,7 @@ export default function ChoseMonster({
   const [sortBy, setSortBy] = useState<string[]>(defaultSortBy);
 
   // Use the monsters prop from the database instead of static data
-  const sortedDegamonData = [
-    /* ...monsters */
-  ].sort((a, b) => {
+  const sortedDegamonData = [...monsters].sort((a, b) => {
     if (sortBy.includes("A sampai Z")) {
       return a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1;
     }

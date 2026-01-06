@@ -283,7 +283,7 @@ export default function ChoseYourMonsterSwiper(
         {previewData.map((monster, i) => {
           return (
             <Link
-              href={`/degalog/${formatMonsterNumber(monster.number)}`}
+              href={`/degalog/${monster.number}`}
               key={monster.number}
               className="monster-card bg-white rounded-[16px] shadow-card overflow-hidden flex flex-col group p-[20px] gap-[20px] w-full hover:scale-105 transition-transform">
               <div className="monster-card-image relative bg-neutral-100 aspect-square w-full">

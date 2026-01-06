@@ -56,7 +56,7 @@ export default function Cards({ query, currentPage, data }: CardsProps) {
     <div className="w-full flex flex-col gap-[30px]">
       <div className="monster-cards grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-[24px]">
         {data.map((monster, i) => {
-          const monsterNumber = formatMonsterNumber(monster.number);
+          const monsterNumber = monster.number;
           return (
             <Link
               href={`/degalog/${monsterNumber}`}

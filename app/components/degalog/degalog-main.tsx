@@ -27,7 +27,7 @@ export default function DegalogMain({
   const [currentPage, setCurrentPage] = useState<number>(1);
   const totalPages = 4;
 
-  const sortedDegamonData = /* monsters */ [].sort(
+  const sortedDegamonData = monsters.sort(
     (a: MonsterWithDetails, b: MonsterWithDetails) => {
       if (sortBy.includes("A sampai Z")) {
         return a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1;

@@ -1,5 +1,6 @@
 import DegalogMain from "../components/degalog/degalog-main";
 import prisma from "@/lib/prisma";
+import { MonsterWithDetails } from "../types";
 
 export default async function Degalog(props: {
   searchParams?: Promise<{
@@ -7,13 +8,14 @@ export default async function Degalog(props: {
     page?: string;
   }>;
 }) {
-  const monsters = await prisma.monsters.findMany({
-    include: {
-      element: true,
-      additionalElement: true,
-      weaknesses: true,
-    },
-  });
+  // const monsters = await prisma.monsters.findMany({
+  //   include: {
+  //     element: true,
+  //     additionalElement: true,
+  //     weaknesses: true,
+  //   },
+  // });
+  const monsters: MonsterWithDetails[] = [];
   // console.log("monsters", monsters);
   const elements = await prisma.elements.findMany();
 

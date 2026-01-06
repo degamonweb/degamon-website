@@ -123,4 +123,5 @@ C. Detail
 ## Selanjutnya
 
 - Tambah data monster ke DB
+- Tambah GTAG
 - Buat statistik home dinamis

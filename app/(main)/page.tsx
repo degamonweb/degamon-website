@@ -9,15 +9,17 @@ import FindDegamonWorld from "../components/home/find-degamon-world";
 import News from "../components/home/news";
 import CTACards from "../components/home/cta-cards";
 import prisma from "@/lib/prisma";
+import { MonsterWithDetails } from "../types";
 
 export default async function Home() {
-  const monsters = await prisma.monsters.findMany({
-    include: {
-      element: true,
-      additionalElement: true,
-      weaknesses: true,
-    },
-  });
+  // const monsters = await prisma.monsters.findMany({
+  //   include: {
+  //     element: true,
+  //     additionalElement: true,
+  //     weaknesses: true,
+  //   },
+  // });
+  const monsters: MonsterWithDetails[] = [];
   // console.log("monsters", monsters);
   const elements = await prisma.elements.findMany();
 
