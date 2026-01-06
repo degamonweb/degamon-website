@@ -124,3 +124,4 @@ C. Detail
 
 - Tambah data monster ke DB
 - Buat statistik home dinamis
+-

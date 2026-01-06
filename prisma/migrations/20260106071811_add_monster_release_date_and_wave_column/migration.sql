@@ -13,21 +13,43 @@ CREATE TABLE "elements" (
 CREATE TABLE "monsters" (
     "id" BIGSERIAL NOT NULL,
     "elementId" INTEGER NOT NULL,
-    "number" INTEGER NOT NULL,
+    "number" TEXT NOT NULL,
     "name" VARCHAR NOT NULL,
     "category" VARCHAR,
     "region" VARCHAR,
     "weight" VARCHAR,
     "height" VARCHAR,
-    "creator" VARCHAR,
     "releaseVersion" VARCHAR,
     "description" TEXT,
     "image" VARCHAR,
     "cardImage" VARCHAR,
     "created_at" TIMESTAMPTZ(6) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "additionalElementId" INTEGER,
+    "evolution" VARCHAR NOT NULL,
+    "rarity" VARCHAR NOT NULL,
+    "assets" TEXT[],
+    "creatorId" INTEGER NOT NULL,
+    "illustratorId" INTEGER NOT NULL,
+    "releaseDate" DATE,
+    "wave" VARCHAR,
 
     CONSTRAINT "monsters_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "creators" (
+    "id" SERIAL NOT NULL,
+    "name" VARCHAR NOT NULL,
+
+    CONSTRAINT "creators_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "illustrators" (
+    "id" SERIAL NOT NULL,
+    "name" VARCHAR NOT NULL,
+
+    CONSTRAINT "illustrators_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
@@ -46,6 +68,12 @@ ALTER TABLE "monsters" ADD CONSTRAINT "monsters_additionalElementId_fkey" FOREIG
 
 -- AddForeignKey
 ALTER TABLE "monsters" ADD CONSTRAINT "monsters_elementId_fkey" FOREIGN KEY ("elementId") REFERENCES "elements"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "monsters" ADD CONSTRAINT "monsters_creatorId_fkey" FOREIGN KEY ("creatorId") REFERENCES "creators"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "monsters" ADD CONSTRAINT "monsters_illustratorId_fkey" FOREIGN KEY ("illustratorId") REFERENCES "illustrators"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "_MonsterWeaknesses" ADD CONSTRAINT "_MonsterWeaknesses_A_fkey" FOREIGN KEY ("A") REFERENCES "elements"("id") ON DELETE CASCADE ON UPDATE CASCADE;
