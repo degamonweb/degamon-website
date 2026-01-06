@@ -23,13 +23,13 @@ model elements {
 model monsters {
   id                                              BigInt    @id @default(autoincrement())
   elementId                                       Int
-  number                                          Int
+  number                                          String
   name                                            String    @db.VarChar
   category                                        String?   @db.VarChar
   region                                          String?   @db.VarChar
   weight                                          String?   @db.VarChar
   height                                          String?   @db.VarChar
-  creator                                         String?   @db.VarChar
+  // creator                                         String?   @db.VarChar
   releaseVersion                                  String?   @db.VarChar
   description                                     String?
   image                                           String?   @db.VarChar
@@ -39,4 +39,41 @@ model monsters {
   additionalElementId                             Int?
   additionalElement                               elements? @relation("MonsterAdditionalElement", fields: [additionalElementId], references: [id], onDelete: Restrict)
   element                                         elements  @relation("MonsterElement", fields: [elementId], references: [id])
+  evolution                                       String    @db.VarChar
+  rarity                                          String    @db.VarChar
+  assets                                          String[]
+  creatorId                                       Int
+  creator                                         creators @relation("MonsterCreator", fields: [creatorId], references: [id])  
+  illustratorId                                   Int
+  illustrator                                     illustrators @relation("MonsterIllustrator", fields: [illustratorId], references: [id])
+  releaseDate                                     DateTime? @db.Date
+  wave                                            String?    @db.VarChar
+  avatar                                          String?    @db.VarChar
+  artsImage                                       String?    @db.VarChar
+}
+
+model creators {
+  id             Int        @id @default(autoincrement())
+  name           String     @db.VarChar
+  profilePicture String?
+  bio            String?
+  portfolioUrl   String?
+  socialMedia    Json?
+  country        String?
+  isFeatured     Boolean    @default(false)
+  monsters       monsters[] @relation("MonsterCreator")
+  created_at     DateTime   @default(now())
+}
+
+model illustrators {
+  id             Int        @id @default(autoincrement())
+  name           String     @db.VarChar
+  profilePicture String?
+  bio            String?
+  portfolioUrl   String?
+  socialMedia    Json?
+  country        String?
+  isFeatured     Boolean    @default(false)
+  monsters       monsters[] @relation("MonsterIllustrator")
+  created_at     DateTime   @default(now())
 }

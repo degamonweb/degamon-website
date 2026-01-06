@@ -120,9 +120,17 @@ C. Detail
 - Warna bg container "belum ada monster" perlu diselaraskan dengan bg section (home dan degalog) (done)
 - Mengubah text aligment pada tombol CTA menjadi center (done)
 
+## 6 Januari 2025
+
+- Masukkan data monster
+- Buat GTAG baru
+- Sistem hitung pengunjung otomatis
+
 ## Selanjutnya
 
 - Tambah data monster ke DB
+- Lengkapi record DB
+- Cek kebenaran DB
 - Tambah GTAG
 - Buat statistik home dinamis
 - Tambahkan redirect untuk degamon-rose.vercel.app
