@@ -26,7 +26,7 @@ export default async function Home() {
   return (
     <div className="home-main-container">
       <Hero />
-      <Overview />
+      <Overview monsters={monsters} />
       <ChoseMonster monsters={monsters} elements={elements} />
       {/* <PopularDegamon /> */}
       {/* <PopularIllustrators /> */}

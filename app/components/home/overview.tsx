@@ -3,8 +3,13 @@ import OverviewCardsSwiper from "./overview-cards-swiper";
 import { Suspense } from "react";
 import AsyncWorldsElements from "./async-worlds-elements";
 import WorldsElementsSkeleton from "./worlds-elements-skeleton";
+import { MonsterWithDetails } from "@/app/types";
 
-export default async function Overview() {
+export default async function Overview({
+  monsters,
+}: {
+  monsters: MonsterWithDetails[];
+}) {
   return (
     <section id="overview" className="overview-section px-[20px] md:px-[40px]">
       <div
@@ -29,7 +34,7 @@ export default async function Overview() {
                 </div>
               </div>
             </div>
-            <OverviewCardsSwiper />
+            <OverviewCardsSwiper monsters={monsters} />
           </div>
           <div className="overview-element-section flex flex-col items-center gap-[40px]">
             <div className="title-container flex flex-col gap-[20px]">

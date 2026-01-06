@@ -27,7 +27,7 @@ export default function MonsterDetails({ monster }: MonsterDetailsProps) {
     { attr: "Jenis Kelamin", value: "Tidak Diketahui" },
     { attr: "Kelemahan", value: weaknessesValue },
     { attr: "Total Evolusi", value: "0" },
-    { attr: "Ilustrator", value: monster. },
+    { attr: "Ilustrator", value: "" }, // TODO: Tambahkan include: { creator: true, illustrator: true }
     { attr: "Dirilis pada Versi", value: monster.releaseVersion },
   ];
 

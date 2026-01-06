@@ -12,15 +12,20 @@ import Image from "next/image";
 import useWindowSize from "@/hooks/useWindowSize";
 import { monsterCards } from "@/app/lib/data";
 import NoMonsterFound from "./no-monster-found";
+import { MonsterWithDetails } from "@/app/types";
 
-export default function OverviewCardsSwiper() {
+export default function OverviewCardsSwiper({
+  monsters,
+}: {
+  monsters: MonsterWithDetails[];
+}) {
   // const { width } = useWindowSize();
   // const slidesPerView = width && width >= 768 ? 3 : 1;
 
   return (
     <div className="w-full py-10 flex justify-center overflow-hidden">
       <div className="w-[250%] md:w-full">
-        {monsterCards.length > 0 ? (
+        {monsters.length > 0 ? (
           <Swiper
             effect={"coverflow"}
             grabCursor={true}
@@ -43,12 +48,12 @@ export default function OverviewCardsSwiper() {
             }}
             modules={[EffectCoverflow, Pagination]}
             className="swiper_container overview-cards-swiper">
-            {monsterCards.map((card, i) => (
+            {monsters.map((monster, i) => (
               <SwiperSlide
                 key={i}
                 className="flex items-center justify-center rounded-2xl">
                 <Image
-                  src={card.image}
+                  src={monster.cardImage ?? ""}
                   width={300}
                   height={300}
                   alt=""
