@@ -30,8 +30,9 @@ export default function Btns({ monster }: { monster: MonsterWithDetails }) {
     <div className="btns md:flex md:flex-wrap md:justify-between gap-[10px] mb-[40px] md:mb-[50px]">
       <div className="btns-left grid grid-cols-2 md:grid-cols-4 gap-[10px]">
         <button
-          className={`flex justify-center items-center px-[20px] lg:px-[30px] py-[10px] lg:py-[15px] rounded-[8px] ${bgColorClass} border ${borderColorThemeClass} font-sans-paragraph font-medium text-xs lg:text-base leading-4 lg:leading-6 ${textColorThemeClass}`}>
-          Deskripsi
+          className={`flex justify-center items-center gap-[8px] px-[20px] lg:px-[30px] py-[10px] lg:py-[15px] rounded-[8px] ${bgColorClass} border ${borderColorThemeClass} font-sans-paragraph font-medium text-xs lg:text-base leading-4 lg:leading-6 ${textColorThemeClass}`}>
+          <span>Deskripsi</span>
+          <LockIcon className="w-[16px] lg:w-[18px] h-[16px] lg:h-[18px]" />
         </button>
         <button
           className={`flex justify-center items-center gap-[8px] px-[20px] lg:px-[30px] py-[10px] lg:py-[15px] rounded-[8px] ${bgColorClass} border ${borderColorThemeClass} font-sans-paragraph font-medium text-xs lg:text-base leading-4 lg:leading-6 ${textColorThemeClass}`}>

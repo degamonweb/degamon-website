@@ -126,12 +126,49 @@ C. Detail
 - Buat GTAG baru
 - Sistem hitung pengunjung otomatis
 
+## 7 Januari 2025
+
+Prioritas web Degamon hari ini:
+
+Catatan:
+
+- (done) Carousle ada 2 desain berbeda (Full ditampilkan & Coming soon buat kartu limited) - Landing Page
+- (done) Urutkan carousle berdasarkan number paling kanan 1, limited ditaruh paling kiri - Landing Page
+- (done) Tombol "lihat selengkapnya" belum diarahkan ke halaman DegaLog - Landing Page Mobile
+- (done) Monster limited sembunyikan dari DegaLog dahulu - DegaLog Section
+- (done) Ketika mengakses halaman detail monster limited yang disembunyikan, tampilkan 404
+- (done) Hypertext "lihat selengkapnya" tambahkan icon arrow-right - DegaLog Section
+- (done) Button deskripsi sementara ditambahkan icon "lock" - Detailed Monster Page
+
+Update Assets: (Prioritas)
+
+- (done) Common: Aabrex, Kataphus, Bonbon - Card Design
+- (done) Rare: Blep, Zyranthis - Card Design
+
+Rincian monster: (Prioritas)
+
+- Sesuaikan isi data yang typo
+- (done) Awal kata setiap jawaban data "kapital"
+- (done) Berat & Tinggi pakai satuan (Kg & Cm)
+- (done) "Illustrator" diubah menjadi "Creator"
+- (done) "Total evolusi" diubah menjadi "Region"
+
+Lainnya:
+
+- Informasi detail monster belum lengkap - Detailed
+- Elemen kelemahan colorless belum muncul pada card - Degalog
+- Nama elemen kelemahan masih ada yang belum benar - Degalog
+
+Blockers:
+
+-
+
 ## Selanjutnya
 
-- Tambah data monster ke DB
-- Lengkapi record DB
+- Tambah data monster ke DB (done)
+- Lengkapi record DB (in review)
 - Cek kebenaran DB
-- Pastikan objek monster pada gambar arts berada di tengah
+- Pastikan objek monster pada gambar arts berada di tengah (done)
 - Tambah GTAG
 - Buat statistik home dinamis
 - Tambahkan redirect untuk degamon-rose.vercel.app

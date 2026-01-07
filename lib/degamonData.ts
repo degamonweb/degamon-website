@@ -275,3 +275,6 @@ export const degamonData: Degamon[] = [
   },
 ];
 // export const degamonData: Degamon[] = [];
+
+// TODO: Kosongkan ketika monster ditampilkan semua
+export const hiddenMonsterNames = ["Geburah", "Voltazura", "Varoddax"];

@@ -10,6 +10,7 @@ import { Degamon, MonsterWithDetails } from "@/app/types";
 import NoMonsterFound from "../home/no-monster-found";
 import { elements as Element } from "@/generated/prisma/client";
 import LoadingSpinner from "../loading-spinner";
+import { hiddenMonsterNames } from "@/lib/degamonData";
 
 export default function DegalogMain({
   monsters,
@@ -27,7 +28,11 @@ export default function DegalogMain({
   const [currentPage, setCurrentPage] = useState<number>(1);
   const totalPages = 4;
 
-  const sortedDegamonData = monsters.sort(
+  const withoutHiddenMonsters = monsters.filter((monster) => {
+    return !hiddenMonsterNames.includes(monster.name);
+  });
+
+  const sortedDegamonData = withoutHiddenMonsters.toSorted(
     (a: MonsterWithDetails, b: MonsterWithDetails) => {
       if (sortBy.includes("A sampai Z")) {
         return a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1;

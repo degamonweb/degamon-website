@@ -8,9 +8,10 @@ import MonsterGalleryCard from "@/app/components/degalog/monster/monster-gallery
 import MonsterProfile from "@/app/components/degalog/monster/monster-profile";
 import MonsterStats from "@/app/components/degalog/monster/monster-stats";
 import { Degamon } from "@/app/types";
-import { degamonData } from "@/lib/degamonData";
+import { degamonData, hiddenMonsterNames } from "@/lib/degamonData";
 import prisma from "@/lib/prisma";
 import { MonsterWithDetails } from "@/app/types";
+import { notFound } from "next/navigation";
 
 export default async function Page({
   params,
@@ -34,7 +35,13 @@ export default async function Page({
   });
 
   if (!monsterDetail) {
-    return <div>Monster tidak ditemukan</div>;
+    notFound();
+  }
+
+  const isHiddenMonster = hiddenMonsterNames.includes(monsterDetail.name);
+
+  if (isHiddenMonster) {
+    notFound();
   }
 
   const tags = [id, monsterDetail.element.indonesian_name];
@@ -47,6 +54,7 @@ export default async function Page({
     <div className="detail-main-container relative mt-[20px] md:mt-[50px]">
       <MonsterBgAbsolute monster={monsterDetail} />
       {/* <BtnsRightFixed monster={monsterDetail} /> */}
+      {/* FIXME: Kode di dalam komponen-komponen sulit dibaca */}
       <Breadcrumb monster={monsterDetail} />
       <MonsterProfile tags={tags} monster={monsterDetail} />
       <Btns monster={monsterDetail} />

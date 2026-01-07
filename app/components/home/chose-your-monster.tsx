@@ -7,6 +7,7 @@ import {
   ChartDonutIcon,
   HeartBreakIcon,
   CompassRoseIcon,
+  ArrowRightIcon,
 } from "@phosphor-icons/react";
 import FilterDropdown from "./filter-dropdown";
 import { MonsterElementName } from "@/types";
@@ -106,8 +107,9 @@ export default function ChoseYourMonster(props: ChoseYourMonsterProps) {
         </div>
         <Link
           href="/degalog"
-          className="hidden md:block font-sans-paragraph text-sm font-semibold text-red-500 cursor-pointer hover:underline">
-          Lihat selengkapnya
+          className="hidden md:flex md:items-center md:gap-2 font-sans-paragraph text-sm font-semibold text-red-500 cursor-pointer hover:underline">
+          <span>Lihat selengkapnya</span>
+          <ArrowRightIcon className="w-4 h-4" />
         </Link>
       </div>
 

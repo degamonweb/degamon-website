@@ -13,6 +13,7 @@ import useWindowSize from "@/hooks/useWindowSize";
 import { monsterCards } from "@/app/lib/data";
 import NoMonsterFound from "./no-monster-found";
 import { MonsterWithDetails } from "@/app/types";
+import { hiddenMonsterNames } from "@/lib/degamonData";
 
 export default function OverviewCardsSwiper({
   monsters,
@@ -21,6 +22,24 @@ export default function OverviewCardsSwiper({
 }) {
   // const { width } = useWindowSize();
   // const slidesPerView = width && width >= 768 ? 3 : 1;
+  const hiddenMonsters: MonsterWithDetails[] = [];
+
+  const withoutHiddenMonsters = monsters.filter((monster) => {
+    if (!hiddenMonsterNames.includes(monster.name)) {
+      return true;
+    }
+    hiddenMonsters.push(monster);
+    return false;
+  });
+
+  const sortedWithoutHiddenMonsters = withoutHiddenMonsters.toSorted((a, b) => {
+    return parseInt(b.number) - parseInt(a.number);
+  });
+
+  const sortedMonsters: MonsterWithDetails[] = [
+    ...hiddenMonsters,
+    ...sortedWithoutHiddenMonsters,
+  ];
 
   return (
     <div className="w-full py-10 flex justify-center overflow-hidden">
@@ -31,7 +50,7 @@ export default function OverviewCardsSwiper({
             grabCursor={true}
             centeredSlides={true}
             slidesPerView={3}
-            initialSlide={0}
+            initialSlide={3}
             spaceBetween={50}
             coverflowEffect={{
               rotate: 0,
@@ -48,7 +67,7 @@ export default function OverviewCardsSwiper({
             }}
             modules={[EffectCoverflow, Pagination]}
             className="swiper_container overview-cards-swiper">
-            {monsters.map((monster, i) => (
+            {sortedMonsters.map((monster, i) => (
               <SwiperSlide
                 key={i}
                 className="flex items-center justify-center rounded-2xl">

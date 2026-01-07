@@ -1,5 +1,6 @@
 import type { Degamon, MonsterWithDetails } from "@/app/types";
 import { getDefaultElementProps } from "@/lib/elementUtils";
+import { capitalize } from "@/lib/utils";
 import { MonsterElementName } from "@/types";
 
 type MonsterDetailsProps = {
@@ -10,25 +11,40 @@ export default function MonsterDetails({ monster }: MonsterDetailsProps) {
   const elementsValue = [
     monster.element.indonesian_name,
     monster.additionalElement?.indonesian_name,
-  ].join(", ");
-  const weaknessesValue = monster.weaknesses
-    .map((weakness) => weakness.indonesian_name)
+  ]
+    .filter((v) => v !== undefined)
+    .map((v) => capitalize(v))
     .join(", ");
 
+  const weaknessesValue = monster.weaknesses
+    .map((weakness) => capitalize(weakness.indonesian_name))
+    .join(", ");
+
+  const fallbackValue = "(Tidak Diketahui)";
+
   const tableLeft = [
-    { attr: "Nama Monster", value: monster.name },
+    { attr: "Nama Monster", value: capitalize(monster.name) },
     { attr: "Elemen", value: elementsValue },
-    { attr: "Kategori", value: monster.category },
-    { attr: "Berat", value: monster.weight },
-    { attr: "Tinggi", value: monster.height },
+    { attr: "Kategori", value: capitalize(monster.category ?? fallbackValue) },
+    {
+      attr: "Berat",
+      value: monster.weight ? `${monster.weight} Kg` : fallbackValue,
+    },
+    {
+      attr: "Tinggi",
+      value: monster.height ? `${monster.height} Cm` : fallbackValue,
+    },
   ];
 
   const tableRight = [
-    { attr: "Jenis Kelamin", value: "Tidak Diketahui" },
+    { attr: "Jenis Kelamin", value: fallbackValue },
     { attr: "Kelemahan", value: weaknessesValue },
-    { attr: "Total Evolusi", value: "0" },
-    { attr: "Ilustrator", value: "" }, // TODO: Tambahkan include: { creator: true, illustrator: true }
-    { attr: "Dirilis pada Versi", value: monster.releaseVersion },
+    { attr: "Region", value: capitalize(monster.region ?? fallbackValue) },
+    { attr: "Creator", value: "" }, // TODO: Tambahkan include: { creator: true, illustrator: true }
+    {
+      attr: "Dirilis pada Versi",
+      value: monster.releaseVersion ?? fallbackValue,
+    },
   ];
 
   const mainTheme = getDefaultElementProps(

@@ -28,6 +28,7 @@ import { Degamon } from "@/app/types";
 import { MonsterElementName } from "@/types";
 import { formatMonsterNumber } from "@/lib/utils";
 import { MonsterWithDetails } from "@/app/types";
+import { hiddenMonsterNames } from "@/lib/degamonData";
 
 // Data monster tiruan untuk demonstrasi
 const monsters = [
@@ -49,6 +50,7 @@ const monsters = [
   { id: 16, name: "Lumery", likes: 100, label: null },
 ];
 
+// TODO: Piindahkan ke folder component
 export function MonsterElement({
   elementName,
 }: {
@@ -254,7 +256,10 @@ export default function ChoseYourMonsterSwiper(
 ) {
   const [slidesPerView, setSlidesPerView] = useState(4);
   const maxPreviewCard = slidesPerView === 1 ? 3 : 2 * slidesPerView;
-  const previewData = props.data.slice(0, maxPreviewCard);
+  const withoutHiddenMonsters = props.data.filter((monster) => {
+    return !hiddenMonsterNames.includes(monster.name);
+  });
+  const previewData = withoutHiddenMonsters.slice(0, maxPreviewCard);
 
   const updateSlidesPerView = () => {
     const windowWidth = window.innerWidth;
@@ -377,9 +382,11 @@ export default function ChoseYourMonsterSwiper(
         })}
       </div>
       <div className="md:hidden view-more-wrapper flex justify-center">
-        <button className="view-more-btn px-[16px] md:px-[18px] py-[10px] rounded-[6px] bg-red-500 text-white font-sans-paragraph font-medium text-xs md:text-[14px] leading-4 md:leading-5">
+        <Link
+          href="/degalog"
+          className="view-more-btn px-[16px] md:px-[18px] py-[10px] rounded-[6px] bg-red-500 text-white font-sans-paragraph font-medium text-xs md:text-[14px] leading-4 md:leading-5">
           Lihat Selengkapnya
-        </button>
+        </Link>
       </div>
     </div>
   );
