@@ -17,6 +17,8 @@ export default async function Home() {
       element: true,
       additionalElement: true,
       weaknesses: true,
+      creator: true,
+      illustrator: true,
     },
   });
   // const monsters: MonsterWithDetails[] = [];

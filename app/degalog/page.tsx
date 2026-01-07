@@ -13,6 +13,8 @@ export default async function Degalog(props: {
       element: true,
       additionalElement: true,
       weaknesses: true,
+      creator: true,
+      illustrator: true,
     },
   });
   // const monsters: MonsterWithDetails[] = [];

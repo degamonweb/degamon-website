@@ -61,5 +61,7 @@ export type MonsterWithDetails = Prisma.monstersGetPayload<{
     element: true;
     additionalElement: true;
     weaknesses: true;
+    creator: true;
+    illustrator: true;
   };
 }>;

@@ -40,7 +40,7 @@ export default function MonsterDetails({ monster }: MonsterDetailsProps) {
     { attr: "Jenis Kelamin", value: fallbackValue },
     { attr: "Kelemahan", value: weaknessesValue },
     { attr: "Region", value: capitalize(monster.region ?? fallbackValue) },
-    { attr: "Creator", value: "" }, // TODO: Tambahkan include: { creator: true, illustrator: true }
+    { attr: "Creator", value: capitalize(monster.creator.name) },
     {
       attr: "Dirilis pada Versi",
       value: monster.releaseVersion ?? fallbackValue,

@@ -31,7 +31,13 @@ export default async function Page({
   const { id } = await params;
   const monsterDetail = await prisma.monsters.findFirst({
     where: { number: id },
-    include: { element: true, additionalElement: true, weaknesses: true },
+    include: {
+      element: true,
+      additionalElement: true,
+      weaknesses: true,
+      creator: true,
+      illustrator: true,
+    },
   });
 
   if (!monsterDetail) {

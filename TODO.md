@@ -155,9 +155,9 @@ Rincian monster: (Prioritas)
 
 Lainnya:
 
-- Informasi detail monster belum lengkap - Detailed
+- (done) Informasi detail monster belum lengkap - Detailed
 - Elemen kelemahan colorless belum muncul pada card - Degalog
-- Nama elemen kelemahan masih ada yang belum benar - Degalog
+- Nama elemen kelemahan masih ada yang belum benar - Home & Degalog
 
 Blockers:
 
