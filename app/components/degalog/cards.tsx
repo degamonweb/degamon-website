@@ -4,14 +4,11 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { HeartIcon, LeafIcon, LightningIcon } from "@phosphor-icons/react";
 import Link from "next/link";
-import {
-  MonsterElement,
-  MonsterWeaknessElement,
-} from "../home/chose-your-monster-swiper";
 import { MonsterElementName } from "@/types";
 import { Degamon, MonsterWithDetails } from "@/app/types";
 import { degamonData } from "@/lib/degamonData";
 import { formatMonsterNumber } from "@/lib/utils";
+import { MonsterElement, MonsterWeaknessElement } from "../monster-element";
 
 // Data monster tiruan untuk demonstrasi
 // const monsters = [
@@ -95,13 +92,15 @@ export default function Cards({ query, currentPage, data }: CardsProps) {
                           <LightningIcon width={16} height={16} />
                         </div> */}
                     <MonsterElement
-                      elementName={monster.element.name as MonsterElementName}
+                      // elementName={monster.element.name as MonsterElementName}
+                      element={monster.element}
                     />
                     {monster.additionalElement && (
                       <MonsterElement
-                        elementName={
-                          monster.additionalElement.name as MonsterElementName
-                        }
+                        // elementName={
+                        //   monster.additionalElement.name as MonsterElementName
+                        // }
+                        element={monster.additionalElement}
                       />
                     )}
                   </div>
@@ -112,14 +111,13 @@ export default function Cards({ query, currentPage, data }: CardsProps) {
                       Kelemahan
                     </div>
                     <div className="flex gap-[10px] flex-wrap">
-                      {monster.weaknesses
-                        .filter((weakness, i) => weakness.name !== "colorless")
-                        .map((weakness, i) => (
-                          <MonsterWeaknessElement
-                            key={i}
-                            elementName={weakness.name as MonsterElementName}
-                          />
-                        ))}
+                      {monster.weaknesses.map((weakness, i) => (
+                        <MonsterWeaknessElement
+                          key={i}
+                          // elementName={weakness.name as MonsterElementName}
+                          element={weakness}
+                        />
+                      ))}
                     </div>
                   </div>
                   {/* <div className="worlds-element-label w-fit flex items-center gap-[5px] p-[10px] rounded-[6px] bg-fireElementLabel-bgColorSolid">

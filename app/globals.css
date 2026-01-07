@@ -792,7 +792,7 @@
       ),
       radial-gradient(
         circle at 100% 500px,
-        rgba(238, 122, 131,.05) 200px,
+        rgba(238, 122, 131, 0.05) 200px,
         rgba(248, 249, 250, 0.03) 700px
       ),
       radial-gradient(
@@ -860,6 +860,22 @@
   .animate-marquee {
     animation: marquee 30s linear infinite;
   }
+}
+
+@layer components {
+  /* Begin for components/monster-element.tsx */
+  .complete-label-element-grass {
+    @apply bg-grassElementLabel-bgColorTrasnparent/30 text-grassElement-color border border-grassElement-color;
+  }
+  /* .complete-label-element-grass {}
+  .complete-label-element-grass {}
+  .complete-label-element-grass {}
+  .complete-label-element-grass {}
+  .complete-label-element-grass {}
+  .complete-label-element-grass {}
+  .complete-label-element-grass {}
+  .complete-label-element-grass {} */
+  /* End for components/monster-element.tsx */
 }
 
 .loader-container {
