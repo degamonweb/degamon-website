@@ -3,7 +3,7 @@
 import { Suspense, useState } from "react";
 import Cards from "./cards";
 import Pagination from "./pagination";
-import Search from "./search";
+import Search, { SORT_OPTIONS } from "./search";
 import Title from "./title";
 // import { degamonData } from "@/lib/degamonData";
 import { Degamon, MonsterWithDetails } from "@/app/types";
@@ -34,10 +34,23 @@ export default function DegalogMain({
 
   const sortedDegamonData = withoutHiddenMonsters.toSorted(
     (a: MonsterWithDetails, b: MonsterWithDetails) => {
-      if (sortBy.includes("A sampai Z")) {
-        return a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1;
+      // if (sortBy.includes("A sampai Z")) {
+      //   return a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1;
+      // }
+      // return b.name.toLowerCase() < a.name.toLowerCase() ? -1 : 1;
+      // TODO: Ubah menjadi lebih otomatis
+      switch (sortBy[0]) {
+        case SORT_OPTIONS[0]:
+          return a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1;
+        case SORT_OPTIONS[1]:
+          return b.name.toLowerCase() < a.name.toLowerCase() ? -1 : 1;
+        case SORT_OPTIONS[2]:
+          return parseInt(a.number) - parseInt(b.number);
+        case SORT_OPTIONS[3]:
+          return parseInt(b.number) - parseInt(a.number);
+        default:
+          return 0;
       }
-      return b.name.toLowerCase() < a.name.toLowerCase() ? -1 : 1;
     }
   );
 

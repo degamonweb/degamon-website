@@ -50,7 +50,12 @@ const STATS = [
 //   "Baja",
 //   "Psikis",
 // ];
-const SORT_OPTIONS = ["A sampai Z", "Z sampai A"];
+export const SORT_OPTIONS = [
+  "A sampai Z",
+  "Z sampai A",
+  "Angka Terendah",
+  "Angka Tertinggi",
+]; // TODO: Variabel yang sama juga didefinisikan di file lain, pindahkan ke atas
 
 // const elementsDictionary: { [key: string]: MonsterElementName } = {
 //   api: "fire",

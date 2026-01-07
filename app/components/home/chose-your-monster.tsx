@@ -39,7 +39,12 @@ const STATS = [
   "Bertahan Spesial",
   "Kecepatan",
 ];
-const SORT_OPTIONS = ["A sampai Z", "Z sampai A"];
+export const SORT_OPTIONS = [
+  "A sampai Z",
+  "Z sampai A",
+  "Angka Terendah",
+  "Angka Tertinggi",
+]; // TODO: Variabel yang sama juga didefinisikan di file lain, pindahkan ke atas
 
 type ChoseYourMonsterProps = {
   elements: Element[];

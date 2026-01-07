@@ -139,6 +139,7 @@ Catatan:
 - (done) Ketika mengakses halaman detail monster limited yang disembunyikan, tampilkan 404
 - (done) Hypertext "lihat selengkapnya" tambahkan icon arrow-right - DegaLog Section
 - (done) Button deskripsi sementara ditambahkan icon "lock" - Detailed Monster Page
+- (done) Tambahkan kategori sortir urutkan Angka terendah & angka tertinggi - DegaLog Section
 
 Update Assets: (Prioritas)
 
