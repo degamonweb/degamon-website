@@ -58,7 +58,7 @@ export default function Cards({ query, currentPage, data }: CardsProps) {
             <Link
               href={`/degalog/${monsterNumber}`}
               key={monsterNumber}
-              className="monster-card bg-white rounded-[16px] shadow-card overflow-hidden flex flex-col group p-[20px] gap-[20px] w-full hover:scale-105 transition-transform">
+              className="monster-card bg-white rounded-[16px] shadow-card overflow-hidden flex flex-col group p-[20px] gap-[20px] w-full hover:scale-105 active:scale-95 transition-all duration-300">
               <div className="monster-card-image relative bg-neutral-100 aspect-square w-full flex items-start justify-center">
                 <Image
                   src={monster.artsImage ?? ""}

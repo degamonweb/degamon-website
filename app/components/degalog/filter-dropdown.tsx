@@ -105,8 +105,8 @@ export default function FilterDropdown({
       : label;
 
   const btnClassName = isSort
-    ? "btn flex items-center justify-center gap-[5px] md:gap-[10px] px-[16px] md:px-[12px] py-[10px] _aspect-square _md:aspect-auto rounded-[8px] bg-red-500 text-white cursor-pointer"
-    : "btn w-full flex items-center justify-between gap-[5px] md:gap-[10px] px-[10px] md:px-[20px] py-[10px] rounded-[8px] bg-red-500 text-white cursor-pointer";
+    ? "btn flex items-center justify-center gap-[5px] md:gap-[10px] px-[16px] md:px-[12px] py-[10px] _aspect-square _md:aspect-auto rounded-[8px] bg-red-500 text-white cursor-pointer hover:bg-red-600 active:scale-95 transition-all duration-300"
+    : "btn w-full flex items-center justify-between gap-[5px] md:gap-[10px] px-[10px] md:px-[20px] py-[10px] rounded-[8px] bg-red-500 text-white cursor-pointer hover:bg-red-600 active:scale-95 transition-all duration-300";
 
   return (
     <div className={className} ref={dropdownRef}>
@@ -275,12 +275,12 @@ export default function FilterDropdown({
           {/* Footer Tombol Aksi */}
           <div className="p-3 bg-white border-t border-neutral-100 flex gap-2">
             <button
-              className="flex-1 py-2 px-3 rounded-[6px] border border-red-200 text-red-400 text-xs font-bold hover:bg-red-50 transition-colors"
+              className="flex-1 py-2 px-3 rounded-[6px] border border-red-200 text-red-400 text-xs font-bold hover:bg-red-50 transition-all duration-300 active:scale-95"
               onClick={() => handleReset()}>
               Reset
             </button>
             <button
-              className="flex-1 py-2 px-3 rounded-[6px] bg-red-500 text-white text-xs font-bold hover:bg-red-600 shadow-md shadow-red-200 transition-colors"
+              className="flex-1 py-2 px-3 rounded-[6px] bg-red-500 text-white text-xs font-bold hover:bg-red-600 shadow-md shadow-red-200 transition-all duration-300 active:scale-95"
               onClick={() => handleConfirm()}>
               Konfirmasi
             </button>

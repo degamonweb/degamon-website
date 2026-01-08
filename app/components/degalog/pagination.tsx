@@ -54,7 +54,7 @@ export default function Pagination({
         return (
           <div
             key={index}
-            className="pagination-number flex justify-center items-center w-[20px] h-[20px] rounded-[2px] bg-red-500 text-white">
+            className="pagination-number flex justify-center items-center w-[20px] h-[20px] rounded-[2px] bg-red-500 text-white hover:bg-red-700 active:scale-95 transition-all duration-300 cursor-pointer">
             {children}
           </div>
         );
