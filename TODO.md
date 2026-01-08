@@ -164,12 +164,14 @@ Blockers:
 
 -
 
-## Selanjutnya
+## 8 Januari 2025
 
-- Tambah data monster ke DB (done)
-- Lengkapi record DB (in review)
+- (done) Ubah nama creator monster Kataphus menjadi KK
+- (done) Tambahkan berat dan tinggi monster Kataphus
+- (done) Debug sesuai pada BUGS.md
+- Sesuaikan lagi warna action pada hypertext / button (Hover / Actived / Disabled) - All Page
 - Cek kebenaran DB
-- Pastikan objek monster pada gambar arts berada di tengah (done)
 - Tambah GTAG
 - Buat statistik home dinamis
 - Tambahkan redirect untuk degamon-rose.vercel.app
+- Atasi tech debt yang ditandai TODO

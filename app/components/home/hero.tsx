@@ -70,8 +70,8 @@ export default function Hero() {
             </div>
           </div>
           <div className="scroll-cta-section flex justify-center px-[10px] pt-[20px] pb-[40px]">
-            <a
-              href="#choose-monster"
+            <Link
+              href="/#choose-monster"
               className="scroll-cta flex flex-col items-center gap-[8px] md:gap-[10px]">
               <span className="font-sans-paragraph font-semibold text-xs md:text-sm leading-4 md:leading-5 text-center text-white">
                 Gulir ke Bawah
@@ -81,7 +81,7 @@ export default function Hero() {
                 weight="light"
                 className="text-white shrink-0 w-[16px] md:w-[20px] h-[16px] md:h-[20px]"
               />
-            </a>
+            </Link>
           </div>
         </div>
       </div>
