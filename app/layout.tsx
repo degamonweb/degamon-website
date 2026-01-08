@@ -31,7 +31,7 @@ export default function RootLayout({
 
   return (
     <html lang="id">
-      <GoogleTagManager gtmId="G-048EZN7RTM" />
+      <GoogleTagManager gtmId="GTM-N3L6KNJN" />
       <body
         className={`root-layout ${fontVariables.join(
           " "
