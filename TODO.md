@@ -171,7 +171,7 @@ Blockers:
 - (done) Debug sesuai pada BUGS.md
 - Sesuaikan lagi warna action pada hypertext / button (Hover / Actived / Disabled) - All Page
 - Cek kebenaran DB
-- Tambah GTAG
+- (done) Tambah GTAG
 - Buat statistik home dinamis
 - Tambahkan redirect untuk degamon-rose.vercel.app
 - Atasi tech debt yang ditandai TODO

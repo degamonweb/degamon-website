@@ -19,19 +19,27 @@ export default function Footer() {
                 Jelajah
               </div>
               <div className="link-list font-sans-paragraph font-medium text-sm lg:text-base leading-5 lg:leading-6 text-neutral-500 flex flex-col gap-[4px]">
-                <Link href="#" className="">
+                <Link
+                  href="#"
+                  className="hover:text-red-500 hover:underline active:text-red-700 transition-all duration-300">
                   Tentang Degamon
                 </Link>
-                <Link href="#" className="">
+                <Link
+                  href="#"
+                  className="hover:text-red-500 hover:underline active:text-red-700 transition-all duration-300">
                   Saluran Degamon
                 </Link>
-                <Link href="#" className="">
+                <Link
+                  href="#"
+                  className="hover:text-red-500 hover:underline active:text-red-700 transition-all duration-300">
                   Tim Kami
                 </Link>
                 {/* <Link href="#" className="">
                   Berlangganan
                 </Link> */}
-                <Link href="#" className="">
+                <Link
+                  href="#"
+                  className="hover:text-red-500 hover:underline active:text-red-700 transition-all duration-300">
                   Donasi
                 </Link>
               </div>
@@ -41,7 +49,11 @@ export default function Footer() {
                 Fitur
               </div>
               <div className="link-list font-sans-paragraph font-medium text-sm lg:text-base leading-5 lg:leading-6 text-neutral-500 flex flex-col gap-[4px]">
-                <Link href="/degalog">Degalog</Link>
+                <Link
+                  href="/degalog"
+                  className="hover:text-red-500 hover:underline active:text-red-700 transition-all duration-300">
+                  Degalog
+                </Link>
                 {/* <Link href="#">Kuis</Link> */}
               </div>
             </div>
@@ -50,12 +62,36 @@ export default function Footer() {
                 Bantuan
               </div>
               <div className="link-list font-sans-paragraph font-medium text-sm lg:text-base leading-5 lg:leading-6 text-neutral-500 flex flex-col gap-[4px]">
-                <Link href="#">FAQ</Link>
-                <Link href="#">Hubungi Kami</Link>
-                <Link href="#">Panduan Pengguna</Link>
-                <Link href="#">Kuisioner</Link>
-                <Link href="#">Laporan Kesalahan Sistem</Link>
-                <Link href="#">Catatan Rilis</Link>
+                <Link
+                  href="#"
+                  className="hover:text-red-500 hover:underline active:text-red-700 transition-all duration-300">
+                  FAQ
+                </Link>
+                <Link
+                  href="#"
+                  className="hover:text-red-500 hover:underline active:text-red-700 transition-all duration-300">
+                  Hubungi Kami
+                </Link>
+                <Link
+                  href="#"
+                  className="hover:text-red-500 hover:underline active:text-red-700 transition-all duration-300">
+                  Panduan Pengguna
+                </Link>
+                <Link
+                  href="#"
+                  className="hover:text-red-500 hover:underline active:text-red-700 transition-all duration-300">
+                  Kuisioner
+                </Link>
+                <Link
+                  href="#"
+                  className="hover:text-red-500 hover:underline active:text-red-700 transition-all duration-300">
+                  Laporan Kesalahan Sistem
+                </Link>
+                <Link
+                  href="#"
+                  className="hover:text-red-500 hover:underline active:text-red-700 transition-all duration-300">
+                  Catatan Rilis
+                </Link>
               </div>
             </div>
           </div>
@@ -74,20 +110,32 @@ export default function Footer() {
             </div>
           </div>
           <div className="legal-section md:max-w-[268px] lg:max-w-none copyright-section font-sans-paragraph font-medium text-xs leading-4 text-neutral-500 flex items-center justify-center md:justify-end flex-wrap gap-[10px]">
-            <div className="">Syarat&nbsp;&amp;&nbsp;Ketentuan</div>
+            <div className="hover:text-neutral-800 transition-colors duration-300 cursor-pointer">
+              Syarat&nbsp;&amp;&nbsp;Ketentuan
+            </div>
             <div className="vertical-bar w-[1px] h-[11.5px] rounded-full bg-neutral-700"></div>
-            <div className="">Kebijakan&nbsp;Privasi</div>
+            <div className="hover:text-neutral-800 transition-colors duration-300 cursor-pointer">
+              Kebijakan&nbsp;Privasi
+            </div>
             <div className="vertical-bar w-[1px] h-[11.5px] rounded-full bg-neutral-700"></div>
-            <div className="">Lisensi&nbsp;Aset</div>
+            <div className="hover:text-neutral-800 transition-colors duration-300 cursor-pointer">
+              Lisensi&nbsp;Aset
+            </div>
             <div className="vertical-bar w-[1px] h-[11.5px] rounded-full bg-neutral-700"></div>
-            <div className="">Versi&nbsp;1.0.0</div>
+            <div className="hover:text-neutral-800 transition-colors duration-300 cursor-pointer">
+              Versi&nbsp;1.0.0
+            </div>
           </div>
         </div>
         <div className="on-top-btn-wrapper static md:absolute md:bottom-0 md:-translate-y-0.5 flex justify-center w-full mt-[15px] md:mt-0">
           <a
             href="#"
-            className="on-top-btn flex flex-col items-center cursor-pointer">
-            <CaretDoubleUpIcon width={14} height={14} className="text-black" />
+            className="on-top-btn flex flex-col items-center cursor-pointer active:scale-95 transition-all duration-300 group">
+            <CaretDoubleUpIcon
+              width={14}
+              height={14}
+              className="text-black transition-all duration-300 group-hover:-translate-y-1"
+            />
             <div className="hidden lg:block font-sans-paragraph font-medium text-xs leading-4 text-black">
               Tap Untuk Kembali
             </div>

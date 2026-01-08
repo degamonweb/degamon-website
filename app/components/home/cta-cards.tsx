@@ -12,7 +12,7 @@ export default function CTACards() {
             <a
               href="https://whatsapp.com/channel/0029Vb6A7hFH5JLvy6mJ5a3w"
               target="_blank"
-              className="cta-card-btn font-sans-paragraph font-semibold text-xs leading-4 text-black px-[16px] py-[8px] rounded-[4px] bg-white text-center">
+              className="cta-card-btn font-sans-paragraph font-semibold text-xs leading-4 text-black px-[16px] py-[8px] rounded-[4px] bg-white text-center hover:bg-neutral-100 active:scale-95 transition-all duration-300">
               Gabung Channel WhatsApp
             </a>
           </div>
@@ -22,7 +22,7 @@ export default function CTACards() {
             <div className="cta-card-text font-sans-paragraph font-semibold text-[18px] lg:text-[20px] leading-7 text-white text-center">
               Desain Degamon unikmu, biarkan dunia membelinya!
             </div>
-            <button className="cta-card-btn font-sans-paragraph font-semibold text-xs leading-4 text-black px-[16px] py-[8px] rounded-[4px] bg-white text-center">
+            <button className="cta-card-btn font-sans-paragraph font-semibold text-xs leading-4 text-black px-[16px] py-[8px] rounded-[4px] bg-white text-center hover:bg-neutral-100 active:scale-95 transition-all duration-300">
               Mulai Berkreasi
             </button>
           </div>
@@ -39,7 +39,7 @@ export default function CTACards() {
                 Degamon menyatukan seni dan kreator dalam satu platform
               </div>
             </div>
-            <button className="cta-card-btn font-sans-paragraph font-semibold text-xs leading-4 text-black px-[16px] py-[8px] rounded-[4px] bg-white text-center">
+            <button className="cta-card-btn font-sans-paragraph font-semibold text-xs leading-4 text-black px-[16px] py-[8px] rounded-[4px] bg-white text-center hover:bg-neutral-100 active:scale-95 transition-all duration-300">
               Mulai Kumpulkan
             </button>
           </div>

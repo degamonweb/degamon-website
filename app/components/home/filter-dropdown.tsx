@@ -107,7 +107,7 @@ export default function FilterDropdown({
       <button
         onClick={() => setIsOpen(!isOpen)}
         className={`btn flex items-center gap-[5px] md:gap-[10px] px-[10px] md:px-[20px] py-[10px] rounded-[8px] transition-colors duration-200 border border-transparent
-          bg-red-500 text-white cursor-pointer`}>
+          bg-red-500 text-white cursor-pointer hover:bg-red-600 active:scale-95`}>
         {icon}
         <span className="hidden md:inline font-sans-paragraph font-semibold">
           {/* {label} */}
@@ -264,12 +264,12 @@ export default function FilterDropdown({
           {/* Footer Tombol Aksi */}
           <div className="p-3 bg-white border-t border-neutral-100 flex gap-2">
             <button
-              className="flex-1 py-2 px-3 rounded-[6px] border border-red-200 text-red-400 text-xs font-bold hover:bg-red-50 transition-colors"
+              className="flex-1 py-2 px-3 rounded-[6px] border border-red-200 text-red-400 text-xs font-bold hover:bg-red-50 transition-colors active:scale-95"
               onClick={() => handleReset()}>
               Reset
             </button>
             <button
-              className="flex-1 py-2 px-3 rounded-[6px] bg-red-500 text-white text-xs font-bold hover:bg-red-600 shadow-md shadow-red-200 transition-colors"
+              className="flex-1 py-2 px-3 rounded-[6px] bg-red-500 text-white text-xs font-bold hover:bg-red-600 shadow-md shadow-red-200 transition-colors active:scale-95"
               onClick={() => handleConfirm()}>
               Konfirmasi
             </button>

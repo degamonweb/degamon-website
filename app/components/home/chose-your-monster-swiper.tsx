@@ -178,7 +178,7 @@ export default function ChoseYourMonsterSwiper(
       <div className="md:hidden view-more-wrapper flex justify-center">
         <Link
           href="/degalog"
-          className="view-more-btn px-[16px] md:px-[18px] py-[10px] rounded-[6px] bg-red-500 text-white font-sans-paragraph font-medium text-xs md:text-[14px] leading-4 md:leading-5">
+          className="view-more-btn px-[16px] md:px-[18px] py-[10px] rounded-[6px] bg-red-500 text-white font-sans-paragraph font-medium text-xs md:text-[14px] leading-4 md:leading-5 hover:bg-red-700 active:scale-95 transition-all duration-300">
           Lihat Selengkapnya
         </Link>
       </div>

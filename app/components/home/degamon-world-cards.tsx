@@ -129,7 +129,7 @@ export default function DegamonWorldCards() {
       <div className="md:hidden view-more-wrapper flex justify-center">
         <button
           onClick={handleSeeMore}
-          className="view-more-btn px-[16px] md:px-[18px] py-[10px] rounded-[6px] bg-blue-500 text-white font-sans-paragraph font-medium text-xs md:text-[14px] leading-4 md:leading-5">
+          className="view-more-btn px-[16px] md:px-[18px] py-[10px] rounded-[6px] bg-blue-500 text-white font-sans-paragraph font-medium text-xs md:text-[14px] leading-4 md:leading-5 hover:bg-blue-700 active:scale-95 transition-all duration-300">
           {isSeeAll ? "Lihat Lebih Sedikit" : "Lihat Selengkapnya"}
         </button>
       </div>

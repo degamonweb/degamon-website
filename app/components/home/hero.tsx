@@ -53,7 +53,7 @@ export default function Hero() {
             <div className="home-cta-section flex flex-col md:flex-row gap-[16px] md:gap-[40px]">
               <Link
                 href="#"
-                className="information-cta text-red-500 bg-red-50 flex items-center gap-[6px] md:gap-[7px] px-[30px] py-[10px] rounded-sm">
+                className="information-cta text-red-500 bg-red-50 flex items-center gap-[6px] md:gap-[7px] px-[30px] py-[10px] rounded-sm hover:bg-red-100 active:scale-95 transition-all duration-300">
                 <BellSimpleIcon className="shrink-0 w-[15px] md:w-[18px] lg:w-[20px] h-[15px] md:h-[18px] lg:h-[20px]" />
                 <span className="font-sans-paragraph font-medium text-xs md:text-sm lg:text-base leading-4 md:leading-5 lg:leading-6 text-center">
                   Dapatkan Info Resmi
@@ -61,7 +61,7 @@ export default function Hero() {
               </Link>
               <Link
                 href="/degalog"
-                className="degapedia-cta text-white bg-red-500 flex items-center gap-[7px] px-[30px] py-[10px] rounded-sm">
+                className="degapedia-cta text-white bg-red-500 flex items-center gap-[7px] px-[30px] py-[10px] rounded-sm transition-all duration-300 hover:bg-red-700 active:scale-95">
                 <BinocularsIcon className="shrink-0 w-[15px] md:w-[18px] lg:w-[20px] h-[15px] md:h-[18px] lg:h-[20px]" />
                 <span className="font-sans-paragraph font-medium text-xs md:text-sm lg:text-base leading-4 md:leading-5 lg:leading-6 text-center">
                   Lihat Semua Monster
@@ -72,14 +72,14 @@ export default function Hero() {
           <div className="scroll-cta-section flex justify-center px-[10px] pt-[20px] pb-[40px]">
             <Link
               href="/#choose-monster"
-              className="scroll-cta flex flex-col items-center gap-[8px] md:gap-[10px]">
+              className="scroll-cta flex flex-col items-center gap-[8px] md:gap-[10px] group active:scale-95 transition-all duration-300">
               <span className="font-sans-paragraph font-semibold text-xs md:text-sm leading-4 md:leading-5 text-center text-white">
                 Gulir ke Bawah
               </span>
               <CaretDoubleDownIcon
                 format="stroke"
                 weight="light"
-                className="text-white shrink-0 w-[16px] md:w-[20px] h-[16px] md:h-[20px]"
+                className="text-white shrink-0 w-[16px] md:w-[20px] h-[16px] md:h-[20px] transition-transform duration-300 group-hover:translate-y-1"
               />
             </Link>
           </div>

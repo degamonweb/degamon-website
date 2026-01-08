@@ -112,9 +112,9 @@ export default function ChoseYourMonster(props: ChoseYourMonsterProps) {
         </div>
         <Link
           href="/degalog"
-          className="hidden md:flex md:items-center md:gap-2 font-sans-paragraph text-sm font-semibold text-red-500 cursor-pointer hover:underline">
+          className="hidden md:flex md:items-center md:gap-2 font-sans-paragraph text-sm font-semibold text-red-500 cursor-pointer hover:underline active:text-red-700 transition-colors duration-300 group">
           <span>Lihat selengkapnya</span>
-          <ArrowRightIcon className="w-4 h-4" />
+          <ArrowRightIcon className="w-4 h-4 transition-all duration-300 group-hover:translate-x-1.5" />
         </Link>
       </div>
 
