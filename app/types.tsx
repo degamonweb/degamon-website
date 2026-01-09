@@ -65,3 +65,5 @@ export type MonsterWithDetails = Prisma.monstersGetPayload<{
     illustrator: true;
   };
 }>;
+
+export type MonsterRarity = "common" | "rare" | "limited";

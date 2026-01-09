@@ -13,7 +13,7 @@ import useWindowSize from "@/hooks/useWindowSize";
 import { monsterCards } from "@/app/lib/data";
 import HoloCard from "./holo-card";
 import NoMonsterFound from "./no-monster-found";
-import { MonsterWithDetails } from "@/app/types";
+import { MonsterRarity, MonsterWithDetails } from "@/app/types";
 import { hiddenMonsterNames } from "@/lib/degamonData";
 import { useEffect, useState } from "react";
 
@@ -22,9 +22,30 @@ export default function OverviewCardsSwiper({
 }: {
   monsters: MonsterWithDetails[];
 }) {
+  // Define gradients
+  const limitedGradient = `
+    linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(255, 0, 180, 0.4) 30%,
+        rgba(0, 255, 255, 0.4) 70%,
+        transparent 100%
+    )
+  `;
+
+  const rareGradient = `
+    linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(160, 160, 160, 0.5) 30%,
+        rgba(255, 255, 255, 0.6) 50%,
+        rgba(160, 160, 160, 0.5) 70%,
+        transparent 100%
+    )
+  `;
   // const { width } = useWindowSize();
   // const slidesPerView = width && width >= 768 ? 3 : 1;
-  const initialSlideIndex = 3;
+  const initialSlideIndex = 0;
   const [slideIndex, setSlideIndex] = useState(initialSlideIndex);
   const hiddenMonsters: MonsterWithDetails[] = [];
 
@@ -41,7 +62,7 @@ export default function OverviewCardsSwiper({
   });
 
   const sortedWithoutHiddenMonsters = withoutHiddenMonsters.toSorted((a, b) => {
-    return parseInt(b.number) - parseInt(a.number);
+    return parseInt(a.number) - parseInt(b.number);
   });
 
   const sortedMonsters: MonsterWithDetails[] = [
@@ -84,8 +105,9 @@ export default function OverviewCardsSwiper({
               <SwiperSlide
                 key={i}
                 className="flex items-center justify-center rounded-2xl">
-                <Image
+                <HoloCard
                   src={monster.cardImage ?? ""}
+                  rarity={monster.rarity as MonsterRarity}
                   width={300}
                   height={300}
                   alt={monster.name}
