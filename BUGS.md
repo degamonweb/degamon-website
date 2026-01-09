@@ -11,5 +11,6 @@
 - (done) Pencet gulir ke bawah -> pencet Lihat Selengkapnya -> back halaman direct url #choose monster & halaman tetap ndek DegaLog, haruse balik lek landing page. kyoke enek id #choose monster ndek DegaLog Page, ndek url e pas tak back teko halaman DegaLog ngene: https://degaverse.vercel.app/#choose-monster tapi tetep ndek halaman DegaLog, ngga balik ndek landing page
 
 - Holo card:
-
-1.
+  carousle iki sek perlu disesuaikan neh:
+  1. Sing iso di-hover konten / kartu tengah tok
+  2. Sing limited kan statuse sek rahasia, iku gaperlu di-hover ngenteni lek wis resmi ae..

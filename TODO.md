@@ -207,6 +207,13 @@ Ngga terlalu penting:
 
 - Card Hover Carousle https://youtube.com/shorts/Pk_GOSViwrg?si=UQkWET4u_S8aWwcF
 
+- semisal dikategorikan yaopo? mksde:
+  1. Common: Gaperlu efek holo full color
+  2. Rare: Dilapisi seakan2 warna silver / metalic (main warna silver), tpi pas dihover / digerakne gaperlu kyok nggilap2
+  3. Limited: Dilapisi Holo (Kyok sebelume) + dihover tetep nggilap
+
+\*Tujuane sedikit mengurangi beban kecepatan website
+
 # Selanjutnya
 
 - Integrasi google analytics

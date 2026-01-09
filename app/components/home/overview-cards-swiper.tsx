@@ -72,7 +72,7 @@ export default function OverviewCardsSwiper({
               <SwiperSlide
                 key={i}
                 className="flex items-center justify-center rounded-2xl">
-                <HoloCard
+                <Image
                   src={monster.cardImage ?? ""}
                   width={300}
                   height={300}
