@@ -88,7 +88,7 @@ export default function ChoseYourMonsterSwiper(
                   alt={monster.name}
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover rounded-[12px] transition-transform duration-500 group-hover:scale-125"
+                  className="object-cover rounded-[12px] transition-transform duration-500 group-hover:scale-110"
                 />
                 <div className="absolute top-[10px] left-[10px] right-[10px] flex justify-between items-start">
                   {/* {monster.label && (

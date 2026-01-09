@@ -214,6 +214,8 @@ Ngga terlalu penting:
 
 \*Tujuane sedikit mengurangi beban kecepatan website
 
+- (done) Rifky: oiyo zoom-in card monster e iku sedikut kurangono titik lek ngezoom
+
 # Selanjutnya
 
 - Integrasi google analytics

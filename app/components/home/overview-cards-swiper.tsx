@@ -1,6 +1,6 @@
 "use client";
 
-import { Swiper, SwiperSlide } from "swiper/react";
+import { Swiper, SwiperClass, SwiperRef, SwiperSlide } from "swiper/react";
 import { EffectCoverflow, Pagination } from "swiper/modules";
 
 import "swiper/css";
@@ -15,6 +15,7 @@ import HoloCard from "./holo-card";
 import NoMonsterFound from "./no-monster-found";
 import { MonsterWithDetails } from "@/app/types";
 import { hiddenMonsterNames } from "@/lib/degamonData";
+import { useEffect, useState } from "react";
 
 export default function OverviewCardsSwiper({
   monsters,
@@ -23,7 +24,13 @@ export default function OverviewCardsSwiper({
 }) {
   // const { width } = useWindowSize();
   // const slidesPerView = width && width >= 768 ? 3 : 1;
+  const initialSlideIndex = 3;
+  const [slideIndex, setSlideIndex] = useState(initialSlideIndex);
   const hiddenMonsters: MonsterWithDetails[] = [];
+
+  // useEffect(() => {
+  //   console.log("slideIndex", slideIndex);
+  // }, [slideIndex]);
 
   const withoutHiddenMonsters = monsters.filter((monster) => {
     if (!hiddenMonsterNames.includes(monster.name)) {
@@ -42,6 +49,10 @@ export default function OverviewCardsSwiper({
     ...sortedWithoutHiddenMonsters,
   ];
 
+  const handleSlideChange = (swiper: SwiperClass): void => {
+    setSlideIndex(swiper.activeIndex);
+  };
+
   return (
     <div className="w-full py-10 flex justify-center overflow-hidden">
       <div className="w-[250%] md:w-full">
@@ -51,7 +62,7 @@ export default function OverviewCardsSwiper({
             grabCursor={true}
             centeredSlides={true}
             slidesPerView={3}
-            initialSlide={3}
+            initialSlide={initialSlideIndex}
             spaceBetween={50}
             coverflowEffect={{
               rotate: 0,
@@ -66,6 +77,7 @@ export default function OverviewCardsSwiper({
               dynamicBullets: true,
               dynamicMainBullets: 1,
             }}
+            onSlideChange={handleSlideChange}
             modules={[EffectCoverflow, Pagination]}
             className="swiper_container overview-cards-swiper">
             {sortedMonsters.map((monster, i) => (

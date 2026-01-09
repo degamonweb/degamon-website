@@ -9,6 +9,7 @@ interface HoloCardProps {
   width?: number;
   height?: number;
   alt?: string;
+  disabledBehaviour?: boolean;
   className?: string;
 }
 
@@ -17,6 +18,7 @@ export default function HoloCard({
   width = 300,
   height = 420,
   alt = "",
+  disabledBehaviour = false,
   className,
 }: HoloCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
@@ -25,7 +27,7 @@ export default function HoloCard({
   const [bgPosition, setBgPosition] = useState({ x: 50, y: 50 });
 
   const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return;
+    if (!cardRef.current || disabledBehaviour) return;
 
     const rect = cardRef.current.getBoundingClientRect();
     const x = e.clientX - rect.left;
@@ -63,15 +65,13 @@ export default function HoloCard({
         perspective: "1000px",
       }}
       onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-    >
+      onMouseLeave={handleMouseLeave}>
       <div
-        className="relative w-full h-full rounded-[20px] overflow-hidden transition-all duration-100 ease-out shadow-xl"
+        className="relative w-full h-full overflow-hidden transition-all duration-100 ease-out shadow-xl"
         style={{
           transform: `rotateX(${rotate.x}deg) rotateY(${rotate.y}deg) scale3d(1.02, 1.02, 1.02)`,
           transformStyle: "preserve-3d",
-        }}
-      >
+        }}>
         <Image
           src={src}
           width={width}
@@ -119,14 +119,14 @@ export default function HoloCard({
             transition: "opacity 0.2s ease",
           }}
         />
-        
+
         {/* Sparkles/Texture (Optional subtle noise) */}
-        <div 
-             className="absolute inset-0 pointer-events-none opacity-30 mix-blend-soft-light"
-             style={{
-                backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
-                opacity: opacity * 0.4
-             }}
+        <div
+          className="absolute inset-0 pointer-events-none opacity-30 mix-blend-soft-light"
+          style={{
+            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
+            opacity: opacity * 0.4,
+          }}
         />
       </div>
     </div>
