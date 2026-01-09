@@ -11,6 +11,7 @@ import "swiper/css/navigation";
 import Image from "next/image";
 import useWindowSize from "@/hooks/useWindowSize";
 import { monsterCards } from "@/app/lib/data";
+import HoloCard from "./holo-card";
 import NoMonsterFound from "./no-monster-found";
 import { MonsterWithDetails } from "@/app/types";
 import { hiddenMonsterNames } from "@/lib/degamonData";
@@ -71,11 +72,11 @@ export default function OverviewCardsSwiper({
               <SwiperSlide
                 key={i}
                 className="flex items-center justify-center rounded-2xl">
-                <Image
+                <HoloCard
                   src={monster.cardImage ?? ""}
                   width={300}
                   height={300}
-                  alt=""
+                  alt={monster.name}
                   className="w-full h-auto"
                 />
               </SwiperSlide>

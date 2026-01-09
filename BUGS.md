@@ -9,3 +9,7 @@
   Solusi: setiap konfirmasi perubahan filter/sortir pada satu tombol, tombol lain harus dirender ulang dengan cara menambahkan key berisi opsi yang dipilih pada <FilterElement> sehingga setiap ada perubahan opsi, semua komponen akan memiliki nilai selected yang sama.
 
 - (done) Pencet gulir ke bawah -> pencet Lihat Selengkapnya -> back halaman direct url #choose monster & halaman tetap ndek DegaLog, haruse balik lek landing page. kyoke enek id #choose monster ndek DegaLog Page, ndek url e pas tak back teko halaman DegaLog ngene: https://degaverse.vercel.app/#choose-monster tapi tetep ndek halaman DegaLog, ngga balik ndek landing page
+
+- Holo card:
+
+1.

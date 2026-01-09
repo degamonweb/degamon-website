@@ -848,6 +848,11 @@
     transform: scale(calc(8 / 12)) !important;
   }
 
+  .swiper {
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
+  }
+
   @keyframes marquee {
     0% {
       transform: translateX(0%);
