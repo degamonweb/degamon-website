@@ -175,3 +175,38 @@ Blockers:
 - Buat statistik home dinamis
 - Tambahkan redirect untuk degamon-rose.vercel.app
 - Atasi tech debt yang ditandai TODO
+
+# 9 Januari 2025
+
+1. (done) Desain Kartu 3 limited di carousle - Landing Page
+2. (done) Tokens darknessElementLabel-bgColorSolid : #E9D9FD;
+3. (done) Card DegaLog hover zoom in gambar monster e, tapi tetap pertahankan hover card sebelumnya - DegaLog Section
+4. (done) Tombol "Konfirmasi" & "Reset" cursor pointer - DegaLog Section
+5. (done) Hover teks Footer warna putih tanpa underline
+6. (done) Hover teks Header warna merah sedikit gelap tanpa underline
+7. (done) Hover teks Navbar & Footer -> Font Weight naik +100 / +200
+8. (done) Tombol "Dapatkan Info Resmi" direct ke IG Degamon - Landing Page
+9. (done) Section Galeri & Kartu disembunyikan - Detailed Monster Page
+10. (done) Hyperlink "Saluran / Saluran Degamon" direct ke Channel Whatsapp
+11. (done) Hyperlink "Donasi" direct ke Saweria
+
+<note>
+trigger Hover e ndek div card e, uduk ndek img e.. dadi sekali Hover ngetrigger:
+
+1. Zoom In Img
+2. Ukuran div Card e gede kyok animasi sebelume
+
+</note>
+
+*Channel Whatsapp:
+https://whatsapp.com/channel/0029Vb6A7hFH5JLvy6mJ5a3w
+*Link Saweria:
+https://saweria.co/DegamonOfficial
+
+Ngga terlalu penting:
+
+- Card Hover Carousle https://youtube.com/shorts/Pk_GOSViwrg?si=UQkWET4u_S8aWwcF
+
+# Selanjutnya
+
+- Integrasi google analytics

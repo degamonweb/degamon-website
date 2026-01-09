@@ -59,13 +59,13 @@ export default function Cards({ query, currentPage, data }: CardsProps) {
               href={`/degalog/${monsterNumber}`}
               key={monsterNumber}
               className="monster-card bg-white rounded-[16px] shadow-card overflow-hidden flex flex-col group p-[20px] gap-[20px] w-full hover:scale-105 active:scale-95 transition-all duration-300">
-              <div className="monster-card-image relative bg-neutral-100 aspect-square w-full flex items-start justify-center">
+              <div className="monster-card-image relative bg-neutral-100 aspect-square w-full flex items-start justify-center rounded-[12px] overflow-hidden">
                 <Image
                   src={monster.artsImage ?? ""}
                   alt={monster.name}
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover rounded-[12px]"
+                  className="object-cover rounded-[12px] transition-transform duration-500 group-hover:scale-125"
                 />
                 <div className="absolute top-[10px] left-[10px] right-[10px] flex justify-between items-start">
                   {/* {monster.label && (

@@ -66,7 +66,7 @@
   --color-funnyElement-color: #f57c00;
   --color-funnyElementLabel-bgColorSolid: #fff3e0;
   --color-darknessElement-color: #4a148c;
-  --color-darknessElementLabel-bgColorSolid: #fff3e0;
+  --color-darknessElementLabel-bgColorSolid: #e9d9fd /* #fff3e0 */;
   --color-groundElement-color: #6d4c41;
   --color-groundElementLabel-bgColorSolid: #efebe9;
   --color-grassElement-color: #43a047;

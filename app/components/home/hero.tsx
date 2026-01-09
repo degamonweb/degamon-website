@@ -52,7 +52,8 @@ export default function Hero() {
             </div>
             <div className="home-cta-section flex flex-col md:flex-row gap-[16px] md:gap-[40px]">
               <Link
-                href="#"
+                href="https://www.instagram.com/degamonofficial.id"
+                target="_blank"
                 className="information-cta text-red-500 bg-red-50 flex items-center gap-[6px] md:gap-[7px] px-[30px] py-[10px] rounded-sm hover:bg-red-100 active:scale-95 transition-all duration-300">
                 <BellSimpleIcon className="shrink-0 w-[15px] md:w-[18px] lg:w-[20px] h-[15px] md:h-[18px] lg:h-[20px]" />
                 <span className="font-sans-paragraph font-medium text-xs md:text-sm lg:text-base leading-4 md:leading-5 lg:leading-6 text-center">

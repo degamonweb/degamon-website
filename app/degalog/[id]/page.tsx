@@ -66,7 +66,7 @@ export default async function Page({
       <Btns monster={monsterDetail} />
       <MonsterDetails monster={monsterDetail} />
       {/* <MonsterStats /> */}
-      <MonsterGalleryCard monster={monsterDetail} />
+      {/* <MonsterGalleryCard monster={monsterDetail} /> */}
       {/* <BestTeams /> */}
     </div>
   );

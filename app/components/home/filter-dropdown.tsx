@@ -196,12 +196,12 @@ export default function FilterDropdown({
             <div className="flex gap-3 mt-4 pt-2 border-t border-neutral-50">
               <button
                 onClick={handleReset}
-                className="flex-1 py-3 px-4 rounded-[8px] bg-red-50 text-red-500 text-sm font-bold border border-red-100 active:scale-95 transition-transform">
+                className="flex-1 py-3 px-4 rounded-[8px] bg-red-50 text-red-500 text-sm font-bold border border-red-100 active:scale-95 transition-transform cursor-pointer">
                 Reset
               </button>
               <button
                 onClick={handleConfirm}
-                className="flex-1 py-3 px-4 rounded-[8px] bg-red-500 text-white text-sm font-bold shadow-lg shadow-red-200 active:scale-95 transition-transform">
+                className="flex-1 py-3 px-4 rounded-[8px] bg-red-500 text-white text-sm font-bold shadow-lg shadow-red-200 active:scale-95 transition-transform cursor-pointer">
                 Konfirmasi
               </button>
             </div>
@@ -264,12 +264,12 @@ export default function FilterDropdown({
           {/* Footer Tombol Aksi */}
           <div className="p-3 bg-white border-t border-neutral-100 flex gap-2">
             <button
-              className="flex-1 py-2 px-3 rounded-[6px] border border-red-200 text-red-400 text-xs font-bold hover:bg-red-50 transition-colors active:scale-95"
+              className="flex-1 py-2 px-3 rounded-[6px] border border-red-200 text-red-400 text-xs font-bold hover:bg-red-50 transition-colors active:scale-95 cursor-pointer"
               onClick={() => handleReset()}>
               Reset
             </button>
             <button
-              className="flex-1 py-2 px-3 rounded-[6px] bg-red-500 text-white text-xs font-bold hover:bg-red-600 shadow-md shadow-red-200 transition-colors active:scale-95"
+              className="flex-1 py-2 px-3 rounded-[6px] bg-red-500 text-white text-xs font-bold hover:bg-red-600 shadow-md shadow-red-200 transition-colors active:scale-95 cursor-pointer"
               onClick={() => handleConfirm()}>
               Konfirmasi
             </button>

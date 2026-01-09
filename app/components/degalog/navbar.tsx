@@ -29,16 +29,23 @@ export default function Navbar() {
       </div>
       <div className=" right-side flex items-center gap-[100px]">
         <div className="nav-links hidden lg:flex gap-[30px] font-sans-paragraph font-normal text-sm leading-5 text-red-500">
-          <Link href="/" className="nav-link hover:underline active:text-red-700 transition-all duration-300">
+          <Link
+            href="/"
+            className="nav-link hover:text-red-600 hover:font-semibold active:text-red-700 transition-all duration-300">
             Beranda
           </Link>
-          <Link href="/degalog" className="nav-link hover:underline active:text-red-700 transition-all duration-300">
+          <Link
+            href="/degalog"
+            className="nav-link hover:text-red-600 hover:font-semibold active:text-red-700 transition-all duration-300">
             DegaLog
           </Link>
-          {/* <Link href="#" className="nav-link hover:underline active:text-red-700 transition-all duration-300">
+          {/* <Link href="#" className="nav-link hover:text-red-600 hover:font-semibold active:text-red-700 transition-all duration-300">
             Berita
           </Link> */}
-          <Link href="#" className="nav-link hover:underline active:text-red-700 transition-all duration-300">
+          <Link
+            href="https://whatsapp.com/channel/0029Vb6A7hFH5JLvy6mJ5a3w"
+            target="_blank"
+            className="nav-link hover:text-red-600 hover:font-semibold active:text-red-700 transition-all duration-300">
             Saluran
           </Link>
         </div>

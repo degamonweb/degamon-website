@@ -21,25 +21,27 @@ export default function Footer() {
               <div className="link-list font-sans-paragraph font-medium text-sm lg:text-base leading-5 lg:leading-6 text-neutral-500 flex flex-col gap-[4px]">
                 <Link
                   href="#"
-                  className="hover:text-red-500 hover:underline active:text-red-700 transition-all duration-300">
+                  className="hover:text-white hover:font-medium active:text-red-700 transition-all duration-300">
                   Tentang Degamon
                 </Link>
                 <Link
-                  href="#"
-                  className="hover:text-red-500 hover:underline active:text-red-700 transition-all duration-300">
+                  href="https://whatsapp.com/channel/0029Vb6A7hFH5JLvy6mJ5a3w"
+                  target="_blank"
+                  className="hover:text-white hover:font-medium active:text-red-700 transition-all duration-300">
                   Saluran Degamon
                 </Link>
                 <Link
                   href="#"
-                  className="hover:text-red-500 hover:underline active:text-red-700 transition-all duration-300">
+                  className="hover:text-white hover:font-medium active:text-red-700 transition-all duration-300">
                   Tim Kami
                 </Link>
                 {/* <Link href="#" className="">
                   Berlangganan
                 </Link> */}
                 <Link
-                  href="#"
-                  className="hover:text-red-500 hover:underline active:text-red-700 transition-all duration-300">
+                  href="https://saweria.co/DegamonOfficial"
+                  target="_blank"
+                  className="hover:text-white hover:font-medium active:text-red-700 transition-all duration-300">
                   Donasi
                 </Link>
               </div>
@@ -51,7 +53,7 @@ export default function Footer() {
               <div className="link-list font-sans-paragraph font-medium text-sm lg:text-base leading-5 lg:leading-6 text-neutral-500 flex flex-col gap-[4px]">
                 <Link
                   href="/degalog"
-                  className="hover:text-red-500 hover:underline active:text-red-700 transition-all duration-300">
+                  className="hover:text-white hover:font-medium active:text-red-700 transition-all duration-300">
                   Degalog
                 </Link>
                 {/* <Link href="#">Kuis</Link> */}
@@ -64,32 +66,32 @@ export default function Footer() {
               <div className="link-list font-sans-paragraph font-medium text-sm lg:text-base leading-5 lg:leading-6 text-neutral-500 flex flex-col gap-[4px]">
                 <Link
                   href="#"
-                  className="hover:text-red-500 hover:underline active:text-red-700 transition-all duration-300">
+                  className="hover:text-white hover:font-medium active:text-red-700 transition-all duration-300">
                   FAQ
                 </Link>
                 <Link
                   href="#"
-                  className="hover:text-red-500 hover:underline active:text-red-700 transition-all duration-300">
+                  className="hover:text-white hover:font-medium active:text-red-700 transition-all duration-300">
                   Hubungi Kami
                 </Link>
                 <Link
                   href="#"
-                  className="hover:text-red-500 hover:underline active:text-red-700 transition-all duration-300">
+                  className="hover:text-white hover:font-medium active:text-red-700 transition-all duration-300">
                   Panduan Pengguna
                 </Link>
                 <Link
                   href="#"
-                  className="hover:text-red-500 hover:underline active:text-red-700 transition-all duration-300">
+                  className="hover:text-white hover:font-medium active:text-red-700 transition-all duration-300">
                   Kuisioner
                 </Link>
                 <Link
                   href="#"
-                  className="hover:text-red-500 hover:underline active:text-red-700 transition-all duration-300">
+                  className="hover:text-white hover:font-medium active:text-red-700 transition-all duration-300">
                   Laporan Kesalahan Sistem
                 </Link>
                 <Link
                   href="#"
-                  className="hover:text-red-500 hover:underline active:text-red-700 transition-all duration-300">
+                  className="hover:text-white hover:font-medium active:text-red-700 transition-all duration-300">
                   Catatan Rilis
                 </Link>
               </div>
@@ -110,19 +112,19 @@ export default function Footer() {
             </div>
           </div>
           <div className="legal-section md:max-w-[268px] lg:max-w-none copyright-section font-sans-paragraph font-medium text-xs leading-4 text-neutral-500 flex items-center justify-center md:justify-end flex-wrap gap-[10px]">
-            <div className="hover:text-neutral-800 transition-colors duration-300 cursor-pointer">
+            <div className="hover:text-white hover:font-medium transition-colors duration-300 cursor-pointer">
               Syarat&nbsp;&amp;&nbsp;Ketentuan
             </div>
             <div className="vertical-bar w-[1px] h-[11.5px] rounded-full bg-neutral-700"></div>
-            <div className="hover:text-neutral-800 transition-colors duration-300 cursor-pointer">
+            <div className="hover:text-white hover:font-medium transition-colors duration-300 cursor-pointer">
               Kebijakan&nbsp;Privasi
             </div>
             <div className="vertical-bar w-[1px] h-[11.5px] rounded-full bg-neutral-700"></div>
-            <div className="hover:text-neutral-800 transition-colors duration-300 cursor-pointer">
+            <div className="hover:text-white hover:font-medium transition-colors duration-300 cursor-pointer">
               Lisensi&nbsp;Aset
             </div>
             <div className="vertical-bar w-[1px] h-[11.5px] rounded-full bg-neutral-700"></div>
-            <div className="hover:text-neutral-800 transition-colors duration-300 cursor-pointer">
+            <div className="hover:text-white hover:font-medium transition-colors duration-300 cursor-pointer">
               Versi&nbsp;1.0.0
             </div>
           </div>
