@@ -5,6 +5,13 @@
 
 ---
 
+## Definisi
+
+Event spec adalah definisi formal dan stabil tentang perilaku user apa yang dicatat, bagaimana bentuk datanya, dan untuk keputusan apa data itu digunakan.
+Bukan sekadar tracking, tapi fondasi sistem pengambilan keputusan produk.
+
+---
+
 ## Prinsip Umum
 
 - Sedikit event, insight tinggi
@@ -63,6 +70,8 @@
 - `has_result`: `true` | `false`
 
 ---
+
+## Home dan Degalog Page
 
 ### `apply_filter`
 
@@ -185,7 +194,7 @@
 
 ---
 
-## Conversion Events (Ditandai di GA Dashboard)
+## Conversion Events (Ditandai di GA Dashboard) (Belum Ada)
 
 - `register_account`
 - `submit_monster`
