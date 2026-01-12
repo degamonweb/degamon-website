@@ -1,6 +1,12 @@
 import DegalogMain from "../components/degalog/degalog-main";
 import prisma from "@/lib/prisma";
 import { MonsterWithDetails } from "../types";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "DegaLog - Degamon",
+  description: "Halaman DegaLog Degamon",
+};
 
 export default async function Degalog(props: {
   searchParams?: Promise<{

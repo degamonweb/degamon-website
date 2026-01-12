@@ -12,6 +12,12 @@ import { degamonData, hiddenMonsterNames } from "@/lib/degamonData";
 import prisma from "@/lib/prisma";
 import { MonsterWithDetails } from "@/app/types";
 import { notFound } from "next/navigation";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Detail Monster - Degamon",
+  description: "Halaman Detail Monster Degamon",
+};
 
 export default async function Page({
   params,

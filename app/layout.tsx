@@ -8,7 +8,7 @@ import {
   openSans,
   merriweather,
 } from "./fonts";
-import { GoogleTagManager } from "@next/third-parties/google";
+import { GoogleAnalytics } from "@next/third-parties/google";
 
 export const metadata: Metadata = {
   title: "Degamon",
@@ -31,7 +31,7 @@ export default function RootLayout({
 
   return (
     <html lang="id">
-      <GoogleTagManager gtmId="GTM-N3L6KNJN" />
+      {/* <GoogleTagManager gtmId="GTM-N3L6KNJN" /> */}
       <body
         className={`root-layout ${fontVariables.join(
           " "
@@ -39,6 +39,8 @@ export default function RootLayout({
         cz-shortcut-listen="true">
         {children}
       </body>
+      {/* <GoogleAnalytics gaId="G-FE4PQJ9GGF" /> */}
+      <GoogleAnalytics gaId="G-PF27PCPEYS" />
     </html>
   );
 }

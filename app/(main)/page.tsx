@@ -10,6 +10,12 @@ import News from "../components/home/news";
 import CTACards from "../components/home/cta-cards";
 import prisma from "@/lib/prisma";
 import { MonsterWithDetails } from "../types";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Beranda - Degamon",
+  description: "Halaman beranda Degamon",
+};
 
 export default async function Home() {
   const monsters = await prisma.monsters.findMany({
