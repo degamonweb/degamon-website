@@ -11,10 +11,13 @@ import {
   reverseElementsDictionary,
   reverseTranslateElementName,
 } from "@/lib/elementUtils";
+import { MonsterFilterType } from "@/app/types";
+import { sendApplyFilterEvent } from "@/lib/ga";
 
 // --- TIPE PROPS KOMPONEN DROPDOWN ---
 interface FilterDropdownProps {
   label: string;
+  filterType: MonsterFilterType;
   icon: React.ReactNode;
   options: string[];
   elements?: Element[];
@@ -29,6 +32,7 @@ interface FilterDropdownProps {
 // FIXME: Struktur kode buruk
 export default function FilterDropdown({
   label,
+  filterType,
   icon,
   options,
   elements,
@@ -83,6 +87,11 @@ export default function FilterDropdown({
   const handleConfirm = () => {
     onChange(tempSelected);
     setIsOpen(false);
+    sendApplyFilterEvent({
+      page: "degalog",
+      filter_type: filterType,
+      filter_value: tempSelected.join(","),
+    });
   };
 
   // Logic Reset

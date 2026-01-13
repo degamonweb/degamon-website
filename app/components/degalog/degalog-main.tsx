@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Cards from "./cards";
 import Pagination from "./pagination";
 import Search, { SORT_OPTIONS } from "./search";
@@ -11,6 +11,7 @@ import NoMonsterFound from "../home/no-monster-found";
 import { elements as Element } from "@/generated/prisma/client";
 import LoadingSpinner from "../loading-spinner";
 import { hiddenMonsterNames } from "@/lib/degamonData";
+import { sendSearchMonsterEvent } from "@/lib/ga";
 
 export default function DegalogMain({
   monsters,
@@ -78,6 +79,16 @@ export default function DegalogMain({
 
     return searchMatch && elementMatch && weaknessMatch;
   });
+
+  useEffect(() => {
+    if (searchTerm.length > 0) {
+      sendSearchMonsterEvent({
+        keyword: searchTerm,
+        keyword_length: searchTerm.length,
+        has_result: filteredDegamonData.length > 0,
+      });
+    }
+  }, [searchTerm]);
 
   const searchProps = {
     elements,

@@ -9,6 +9,7 @@ import { Degamon, MonsterWithDetails } from "@/app/types";
 import { degamonData } from "@/lib/degamonData";
 import { formatMonsterNumber } from "@/lib/utils";
 import { MonsterElement, MonsterWeaknessElement } from "../monster-element";
+import { sendSelectMonsterEvent } from "@/lib/ga";
 
 // Data monster tiruan untuk demonstrasi
 // const monsters = [
@@ -49,6 +50,14 @@ export default function Cards({ query, currentPage, data }: CardsProps) {
 
   // const formatMonsterNumber = (num: number) => String(num).padStart(4, "0");
 
+  const handleCardClick = (monster: MonsterWithDetails) => {
+    sendSelectMonsterEvent({
+      monster_number: monster.number,
+      monster_name: monster.name,
+      source: "degalog",
+    });
+  };
+
   return (
     <div className="w-full flex flex-col gap-[30px]">
       <div className="monster-cards grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-[24px]">
@@ -58,7 +67,8 @@ export default function Cards({ query, currentPage, data }: CardsProps) {
             <Link
               href={`/degalog/${monsterNumber}`}
               key={monsterNumber}
-              className="monster-card bg-white rounded-[16px] shadow-card overflow-hidden flex flex-col group p-[20px] gap-[20px] w-full hover:scale-105 active:scale-95 transition-all duration-300">
+              className="monster-card bg-white rounded-[16px] shadow-card overflow-hidden flex flex-col group p-[20px] gap-[20px] w-full hover:scale-105 active:scale-95 transition-all duration-300"
+              onClick={() => handleCardClick(monster)}>
               <div className="monster-card-image relative bg-neutral-100 aspect-square w-full flex items-start justify-center rounded-[12px] overflow-hidden">
                 <Image
                   src={monster.artsImage ?? ""}

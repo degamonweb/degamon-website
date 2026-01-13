@@ -17,6 +17,7 @@ import { formatMonsterNumber } from "@/lib/utils";
 import { MonsterWithDetails } from "@/app/types";
 import { hiddenMonsterNames } from "@/lib/degamonData";
 import { MonsterElement, MonsterWeaknessElement } from "../monster-element";
+import { sendSelectMonsterEvent } from "@/lib/ga";
 
 // Data monster tiruan untuk demonstrasi
 const monsters = [
@@ -64,6 +65,14 @@ export default function ChoseYourMonsterSwiper(
     }
   };
 
+  const handleCardClick = (monster: MonsterWithDetails) => {
+    sendSelectMonsterEvent({
+      monster_number: monster.number,
+      monster_name: monster.name,
+      source: "home",
+    });
+  };
+
   useEffect(() => {
     updateSlidesPerView();
     window.addEventListener("resize", updateSlidesPerView);
@@ -82,7 +91,9 @@ export default function ChoseYourMonsterSwiper(
               href={`/degalog/${monster.number}`}
               key={monster.number}
               className="monster-card bg-white rounded-[16px] shadow-card overflow-hidden flex flex-col group p-[20px] gap-[20px] w-full hover:scale-105 transition-transform">
-              <div className="monster-card-image relative bg-neutral-100 aspect-square w-full flex items-start justify-center rounded-[12px] overflow-hidden">
+              <div
+                className="monster-card-image relative bg-neutral-100 aspect-square w-full flex items-start justify-center rounded-[12px] overflow-hidden"
+                onClick={() => handleCardClick(monster)}>
                 <Image
                   src={monster.artsImage ?? ""}
                   alt={monster.name}

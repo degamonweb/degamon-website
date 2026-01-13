@@ -67,10 +67,18 @@ export type MonsterWithDetails = Prisma.monstersGetPayload<{
 }>;
 
 export type MonsterRarity = "common" | "rare" | "limited";
-
 export type ViewHomeSection =
   | "hero"
   | "overview"
   | "monster_list"
   | "degamon_world"
   | "cta";
+export type MonsterFilterType = "element" | "weakness" | "sort";
+export type PageName = "home" | "degalog" | "detail";
+export type CTAButtonType =
+  | "get_info"
+  | "explore_monster"
+  | "join_whatsapp"
+  | "start_create"
+  | "start_collect";
+export type EngangeMonsterActionName = "like" | "bookmark" | "share";

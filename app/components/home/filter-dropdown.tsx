@@ -11,10 +11,13 @@ import {
   reverseElementsDictionary,
   reverseTranslateElementName,
 } from "@/lib/elementUtils";
+import { sendApplyFilterEvent } from "@/lib/ga";
+import { MonsterFilterType } from "@/app/types";
 
 // --- TIPE PROPS KOMPONEN DROPDOWN ---
 interface FilterDropdownProps {
   label: string;
+  filterType: MonsterFilterType;
   icon: React.ReactNode;
   options: string[];
   elements?: Element[];
@@ -28,6 +31,7 @@ interface FilterDropdownProps {
 // --- KOMPONEN DROPDOWN (Reusable) ---
 export default function FilterDropdown({
   label,
+  filterType,
   icon,
   options,
   elements,
@@ -80,6 +84,13 @@ export default function FilterDropdown({
   const handleConfirm = () => {
     onChange(tempSelected);
     setIsOpen(false);
+
+    // Google Analytics
+    sendApplyFilterEvent({
+      page: "home",
+      filter_type: filterType,
+      filter_value: tempSelected.join(","),
+    });
   };
 
   // Logic Reset

@@ -18,6 +18,7 @@ import {
   reverseTranslateElementName,
   translateElementName,
 } from "@/lib/elementUtils";
+import { sendSearchMonsterEvent } from "@/lib/ga";
 
 // --- DATA STATIS ---
 const ELEMENT_NAMES = [
@@ -137,6 +138,7 @@ export default function Search(props: SearchProps) {
               <FilterDropdown
                 key={`degalog-filter-element-pc-${props.filterElements.join()}`}
                 label="Elemen"
+                filterType="element"
                 options={indoElementNames}
                 elements={props.elements}
                 icon={
@@ -169,6 +171,7 @@ export default function Search(props: SearchProps) {
               <FilterDropdown
                 key={`degalog-filter-weakness-pc-${props.filterWeakness.join()}`}
                 label="Kelemahan"
+                filterType="weakness"
                 options={indoElementNames}
                 elements={props.elements}
                 icon={
@@ -186,6 +189,7 @@ export default function Search(props: SearchProps) {
               <FilterDropdown
                 key={`degalog-sort-pc-${props.sortBy.join()}`}
                 label="Urutkan Berdasarkan"
+                filterType="sort"
                 options={SORT_OPTIONS}
                 align="right"
                 isSort={true}
@@ -203,6 +207,7 @@ export default function Search(props: SearchProps) {
         <FilterDropdown
           key={`degalog-sort-mobile-${props.sortBy.join()}`}
           label="Urutkan Berdasarkan"
+          filterType="sort"
           options={SORT_OPTIONS}
           align="right"
           isSort={true}
@@ -222,6 +227,7 @@ export default function Search(props: SearchProps) {
           <FilterDropdown
             key={`degalog-filter-element-mobile-${props.filterElements.join()}`}
             label="Elemen"
+            filterType="element"
             options={indoElementNames}
             elements={props.elements}
             icon={
@@ -254,6 +260,7 @@ export default function Search(props: SearchProps) {
           <FilterDropdown
             key={`degalog-filter-weakness-mobile-${props.filterWeakness.join()}`}
             label="Kelemahan"
+            filterType="weakness"
             options={indoElementNames}
             elements={props.elements}
             icon={
@@ -270,6 +277,7 @@ export default function Search(props: SearchProps) {
           <FilterDropdown
             key={`degalog-sort-tablet-${props.sortBy.join()}`}
             label="Urutkan Berdasarkan"
+            filterType="sort"
             options={SORT_OPTIONS}
             align="right"
             isSort={true}

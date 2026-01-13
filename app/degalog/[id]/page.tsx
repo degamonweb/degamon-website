@@ -1,18 +1,8 @@
-import BestTeams from "@/app/components/degalog/monster/best-teams";
-import Breadcrumb from "@/app/components/degalog/monster/breadcrumb";
-import Btns from "@/app/components/degalog/monster/btns";
-import BtnsRightFixed from "@/app/components/degalog/monster/btns-right-fixed";
-import MonsterBgAbsolute from "@/app/components/degalog/monster/monster-bg-absolute";
-import MonsterDetails from "@/app/components/degalog/monster/monster-details";
-import MonsterGalleryCard from "@/app/components/degalog/monster/monster-gallery-card";
-import MonsterProfile from "@/app/components/degalog/monster/monster-profile";
-import MonsterStats from "@/app/components/degalog/monster/monster-stats";
-import { Degamon } from "@/app/types";
-import { degamonData, hiddenMonsterNames } from "@/lib/degamonData";
+import { hiddenMonsterNames } from "@/lib/degamonData";
 import prisma from "@/lib/prisma";
-import { MonsterWithDetails } from "@/app/types";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
+import MonsterMain from "@/app/components/degalog/monster/monster-main";
 
 export const metadata: Metadata = {
   title: "Detail Monster - Degamon",
@@ -62,18 +52,5 @@ export default async function Page({
     tags.push(monsterDetail.additionalElement.indonesian_name);
   }
 
-  return (
-    <div className="detail-main-container relative mt-[20px] md:mt-[50px]">
-      <MonsterBgAbsolute monster={monsterDetail} />
-      {/* <BtnsRightFixed monster={monsterDetail} /> */}
-      {/* FIXME: Kode di dalam komponen-komponen sulit dibaca */}
-      <Breadcrumb monster={monsterDetail} />
-      <MonsterProfile tags={tags} monster={monsterDetail} />
-      <Btns monster={monsterDetail} />
-      <MonsterDetails monster={monsterDetail} />
-      {/* <MonsterStats /> */}
-      {/* <MonsterGalleryCard monster={monsterDetail} /> */}
-      {/* <BestTeams /> */}
-    </div>
-  );
+  return <MonsterMain monster={monsterDetail} tags={tags} />;
 }

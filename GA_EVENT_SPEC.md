@@ -56,7 +56,7 @@ Bukan sekadar tracking, tapi fondasi sistem pengambilan keputusan produk.
 
 ## Degalog (Monster Explorer)
 
-### `search_monster`
+### `search_monster` (Sudah Diimplementasikan)
 
 **Tujuan:** Validasi search intent & UX
 
@@ -74,7 +74,7 @@ Bukan sekadar tracking, tapi fondasi sistem pengambilan keputusan produk.
 
 ## Home dan Degalog Page
 
-### `apply_filter`
+### `apply_filter` (Sudah Diimplementasikan)
 
 **Tujuan:** Mengetahui preferensi monster user
 
@@ -90,7 +90,7 @@ Bukan sekadar tracking, tapi fondasi sistem pengambilan keputusan produk.
 
 ---
 
-### `select_monster`
+### `select_monster` (Sudah Diimplementasikan)
 
 **Tujuan:** Menentukan monster/IP yang menarik perhatian user (**CORE IP EVENT**)
 
@@ -100,7 +100,7 @@ Bukan sekadar tracking, tapi fondasi sistem pengambilan keputusan produk.
 
 **Parameters:**
 
-- `monster_id`: string
+- `monster_number`: string
 - `monster_name`: string
 - `source`: `home` | `degalog`
 
@@ -108,7 +108,7 @@ Bukan sekadar tracking, tapi fondasi sistem pengambilan keputusan produk.
 
 ## Monster Detail Page
 
-### `view_monster_detail`
+### `view_monster_detail` (Sudah Diimplementasikan)
 
 **Tujuan:** Mengukur engagement utama terhadap IP Degamon (**WAJIB**)
 
@@ -118,7 +118,7 @@ Bukan sekadar tracking, tapi fondasi sistem pengambilan keputusan produk.
 
 **Parameters:**
 
-- `monster_id`: string
+- `monster_number`: string
 - `monster_name`: string
 
 ---
@@ -134,7 +134,7 @@ Bukan sekadar tracking, tapi fondasi sistem pengambilan keputusan produk.
 **Parameters:**
 
 - `action`: `like` | `bookmark` | `share`
-- `monster_id`: string
+- `monster_number`: string
 
 ---
 
@@ -164,7 +164,7 @@ Bukan sekadar tracking, tapi fondasi sistem pengambilan keputusan produk.
 
 **Parameters:**
 
-- `monster_id`: string
+- `monster_number`: string
 - `monster_name`: string
 
 ---

@@ -125,6 +125,7 @@ export default function ChoseYourMonster(props: ChoseYourMonsterProps) {
           <FilterDropdown
             key={`home-filter-element-${props.filterElements.join()}`}
             label="Elemen"
+            filterType="element"
             options={indoElementNames}
             elements={props.elements}
             icon={
@@ -149,6 +150,7 @@ export default function ChoseYourMonster(props: ChoseYourMonsterProps) {
           <FilterDropdown
             key={`home-filter-weakness-${props.filterWeakness.join()}`}
             label="Kelemahan"
+            filterType="weakness"
             options={indoElementNames}
             elements={props.elements}
             icon={
@@ -164,6 +166,7 @@ export default function ChoseYourMonster(props: ChoseYourMonsterProps) {
           <FilterDropdown
             key={`home-sort-${props.sortBy.join()}`}
             label="Urutkan Berdasarkan"
+            filterType="sort"
             options={SORT_OPTIONS}
             align="right"
             isSort={true}
