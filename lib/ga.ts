@@ -11,10 +11,11 @@ type SendClickCTAEventParams = {
 };
 
 type SendViewHomeSectionEventParams = {
-  section: "hero" | "monster_list" | "cta";
+  section: "hero" | "overview" | "monster_list" | "degamon_world" | "cta";
 };
 
 type SendSearchMonsterEventParams = {
+  keyword: string;
   keyword_length: number;
   has_result: boolean;
 };

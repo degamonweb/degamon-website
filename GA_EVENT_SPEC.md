@@ -50,7 +50,7 @@ Bukan sekadar tracking, tapi fondasi sistem pengambilan keputusan produk.
 
 **Parameters:**
 
-- `section`: `hero` | `monster_list` | `cta`
+- `section`: `hero` | `overview` | `monster_list` | `degamon_world` | `cta`
 
 ---
 
@@ -66,6 +66,7 @@ Bukan sekadar tracking, tapi fondasi sistem pengambilan keputusan produk.
 
 **Parameters:**
 
+- `keyword`: string
 - `keyword_length`: number
 - `has_result`: `true` | `false`
 
