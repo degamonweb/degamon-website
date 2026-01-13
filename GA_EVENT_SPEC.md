@@ -23,7 +23,7 @@ Bukan sekadar tracking, tapi fondasi sistem pengambilan keputusan produk.
 
 ## Global Event (Semua Halaman)
 
-### `click_cta`
+### `click_cta` (Sudah Diimplementasikan)
 
 **Tujuan:** Mengukur arah minat user
 
@@ -40,7 +40,7 @@ Bukan sekadar tracking, tapi fondasi sistem pengambilan keputusan produk.
 
 ## Home Page
 
-### `view_home_section`
+### `view_home_section` (Sudah Diimplementasikan)
 
 **Tujuan:** Mengetahui bagian homepage yang benar-benar dilihat user
 

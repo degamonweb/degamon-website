@@ -1,3 +1,4 @@
+import { ViewHomeSection } from "@/app/types";
 import { sendGAEvent } from "@next/third-parties/google";
 
 type SendClickCTAEventParams = {
@@ -11,7 +12,7 @@ type SendClickCTAEventParams = {
 };
 
 type SendViewHomeSectionEventParams = {
-  section: "hero" | "overview" | "monster_list" | "degamon_world" | "cta";
+  section: ViewHomeSection;
 };
 
 type SendSearchMonsterEventParams = {

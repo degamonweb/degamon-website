@@ -67,3 +67,10 @@ export type MonsterWithDetails = Prisma.monstersGetPayload<{
 }>;
 
 export type MonsterRarity = "common" | "rare" | "limited";
+
+export type ViewHomeSection =
+  | "hero"
+  | "overview"
+  | "monster_list"
+  | "degamon_world"
+  | "cta";

@@ -4,11 +4,15 @@ import { Suspense } from "react";
 import AsyncWorldsElements from "./async-worlds-elements";
 import WorldsElementsSkeleton from "./worlds-elements-skeleton";
 import { MonsterWithDetails } from "@/app/types";
+import WorldsElements from "./worlds-elements";
+import { elements as Element } from "@/generated/prisma/client";
 
-export default async function Overview({
+export default function Overview({
   monsters,
+  elements,
 }: {
   monsters: MonsterWithDetails[];
+  elements: Element[];
 }) {
   return (
     <section id="overview" className="overview-section px-[20px] md:px-[40px]">
@@ -62,9 +66,10 @@ export default async function Overview({
                 </div>
               </div>
             </div>
-            <Suspense fallback={<WorldsElementsSkeleton />}>
+            {/* <Suspense fallback={<WorldsElementsSkeleton />}>
               <AsyncWorldsElements />
-            </Suspense>
+            </Suspense> */}
+            <WorldsElements elements={elements} />
           </div>
         </div>
       </div>

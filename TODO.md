@@ -216,7 +216,7 @@ Ngga terlalu penting:
 
 - (done) Rifky: oiyo zoom-in card monster e iku sedikut kurangono titik lek ngezoom
 
-# 12 Januari 2025
+# 12, 13 Januari 2025
 
 - Integrasi google analytics
--
+- Cari penyebab FPS drop pada halaman home

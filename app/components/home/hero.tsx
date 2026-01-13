@@ -1,4 +1,3 @@
-import { sendGAEvent } from "@next/third-parties/google";
 import HomeNavbar from "./home-navbar";
 import {
   BellSimpleIcon,

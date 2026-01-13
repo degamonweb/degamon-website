@@ -11,6 +11,7 @@ import CTACards from "../components/home/cta-cards";
 import prisma from "@/lib/prisma";
 import { MonsterWithDetails } from "../types";
 import { Metadata } from "next";
+import HomeMain from "../components/home/home-main";
 
 export const metadata: Metadata = {
   title: "Beranda - Degamon",
@@ -31,18 +32,5 @@ export default async function Home() {
   // console.log("monsters", monsters);
   const elements = await prisma.elements.findMany();
 
-  return (
-    <div className="home-main-container">
-      <Hero />
-      <Overview monsters={monsters} />
-      <ChoseMonster monsters={monsters} elements={elements} />
-      {/* <PopularDegamon /> */}
-      {/* <PopularIllustrators /> */}
-      {/* <PopularCollections /> */}
-      <FindDegamonWorld />
-      {/* <News /> */}
-      <CTACards />
-      <Footer />
-    </div>
-  );
+  return <HomeMain monsters={monsters} elements={elements} />;
 }

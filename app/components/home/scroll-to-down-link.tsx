@@ -1,7 +1,4 @@
-"use client";
-
-import { sendGAEvent } from "@next/third-parties/google";
-import { CaretDoubleDownIcon } from "@phosphor-icons/react";
+import { CaretDoubleDownIcon } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 import React from "react";
 
@@ -9,12 +6,7 @@ export default function ScrollToDownLink() {
   return (
     <Link
       href="/#choose-monster"
-      className="scroll-cta flex flex-col items-center gap-[8px] md:gap-[10px] group active:scale-95 transition-all duration-300"
-      onClick={() =>
-        sendGAEvent("event", "click_btn_scroll_to_down", {
-          date: Date(),
-        })
-      }>
+      className="scroll-cta flex flex-col items-center gap-[8px] md:gap-[10px] group active:scale-95 transition-all duration-300">
       <span className="font-sans-paragraph font-semibold text-xs md:text-sm leading-4 md:leading-5 text-center text-white">
         Gulir ke Bawah
       </span>

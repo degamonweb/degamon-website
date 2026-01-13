@@ -184,10 +184,8 @@ export default function WorldsElements({ elements }: { elements: elements[] }) {
     <div className="worlds-elements-grid grid grid-cols-1 md:grid-cols-3 gap-[20px] max-w-[1100px]">
       {elements.map((el) => {
         const Icon = worldsElements.find((worldEl) => {
-          console.log("worldEl", "el", worldEl, el);
           return worldEl.elementName.toLowerCase() === el.name.toLowerCase();
         })?.icon;
-        console.log("Icon", Icon);
         const twStyle = cardTWStyles[el.name as MonsterElementName];
         return (
           <div
