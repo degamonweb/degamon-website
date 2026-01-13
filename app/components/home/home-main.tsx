@@ -13,7 +13,7 @@ import { useViewSection } from "@/hooks/useViewSection";
 /**
  * Komponen kontainer utama untuk halaman Beranda (Home).
  * Mengelola referensi section dan mengkoordinasikan tata letak berbagai bagian di halaman beranda.
- * 
+ *
  * @param {Object} props - Properti komponen.
  * @param {MonsterWithDetails[]} props.monsters - Daftar monster beserta detail lengkapnya.
  * @param {Element[]} props.elements - Daftar elemen monster yang tersedia.
@@ -34,23 +34,33 @@ export default function HomeMain({
 
   return (
     <div className="home-main-container">
-      <section ref={heroRef} className="hero-view">
+      <section
+        ref={heroRef}
+        className="hero-section px-[20px] md:px-[40px] py-[40px] pb-0">
         <Hero />
       </section>
-      <section ref={overviewRef} className="overview-view">
+      <section
+        ref={overviewRef}
+        id="overview"
+        className="overview-section px-[20px] md:px-[40px]">
         <Overview monsters={monsters} elements={elements} />
       </section>
-      <section ref={monsterListRef} className="monster-list-view">
+      <section
+        ref={monsterListRef}
+        id="choose-monster"
+        className="choose-monster-section pt-[50px] flex flex-col gap-[50px]">
         <ChoseMonster monsters={monsters} elements={elements} />
       </section>
       {/* <PopularDegamon /> */}
       {/* <PopularIllustrators /> */}
       {/* <PopularCollections /> */}
-      <section ref={worldRef} className="degamon-world-view">
+      <section
+        ref={worldRef}
+        className="find-degamon-world-section pt-[50px] flex flex-col gap-[50px]">
         <FindDegamonWorld />
       </section>
       {/* <News /> */}
-      <section ref={ctaRef} className="cta-view">
+      <section ref={ctaRef} className="cta-cards-section pt-[50px]">
         <CTACards />
       </section>
       <Footer />

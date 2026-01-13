@@ -4,7 +4,7 @@ import RunningText from "./running-text";
 
 export default function FindDegamonWorld() {
   return (
-    <section className="find-degamon-world-section pt-[50px] flex flex-col gap-[50px]">
+    <>
       {/* Teks berjalan */}
       <RunningText
         bgColor="blue"
@@ -19,6 +19,6 @@ export default function FindDegamonWorld() {
           <DegamonWorldCards />
         </div>
       </div>
-    </section>
+    </>
   );
 }

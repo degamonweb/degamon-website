@@ -1,6 +1,6 @@
 export default function CTACards() {
   return (
-    <section className="cta-cards-section pt-[50px]">
+    <>
       <div className="overflow-hidden relative py-[20px]">
         <div className="cta-cards-grid w-[calc(100%+80px)] md:w-full translate-x-[-40px] md:translate-x-0 grid grid-cols-4 gap-[20px]">
           {/* Row 1 PC, tablet */}
@@ -46,6 +46,6 @@ export default function CTACards() {
           <div className="cta-card h-[216px] cta-card-empty bg-neutral-200 rounded-[16px] rounded-r-none"></div>
         </div>
       </div>
-    </section>
+    </>
   );
 }

@@ -11,7 +11,7 @@ import HomeCTALinks from "./home-cta-links";
 
 export default function Hero() {
   return (
-    <section className="hero-section px-[20px] md:px-[40px] py-[40px] pb-0">
+    <>
       <div className="top-section w-full max-w-[1536px] mx-auto relative">
         <div
           className="home-section relative w-full flex flex-col gap-[30px] lg:gap-[10px] bg-[url(/assets/home/bg-hero-transparent-mobile.webp)] md:bg-[url(/assets/home/bg-hero-transparent.webp)] bg-no-repeat rounded-xl rounded-bl-none rounded-br-none z-10"
@@ -100,6 +100,6 @@ export default function Hero() {
           </div>
         </div>
       </div>
-    </section>
+    </>
   );
 }

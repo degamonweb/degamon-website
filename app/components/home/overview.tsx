@@ -15,7 +15,7 @@ export default function Overview({
   elements: Element[];
 }) {
   return (
-    <section id="overview" className="overview-section px-[20px] md:px-[40px]">
+    <>
       <div
         className="overview-subsection max-w-[1536px] mx-auto relative bg-[url(/assets/home/bg-overview-mobile.webp)] md:bg-[url(/assets/home/bg-overview.webp)] bg-no-repeat"
         style={{ backgroundSize: "100% 100%" }}>
@@ -73,6 +73,6 @@ export default function Overview({
           </div>
         </div>
       </div>
-    </section>
+    </>
   );
 }
