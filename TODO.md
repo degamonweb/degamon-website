@@ -39,7 +39,6 @@
 - Hilangkan tipe eksplisit "any"
 - Menghapus / mengomentari hal-hal yang belum waktunya ditampilkan
 - Tambah swiper:
-
   1. Overview (done)
   2. Pilih monster andalamu (done)
   3. Degamon terpopuler x2 (done)
@@ -219,10 +218,9 @@ Ngga terlalu penting:
 # 12, 13 Januari 2025
 
 - Integrasi google analytics:
-
   1. Tambahkan console.log(params) terlebih dahulu untuk memastikan data yang akan dikirim valid (done)
   2. Ganti console.log(params) menjadi fungsi event (done)
-  3. Test semua event GA (in progress)
+  3. Test semua event GA (done)
   4. Nonaktifkan event GA untuk localhost
 
 - Cari penyebab FPS drop pada halaman home

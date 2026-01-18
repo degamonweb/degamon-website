@@ -80,12 +80,31 @@ type SendSubmitMonsterFailedEventParams = {
   reason: /* "image_too_large" | "invalid_format" | "timeout" | */ string;
 };
 
+type SendEventParams =
+  | SendClickCTAEventParams
+  | SendViewHomeSectionEventParams
+  | SendSearchMonsterEventParams
+  | SendApplyFilterEventParams
+  | SendSelectMonsterEventParams
+  | SendViewMonsterDetailEventParams
+  | SendEngageMonsterEventParams
+  | SendSubmitMonsterEventParams
+  | SendSubmitMonsterFailedEventParams;
+
+const sendEvent = (eventName: string, params: SendEventParams) => {
+  if (process.env.NODE_ENV === "development") {
+    console.log("GA event won't be triggered on development");
+    return;
+  }
+  sendGAEvent("event", eventName, params);
+};
+
 /**
  * Mengirim event klik CTA ke Google Analytics.
  * @param {SendClickCTAEventParams} params - Detail tipe CTA dan sumber halaman.
  */
 export const sendClickCTAEvent = (params: SendClickCTAEventParams) => {
-  sendGAEvent("event", "click_cta", params);
+  sendEvent("click_cta", params);
 };
 
 /**
@@ -95,7 +114,7 @@ export const sendClickCTAEvent = (params: SendClickCTAEventParams) => {
 export const sendViewHomeSectionEvent = (
   params: SendViewHomeSectionEventParams
 ) => {
-  sendGAEvent("event", "view_home_section", params);
+  sendEvent("view_home_section", params);
 };
 
 /**
@@ -105,7 +124,7 @@ export const sendViewHomeSectionEvent = (
 export const sendSearchMonsterEvent = (
   params: SendSearchMonsterEventParams
 ) => {
-  sendGAEvent("event", "search_monster", params);
+  sendEvent("search_monster", params);
 };
 
 /**
@@ -113,7 +132,7 @@ export const sendSearchMonsterEvent = (
  * @param {SendApplyFilterEventParams} params - Lokasi halaman, tipe filter, dan nilai yang dipilih.
  */
 export const sendApplyFilterEvent = (params: SendApplyFilterEventParams) => {
-  sendGAEvent("event", "apply_filter", params);
+  sendEvent("apply_filter", params);
 };
 
 /**
@@ -123,7 +142,7 @@ export const sendApplyFilterEvent = (params: SendApplyFilterEventParams) => {
 export const sendSelectMonsterEvent = (
   params: SendSelectMonsterEventParams
 ) => {
-  sendGAEvent("event", "select_monster", params);
+  sendEvent("select_monster", params);
 };
 
 /**
@@ -133,7 +152,7 @@ export const sendSelectMonsterEvent = (
 export const sendViewMonsterDetailEvent = (
   params: SendViewMonsterDetailEventParams
 ) => {
-  sendGAEvent("event", "view_monster_detail", params);
+  sendEvent("view_monster_detail", params);
 };
 
 /**
@@ -143,14 +162,14 @@ export const sendViewMonsterDetailEvent = (
 export const sendEngageMonsterEvent = (
   params: SendEngageMonsterEventParams
 ) => {
-  sendGAEvent("event", "engage_monster", params);
+  sendEvent("engage_monster", params);
 };
 
 /**
  * Mengirim event saat user berhasil mendaftarkan akun.
  */
 export const sendRegisterAccountEvent = () => {
-  sendGAEvent("event", "register_account");
+  // sendEvent("register_account");
 };
 
 /**
@@ -160,7 +179,7 @@ export const sendRegisterAccountEvent = () => {
 export const sendSubmitMonsterEvent = (
   params: SendSubmitMonsterEventParams
 ) => {
-  sendGAEvent("event", "submit_monster", params);
+  sendEvent("submit_monster", params);
 };
 
 /**
@@ -170,5 +189,5 @@ export const sendSubmitMonsterEvent = (
 export const sendSubmitMonsterFailedEvent = (
   params: SendSubmitMonsterFailedEventParams
 ) => {
-  sendGAEvent("event", "submit_monster_failed", params);
+  sendEvent("submit_monster_failed", params);
 };

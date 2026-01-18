@@ -28,6 +28,7 @@ export default function RootLayout({
     openSans.variable,
     merriweather.variable,
   ];
+  const isProduction = process.env.NODE_ENV === "production";
 
   return (
     <html lang="id">
@@ -39,8 +40,7 @@ export default function RootLayout({
         cz-shortcut-listen="true">
         {children}
       </body>
-      {/* <GoogleAnalytics gaId="G-FE4PQJ9GGF" /> */}
-      <GoogleAnalytics gaId="G-PF27PCPEYS" />
+      {isProduction && <GoogleAnalytics gaId="G-PF27PCPEYS" />}
     </html>
   );
 }
