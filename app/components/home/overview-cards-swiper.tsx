@@ -1,5 +1,3 @@
-"use client";
-
 import { Swiper, SwiperSlide } from "swiper/react";
 import { EffectCoverflow, Pagination, Virtual } from "swiper/modules";
 
