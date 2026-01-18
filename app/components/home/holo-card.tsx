@@ -13,6 +13,7 @@ interface HoloCardProps {
   alt?: string;
   disabledBehaviour?: boolean;
   className?: string;
+  priority?: boolean;
 }
 
 export default function HoloCard({
@@ -23,6 +24,7 @@ export default function HoloCard({
   alt = "",
   disabledBehaviour = false,
   className,
+  priority = false,
 }: HoloCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [rotate, setRotate] = useState({ x: 0, y: 0 });
@@ -125,7 +127,7 @@ export default function HoloCard({
           height={height}
           alt={alt}
           className="w-full h-auto object-cover"
-          priority
+          priority={priority}
         />
 
         {/* Holographic Overlay */}
