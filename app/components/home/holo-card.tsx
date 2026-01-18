@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState, useCallback } from "react";
+import React, { useRef, useCallback } from "react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { MonsterRarity } from "@/app/types";
@@ -27,13 +27,11 @@ export default function HoloCard({
   priority = false,
 }: HoloCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
-  const [rotate, setRotate] = useState({ x: 0, y: 0 });
-  const [opacity, setOpacity] = useState(1);
-  const [bgPosition, setBgPosition] = useState({ x: 50, y: 50 });
+  const contentRef = useRef<HTMLDivElement>(null);
 
   const handleMouseMove = useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
-      if (!cardRef.current || disabledBehaviour) return;
+      if (!cardRef.current || !contentRef.current || disabledBehaviour) return;
 
       const rect = cardRef.current.getBoundingClientRect();
       const x = e.clientX - rect.left;
@@ -46,20 +44,28 @@ export default function HoloCard({
       const rotateX = ((y - centerY) / centerY) * -15;
       const rotateY = ((x - centerX) / centerX) * 15;
 
-      setRotate({ x: rotateX, y: rotateY });
-      // setOpacity(1);
-      setBgPosition({
-        x: (x / rect.width) * 100,
-        y: (y / rect.height) * 100,
-      });
+      // Direct DOM manipulation for transform
+      contentRef.current.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+
+      // Update CSS variables for background positions
+      const bgX = (x / rect.width) * 100;
+      const bgY = (y / rect.height) * 100;
+
+      cardRef.current.style.setProperty("--bg-x", `${bgX}%`);
+      cardRef.current.style.setProperty("--bg-y", `${bgY}%`);
     },
     [disabledBehaviour]
   );
 
   const handleMouseLeave = useCallback(() => {
-    setRotate({ x: 0, y: 0 });
-    // setOpacity(0);
-    setBgPosition({ x: 50, y: 50 });
+    if (contentRef.current) {
+      contentRef.current.style.transform =
+        "rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)";
+    }
+    if (cardRef.current) {
+      cardRef.current.style.setProperty("--bg-x", "50%");
+      cardRef.current.style.setProperty("--bg-y", "50%");
+    }
   }, []);
 
   // Determine effects based on rarity
@@ -82,16 +88,6 @@ export default function HoloCard({
     )
   `;
 
-  // const rareGradient = `
-  //   linear-gradient(
-  //       115deg,
-  //       transparent 0%,
-  //       rgba(160, 160, 160, 0.5) 30%,
-  //       rgba(255, 255, 255, 0.6) 50%,
-  //       rgba(160, 160, 160, 0.5) 70%,
-  //       transparent 100%
-  //   )
-  // `;
   const rareGradient = `
     linear-gradient(
         115deg,
@@ -107,18 +103,22 @@ export default function HoloCard({
     <div
       ref={cardRef}
       className={cn(
-        "relative z-10 transition-all duration-200 ease-out will-change-transform perspective-1000",
+        "relative z-10 transition-all duration-200 ease-out perspective-1000",
         className
       )}
-      style={{
-        perspective: "1000px",
-      }}
+      style={
+        {
+          perspective: "1000px",
+          "--bg-x": "50%",
+          "--bg-y": "50%",
+        } as React.CSSProperties
+      }
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}>
       <div
+        ref={contentRef}
         className="relative w-full h-full overflow-hidden transition-all duration-100 ease-out shadow-xl"
         style={{
-          transform: `rotateX(${rotate.x}deg) rotateY(${rotate.y}deg) scale3d(1.02, 1.02, 1.02)`,
           transformStyle: "preserve-3d",
         }}>
         <Image
@@ -135,12 +135,10 @@ export default function HoloCard({
           <div
             className={cn(
               "absolute inset-0 pointer-events-none mix-blend-color-dodge"
-              /* isLimited && "animate-holo-shimmer" */
             )}
             style={{
-              opacity: opacity,
               background: isRare ? rareGradient : limitedGradient,
-              backgroundPosition: `${bgPosition.x}% ${bgPosition.y}%`,
+              backgroundPosition: "var(--bg-x) var(--bg-y)",
               backgroundSize: isLimited ? "200% 200%" : "100% 100%",
               zIndex: 20,
               transition: "opacity 0.2s ease",
@@ -153,10 +151,10 @@ export default function HoloCard({
           <div
             className="absolute inset-0 pointer-events-none mix-blend-overlay"
             style={{
-              opacity: opacity * 0.8,
+              opacity: 0.8,
               background: `
                 radial-gradient(
-                    circle at ${bgPosition.x}% ${bgPosition.y}%, 
+                    circle at var(--bg-x) var(--bg-y), 
                     rgba(255, 255, 255, 0.9) 0%, 
                     rgba(255, 255, 255, 0.5) 10%, 
                     rgba(255, 255, 255, 0) 50%
@@ -174,7 +172,7 @@ export default function HoloCard({
             className="absolute inset-0 pointer-events-none opacity-30 mix-blend-soft-light"
             style={{
               backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
-              opacity: opacity * 0.4,
+              opacity: 0.4,
             }}
           />
         )}
