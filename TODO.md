@@ -221,6 +221,6 @@ Ngga terlalu penting:
   1. Tambahkan console.log(params) terlebih dahulu untuk memastikan data yang akan dikirim valid (done)
   2. Ganti console.log(params) menjadi fungsi event (done)
   3. Test semua event GA (done)
-  4. Nonaktifkan event GA untuk localhost
+  4. Nonaktifkan event GA untuk localhost (done)
 
 - Cari penyebab FPS drop pada halaman home

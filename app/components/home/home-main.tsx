@@ -33,7 +33,7 @@ export default function HomeMain({
   const ctaRef = useViewSection({ section: "cta" });
 
   return (
-    <div className="home-main-container">
+    <main className="home-main-container">
       <section
         ref={heroRef}
         className="hero-section px-[20px] md:px-[40px] py-[40px] pb-0">
@@ -64,6 +64,6 @@ export default function HomeMain({
         <CTACards />
       </section>
       <Footer />
-    </div>
+    </main>
   );
 }

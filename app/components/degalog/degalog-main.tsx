@@ -105,7 +105,7 @@ export default function DegalogMain({
   };
 
   return (
-    <div className="degalog-main-container mt-[40px] md:mt-[40px]">
+    <main className="degalog-main-container mt-[40px] md:mt-[40px]">
       <Title />
       <Search {...searchProps} />
       <Suspense key={searchTerm + currentPage} fallback={<LoadingSpinner />}>
@@ -120,6 +120,6 @@ export default function DegalogMain({
         )}
       </Suspense>
       {/* <Pagination currentPage={currentPage} totalPages={totalPages} /> */}
-    </div>
+    </main>
   );
 }

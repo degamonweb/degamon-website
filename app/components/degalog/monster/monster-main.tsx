@@ -25,7 +25,7 @@ export default function MonsterMain({
   }, []);
 
   return (
-    <div className="detail-main-container relative mt-[20px] md:mt-[50px]">
+    <main className="detail-main-container relative mt-[20px] md:mt-[50px]">
       <MonsterBgAbsolute monster={monster} />
       {/* <BtnsRightFixed monster={monster} /> */}
       {/* FIXME: Kode di dalam komponen-komponen sulit dibaca */}
@@ -36,6 +36,6 @@ export default function MonsterMain({
       {/* <MonsterStats /> */}
       {/* <MonsterGalleryCard monster={monster} /> */}
       {/* <BestTeams /> */}
-    </div>
+    </main>
   );
 }
