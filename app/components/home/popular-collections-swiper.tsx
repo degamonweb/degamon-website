@@ -12,7 +12,6 @@ import {
   ArrowLeftIcon,
   ArrowRightIcon,
   HeartIcon,
-  LeafIcon,
 } from "@phosphor-icons/react";
 import { useState } from "react";
 import type { Swiper as TSwiper } from "swiper";

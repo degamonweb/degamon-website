@@ -1,8 +1,6 @@
 "use client";
 
 import {
-  CaretDownIcon,
-  ChartDonutIcon,
   DiamondsFourIcon,
   FunnelSimpleIcon,
   HeartBreakIcon,
@@ -10,15 +8,11 @@ import {
 } from "@phosphor-icons/react";
 import { useDebouncedCallback } from "use-debounce";
 import FilterDropdown from "./filter-dropdown";
-import { useEffect, useState } from "react";
-import { MonsterElementName } from "@/types";
 import { elements as Element } from "@/generated/prisma/client";
 import {
-  elementsDictionary,
   reverseTranslateElementName,
   translateElementName,
 } from "@/lib/elementUtils";
-import { sendSearchMonsterEvent } from "@/lib/ga";
 
 // --- DATA STATIS ---
 const ELEMENT_NAMES = [

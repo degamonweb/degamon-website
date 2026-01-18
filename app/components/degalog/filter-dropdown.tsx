@@ -6,11 +6,8 @@ import { CaretDownIcon, CheckIcon } from "@phosphor-icons/react";
 import { XIcon } from "lucide-react";
 import { capitalize } from "@/lib/utils";
 import { elements as Element } from "@/generated/prisma/client";
-import {
-  elementsDictionary,
-  reverseElementsDictionary,
-  reverseTranslateElementName,
-} from "@/lib/elementUtils";
+
+
 import { MonsterFilterType } from "@/app/types";
 import { sendApplyFilterEvent } from "@/lib/ga";
 

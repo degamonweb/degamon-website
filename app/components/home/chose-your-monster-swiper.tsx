@@ -7,13 +7,7 @@ import "swiper/css/navigation";
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import type { Swiper as TSwiper } from "swiper";
-import { arrayToTwoRows } from "@/lib/arrays";
 import Link from "next/link";
-import { monsterCards } from "@/app/lib/data";
-import { Degamon } from "@/app/types";
-import { MonsterElementName } from "@/types";
-import { formatMonsterNumber } from "@/lib/utils";
 import { MonsterWithDetails } from "@/app/types";
 import { hiddenMonsterNames } from "@/lib/degamonData";
 import { MonsterElement, MonsterWeaknessElement } from "../monster-element";

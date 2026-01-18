@@ -2,11 +2,10 @@
 
 import { Suspense, useEffect, useState } from "react";
 import Cards from "./cards";
-import Pagination from "./pagination";
 import Search, { SORT_OPTIONS } from "./search";
 import Title from "./title";
 // import { degamonData } from "@/lib/degamonData";
-import { Degamon, MonsterWithDetails } from "@/app/types";
+import { MonsterWithDetails } from "@/app/types";
 import NoMonsterFound from "../home/no-monster-found";
 import { elements as Element } from "@/generated/prisma/client";
 import LoadingSpinner from "../loading-spinner";

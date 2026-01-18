@@ -1,8 +1,6 @@
 "use client";
 
-import { Degamon, MonsterWithDetails } from "@/app/types";
-import { getSolidElementProps } from "@/lib/elementUtils";
-import { MonsterElementName } from "@/types";
+import { MonsterWithDetails } from "@/app/types";
 import { CaretRightIcon } from "@phosphor-icons/react";
 import Link from "next/link";
 

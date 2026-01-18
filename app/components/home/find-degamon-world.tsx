@@ -1,4 +1,3 @@
-import { StarFourIcon } from "@phosphor-icons/react/dist/ssr";
 import DegamonWorldCards from "./degamon-world-cards";
 import RunningText from "./running-text";
 

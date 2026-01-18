@@ -1,6 +1,6 @@
 "use client";
 
-import { Swiper, SwiperClass, SwiperRef, SwiperSlide } from "swiper/react";
+import { Swiper, SwiperClass, SwiperSlide } from "swiper/react";
 import { EffectCoverflow, Pagination } from "swiper/modules";
 
 import "swiper/css";
@@ -8,14 +8,11 @@ import "swiper/css/effect-coverflow";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
 
-import Image from "next/image";
-import useWindowSize from "@/hooks/useWindowSize";
-import { monsterCards } from "@/app/lib/data";
 import HoloCard from "./holo-card";
 import NoMonsterFound from "./no-monster-found";
 import { MonsterRarity, MonsterWithDetails } from "@/app/types";
 import { hiddenMonsterNames } from "@/lib/degamonData";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 export default function OverviewCardsSwiper({
   monsters,

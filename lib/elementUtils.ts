@@ -12,7 +12,6 @@ import {
 import type { Icon } from "@phosphor-icons/react";
 import type { MonsterElementName } from "@/types";
 import { elements as Element } from "@/generated/prisma/client";
-import { MonsterIndoElementName } from "@/app/types";
 
 interface ElementProps {
   icon: Icon;

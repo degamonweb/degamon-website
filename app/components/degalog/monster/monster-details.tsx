@@ -1,4 +1,4 @@
-import type { Degamon, MonsterWithDetails } from "@/app/types";
+import type { MonsterWithDetails } from "@/app/types";
 import { getDefaultElementProps } from "@/lib/elementUtils";
 import { capitalize } from "@/lib/utils";
 import { MonsterElementName } from "@/types";

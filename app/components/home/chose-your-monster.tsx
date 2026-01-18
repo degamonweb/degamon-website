@@ -4,17 +4,14 @@
 import {
   FunnelSimpleIcon,
   DiamondsFourIcon,
-  ChartDonutIcon,
   HeartBreakIcon,
   CompassRoseIcon,
   ArrowRightIcon,
 } from "@phosphor-icons/react";
 import FilterDropdown from "./filter-dropdown";
-import { MonsterElementName } from "@/types";
 import Link from "next/link";
 import { elements as Element } from "@/generated/prisma/client";
 import {
-  elementsDictionary,
   reverseTranslateElementName,
   translateElementName,
 } from "@/lib/elementUtils";

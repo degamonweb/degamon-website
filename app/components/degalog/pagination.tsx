@@ -1,8 +1,6 @@
 "use client";
 
-import { styled } from "@mui/material/styles";
 import usePagination from "@mui/material/usePagination";
-import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react";
 
 // const List = styled("ul")({
 //   listStyle: "none",

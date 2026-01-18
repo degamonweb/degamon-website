@@ -1,16 +1,13 @@
 "use client";
 
-import { Degamon, MonsterWithDetails } from "@/app/types";
+import { MonsterWithDetails } from "@/app/types";
 import {
   getDefaultElementProps,
   getSolidElementProps,
 } from "@/lib/elementUtils";
 import { MonsterElementName } from "@/types";
 import {
-  ListBulletsIcon,
   LockIcon,
-  NoteBlankIcon,
-  ShareIcon,
 } from "@phosphor-icons/react";
 
 export default function Btns({ monster }: { monster: MonsterWithDetails }) {

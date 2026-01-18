@@ -1,11 +1,7 @@
 import HomeNavbar from "./home-navbar";
-import {
-  BellSimpleIcon,
-  BinocularsIcon,
-  CaretDoubleDownIcon,
-} from "@phosphor-icons/react/dist/ssr";
+
+
 import { CompassRoseIcon } from "@phosphor-icons/react/dist/ssr";
-import Link from "next/link";
 import ScrollToDownLink from "./scroll-to-down-link";
 import HomeCTALinks from "./home-cta-links";
 

@@ -1,4 +1,3 @@
-import { StarFourIcon } from "@phosphor-icons/react/dist/ssr";
 import NewsCards from "./news-cards";
 import RunningText from "./running-text";
 

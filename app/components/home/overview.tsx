@@ -1,8 +1,5 @@
 import { PawPrintIcon, PuzzlePieceIcon } from "@phosphor-icons/react/dist/ssr";
 import OverviewCardsSwiper from "./overview-cards-swiper";
-import { Suspense } from "react";
-import AsyncWorldsElements from "./async-worlds-elements";
-import WorldsElementsSkeleton from "./worlds-elements-skeleton";
 import { MonsterWithDetails } from "@/app/types";
 import WorldsElements from "./worlds-elements";
 import { elements as Element } from "@/generated/prisma/client";

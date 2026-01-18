@@ -1,12 +1,9 @@
-import { Degamon, MonsterWithDetails } from "@/app/types";
+import { MonsterWithDetails } from "@/app/types";
 import {
   getDefaultElementProps,
-  getElementProps,
   getSolidElementProps,
 } from "@/lib/elementUtils";
-import { formatMonsterNumber } from "@/lib/utils";
 import { MonsterElementName } from "@/types";
-import { LeafIcon, LightningIcon } from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
 
 export function WorldsElementLabel({

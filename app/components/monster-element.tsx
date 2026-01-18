@@ -1,17 +1,14 @@
 import {
   CircleDashedIcon,
-  CompassRoseIcon,
   DropIcon,
   EyeIcon,
   FireIcon,
   GearSixIcon,
-  HeartIcon,
   LeafIcon,
   LightningIcon,
   MoonStarsIcon,
   MountainsIcon,
 } from "@phosphor-icons/react";
-import { MonsterElementName } from "@/types";
 import { elements as Element } from "@/generated/prisma/client";
 import { capitalize } from "@/lib/utils";
 

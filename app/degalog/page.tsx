@@ -1,6 +1,5 @@
 import DegalogMain from "../components/degalog/degalog-main";
 import prisma from "@/lib/prisma";
-import { MonsterWithDetails } from "../types";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {

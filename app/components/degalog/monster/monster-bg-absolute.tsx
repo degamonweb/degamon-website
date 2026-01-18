@@ -1,7 +1,4 @@
-import { Degamon, MonsterWithDetails } from "@/app/types";
-import { degamonData } from "@/lib/degamonData";
-import { formatMonsterNumber } from "@/lib/utils";
-import Image from "next/image";
+import { MonsterWithDetails } from "@/app/types";
 
 export default function MonsterBgAbsolute({
   monster,

@@ -1,13 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Image from "next/image";
-import { HeartIcon, LeafIcon, LightningIcon } from "@phosphor-icons/react";
 import Link from "next/link";
-import { MonsterElementName } from "@/types";
-import { Degamon, MonsterWithDetails } from "@/app/types";
-import { degamonData } from "@/lib/degamonData";
-import { formatMonsterNumber } from "@/lib/utils";
+import { MonsterWithDetails } from "@/app/types";
 import { MonsterElement, MonsterWeaknessElement } from "../monster-element";
 import { sendSelectMonsterEvent } from "@/lib/ga";
 
