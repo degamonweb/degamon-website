@@ -1,6 +1,6 @@
 "use client";
 
-import { MonsterWithDetails, EngangeMonsterActionName } from "@/app/types";
+import { MonsterWithDetails } from "@/app/types";
 import { elements as Element } from "@/generated/prisma/client";
 import Hero from "./hero";
 import Overview from "./overview";
