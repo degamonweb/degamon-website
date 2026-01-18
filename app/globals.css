@@ -661,7 +661,8 @@
 
   /* Optimized main layout background - removed complex multi-layer gradients */
   .main-layout {
-     background-color: var(--color-white);
+     /* background-color: var(--color-white); */
+     /* Background is now handled by components/ui/background-glows.tsx */
   }
 
   .degalog-layout {
