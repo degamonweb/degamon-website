@@ -1,6 +1,5 @@
 import HomeNavbar from "./home-navbar";
 
-
 import { CompassRoseIcon } from "@phosphor-icons/react/dist/ssr";
 import ScrollToDownLink from "./scroll-to-down-link";
 import HomeCTALinks from "./home-cta-links";
