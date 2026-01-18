@@ -24,7 +24,7 @@ export default function HoloCard({
   alt = "",
   disabledBehaviour = false,
   className,
-  priority = false,
+  priority = true,
 }: HoloCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);

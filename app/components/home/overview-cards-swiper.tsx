@@ -1,5 +1,5 @@
 import { Swiper, SwiperSlide } from "swiper/react";
-import { EffectCoverflow, Pagination, Virtual } from "swiper/modules";
+import { EffectCoverflow, Pagination } from "swiper/modules";
 
 import "swiper/css";
 import "swiper/css/effect-coverflow";
@@ -63,13 +63,11 @@ export default function OverviewCardsSwiper({
               dynamicBullets: true,
               dynamicMainBullets: 1,
             }}
-            modules={[EffectCoverflow, Pagination, Virtual]}
-            virtual
+            modules={[EffectCoverflow, Pagination]}
             className="swiper_container overview-cards-swiper">
             {sortedMonsters.map((monster, i) => (
               <SwiperSlide
                 key={monster.id || i}
-                virtualIndex={i}
                 className="flex items-center justify-center rounded-2xl">
                 <HoloCard
                   src={monster.cardImage ?? ""}
