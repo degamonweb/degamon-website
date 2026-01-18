@@ -215,7 +215,7 @@ Ngga terlalu penting:
 
 - (done) Rifky: oiyo zoom-in card monster e iku sedikut kurangono titik lek ngezoom
 
-# 12, 13 Januari 2025
+# 12, 13, 18 Januari 2025
 
 - Integrasi google analytics:
   1. Tambahkan console.log(params) terlebih dahulu untuk memastikan data yang akan dikirim valid (done)
@@ -223,4 +223,8 @@ Ngga terlalu penting:
   3. Test semua event GA (done)
   4. Nonaktifkan event GA untuk localhost (done)
 
-- Cari penyebab FPS drop pada halaman home
+- Cari penyebab FPS drop pada halaman home (done)
+
+# Selanjutnya
+
+- Optimasi SEO
