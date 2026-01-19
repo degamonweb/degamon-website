@@ -10,18 +10,27 @@ import {
 } from "./fonts";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
+export const BASE_URL =
+  process.env.NEXT_PUBLIC_BASE_URL || "https://degaverse.vercel.app";
+
+// export const getAbsolutePath = (relativePath: string) => {
+//   const baseURL =
+//     process.env.NEXT_PUBLIC_BASE_URL || "https://degaverse.vercel.app";
+//   const fullURL =
+// };
+
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_BASE_URL || "https://degaverse.vercel.app"
-  ),
+  metadataBase: new URL(BASE_URL),
   title: {
     default: "Degamon - Jelajahi Dunia Monster Digital",
     template: "%s | Degamon",
   },
   description:
-    "Degamon adalah ensiklopedia monster digital terlengkap. Temukan berbagai monster unik, pelajari elemen dan kekuatannya, serta nikmati karya ilustrator berbakat.",
+    "Degamon adalah platform kreatif interaktif yang menggabungkan website kolektif dan Trading Card Game (TCG) dengan ilustrasi monster orisinal. Degamon menjadi wadah bagi pelajar dan kreator muda untuk membangun Intellectual Property (IP), mengembangkan ide monster, karya desain, ekosistem game, serta komunitas kreatif yang terbuka dan berdaya saing global.",
   keywords: [
     "degamon",
+    "pokemon",
+    "tcg",
     "monster",
     "digital",
     "koleksi",
@@ -33,13 +42,13 @@ export const metadata: Metadata = {
     title: "Degamon - Jelajahi Dunia Monster Digital",
     description:
       "Temukan berbagai monster unik, pelajari elemen dan kekuatannya, serta nikmati karya ilustrator berbakat.",
-    url: "/",
+    url: BASE_URL,
     siteName: "Degamon",
     locale: "id_ID",
     type: "website",
     images: [
       {
-        url: "/assets/degamon-bg-red.webp",
+        url: `${BASE_URL}/assets/degamon-bg-red.webp`,
         width: 1200,
         height: 630,
         alt: "Degamon Banner",
@@ -50,7 +59,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Degamon - Jelajahi Dunia Monster Digital",
     description: "Temukan berbagai monster unik di Degamon.",
-    images: ["/assets/degamon-bg-red.webp"],
+    images: [`${BASE_URL}/assets/degamon-bg-red.webp`],
   },
   robots: {
     index: true,
@@ -78,7 +87,7 @@ export default function RootLayout({
       {/* <GoogleTagManager gtmId="GTM-N3L6KNJN" /> */}
       <body
         className={`root-layout ${fontVariables.join(
-          " "
+          " ",
         )} antialiased bg-white`}
         cz-shortcut-listen="true">
         {children}

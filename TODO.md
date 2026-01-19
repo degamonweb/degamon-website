@@ -229,7 +229,7 @@ Ngga terlalu penting:
 
 Optimasi SEO:
 
-- Metadata statis/dinamis di setiap page.tsx
+- Metadata statis/dinamis di setiap page.tsx (testing)
 - Sesuaikan isi konten metadata dengan Degamon
 
 # Selanjutnya
