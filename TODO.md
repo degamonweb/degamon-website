@@ -225,6 +225,15 @@ Ngga terlalu penting:
 
 - Cari penyebab FPS drop pada halaman home (done)
 
+# 19 Januari 2025
+
+Optimasi SEO:
+
+- Metadata statis/dinamis di setiap page.tsx
+- Sesuaikan isi konten metadata dengan Degamon
+
 # Selanjutnya
 
-- Optimasi SEO
+- Tambahkan kolom slug pada tabel monster pada DB
+- Ubah URL halaman detail dari /degalog/[number] menjadi /degalog/[slug]
+- Tambahkan JSON-LD untuk halaman detail monster

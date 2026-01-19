@@ -11,8 +11,51 @@ import {
 import { GoogleAnalytics } from "@next/third-parties/google";
 
 export const metadata: Metadata = {
-  title: "Degamon",
-  description: "Degamon",
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_BASE_URL || "https://degaverse.vercel.app"
+  ),
+  title: {
+    default: "Degamon - Jelajahi Dunia Monster Digital",
+    template: "%s | Degamon",
+  },
+  description:
+    "Degamon adalah ensiklopedia monster digital terlengkap. Temukan berbagai monster unik, pelajari elemen dan kekuatannya, serta nikmati karya ilustrator berbakat.",
+  keywords: [
+    "degamon",
+    "monster",
+    "digital",
+    "koleksi",
+    "game",
+    "ilustrasi",
+    "degalog",
+  ],
+  openGraph: {
+    title: "Degamon - Jelajahi Dunia Monster Digital",
+    description:
+      "Temukan berbagai monster unik, pelajari elemen dan kekuatannya, serta nikmati karya ilustrator berbakat.",
+    url: "/",
+    siteName: "Degamon",
+    locale: "id_ID",
+    type: "website",
+    images: [
+      {
+        url: "/assets/degamon-bg-red.webp",
+        width: 1200,
+        height: 630,
+        alt: "Degamon Banner",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Degamon - Jelajahi Dunia Monster Digital",
+    description: "Temukan berbagai monster unik di Degamon.",
+    images: ["/assets/degamon-bg-red.webp"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({

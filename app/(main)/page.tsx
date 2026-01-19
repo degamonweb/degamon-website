@@ -6,8 +6,12 @@ import { Metadata } from "next";
 import HomeMain from "../components/home/home-main";
 
 export const metadata: Metadata = {
-  title: "Beranda - Degamon",
-  description: "Halaman beranda Degamon",
+  title: "Beranda",
+  description:
+    "Selamat datang di Degamon. Mulai petualanganmu, cari monster favoritmu di Degalog, dan temukan berbagai ilustrasi menarik dari komunitas.",
+  alternates: {
+    canonical: "/",
+  },
 };
 
 export default async function Home() {
