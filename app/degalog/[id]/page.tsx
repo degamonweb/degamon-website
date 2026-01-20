@@ -41,7 +41,14 @@ export async function generateMetadata({ params }: Props) {
     alternates: { canonical: `${BASE_URL}/degalog/${id}` },
     openGraph: {
       title: monster?.name,
-      images: [BASE_URL + (monster?.artsImage ?? "")],
+      images: [
+        {
+          url: BASE_URL + (monster?.artsImage ?? ""),
+          width: 1200,
+          height: 1200,
+          alt: monster?.name ?? "",
+        },
+      ],
     },
     keywords: [
       "degalog",
