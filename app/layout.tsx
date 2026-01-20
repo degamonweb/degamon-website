@@ -9,9 +9,7 @@ import {
   merriweather,
 } from "./fonts";
 import { GoogleAnalytics } from "@next/third-parties/google";
-
-export const BASE_URL =
-  process.env.NEXT_PUBLIC_BASE_URL || "https://degaverse.vercel.app";
+import { BASE_URL } from "../lib/env";
 
 // export const getAbsolutePath = (relativePath: string) => {
 //   const baseURL =

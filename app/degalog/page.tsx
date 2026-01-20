@@ -1,7 +1,7 @@
 import DegalogMain from "../components/degalog/degalog-main";
 import prisma from "@/lib/prisma";
 import { Metadata } from "next";
-import { BASE_URL } from "../layout";
+import { BASE_URL } from "../../lib/env";
 
 export const metadata: Metadata = {
   title: "Degalog",

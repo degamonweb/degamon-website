@@ -3,7 +3,7 @@ import prisma from "@/lib/prisma";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import MonsterMain from "@/app/components/degalog/monster/monster-main";
-import { BASE_URL } from "@/app/layout";
+import { BASE_URL } from "@/lib/env";
 
 // export const metadata: Metadata = {
 //   title: "Detail Monster - Degamon",
