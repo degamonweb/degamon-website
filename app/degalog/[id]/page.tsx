@@ -23,56 +23,56 @@ type Props = {
   params: Promise<{ id: string }>;
 };
 
-export async function generateMetadata({ params }: Props) {
-  const { id } = await params;
-  const monster = await prisma.monsters.findFirst({
-    where: { number: id },
-    include: {
-      element: true,
-      additionalElement: true,
-      creator: true,
-      illustrator: true,
-    },
-  });
+// export async function generateMetadata({ params }: Props) {
+//   const { id } = await params;
+//   const monster = await prisma.monsters.findFirst({
+//     where: { number: id },
+//     include: {
+//       element: true,
+//       additionalElement: true,
+//       creator: true,
+//       illustrator: true,
+//     },
+//   });
 
-  return {
-    title: monster?.name,
-    description: monster?.description,
-    alternates: { canonical: `${BASE_URL}/degalog/${id}` },
-    openGraph: {
-      title: monster?.name,
-      images: [
-        {
-          url: BASE_URL + (monster?.artsImage ?? ""),
-          width: 1200,
-          height: 1200,
-          alt: monster?.name ?? "",
-        },
-      ],
-    },
-    keywords: [
-      "degalog",
-      "monster",
-      "pokemon",
-      "tcg",
-      monster?.number,
-      monster?.name,
-      monster?.element.indonesian_name,
-      monster?.additionalElement?.indonesian_name,
-    ],
-    authors: [
-      { name: monster?.creator.name },
-      { name: monster?.illustrator.name },
-    ],
-    creator: monster?.creator.name,
-    publisher: "Degamon",
-    formatDetection: {
-      email: false,
-      address: false,
-      telephone: false,
-    },
-  };
-}
+//   return {
+//     title: monster?.name,
+//     description: monster?.description,
+//     alternates: { canonical: `${BASE_URL}/degalog/${id}` },
+//     openGraph: {
+//       title: monster?.name,
+//       images: [
+//         {
+//           url: BASE_URL + (monster?.artsImage ?? ""),
+//           width: 1200,
+//           height: 1200,
+//           alt: monster?.name ?? "",
+//         },
+//       ],
+//     },
+//     keywords: [
+//       "degalog",
+//       "monster",
+//       "pokemon",
+//       "tcg",
+//       monster?.number,
+//       monster?.name,
+//       monster?.element.indonesian_name,
+//       monster?.additionalElement?.indonesian_name,
+//     ],
+//     authors: [
+//       { name: monster?.creator.name },
+//       { name: monster?.illustrator.name },
+//     ],
+//     creator: monster?.creator.name,
+//     publisher: "Degamon",
+//     formatDetection: {
+//       email: false,
+//       address: false,
+//       telephone: false,
+//     },
+//   };
+// }
 
 export default async function Page({ params }: Props) {
   // const monster
