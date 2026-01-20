@@ -11,6 +11,7 @@ import { elements as Element } from "@/generated/prisma/client";
 import LoadingSpinner from "../loading-spinner";
 import { hiddenMonsterNames } from "@/lib/degamonData";
 import { sendSearchMonsterEvent } from "@/lib/ga";
+import Breadcrumb from "./breadcrumb";
 
 export default function DegalogMain({
   monsters,
@@ -51,7 +52,7 @@ export default function DegalogMain({
         default:
           return 0;
       }
-    }
+    },
   );
 
   const filteredDegamonData = sortedDegamonData.filter((degamon) => {
@@ -70,8 +71,8 @@ export default function DegalogMain({
       filterWeakness.length === 0 ||
       filterWeakness.some((filter) =>
         degamon.weaknesses.some(
-          (weakness) => weakness.name.toLowerCase() === filter.toLowerCase()
-        )
+          (weakness) => weakness.name.toLowerCase() === filter.toLowerCase(),
+        ),
       );
 
     // const statsMatch = filterStats.length === 0 || ...;
@@ -105,6 +106,7 @@ export default function DegalogMain({
 
   return (
     <main className="degalog-main-container mt-[40px] md:mt-[40px]">
+      <Breadcrumb />
       <Title />
       <Search {...searchProps} />
       <Suspense key={searchTerm + currentPage} fallback={<LoadingSpinner />}>

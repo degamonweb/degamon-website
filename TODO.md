@@ -229,11 +229,12 @@ Ngga terlalu penting:
 
 Optimasi SEO:
 
-- Metadata statis/dinamis di setiap page.tsx (testing)
-- Sesuaikan isi konten metadata dengan Degamon
+- Metadata statis/dinamis di setiap page.tsx (done)
+- Sesuaikan isi konten metadata dengan Degamon (done)
 
-# Selanjutnya
+# 20 Januari 2025
 
-- Tambahkan kolom slug pada tabel monster pada DB
-- Ubah URL halaman detail dari /degalog/[number] menjadi /degalog/[slug]
+- Tambahkan breadcrumb pada Degalog
 - Tambahkan JSON-LD untuk halaman detail monster
+- Tambahkan kolom slug pada tabel monster pada DB
+- Ubah URL halaman detail dari /degalog/[id] menjadi /degalog/[slug]
