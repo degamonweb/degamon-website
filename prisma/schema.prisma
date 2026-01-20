@@ -50,6 +50,7 @@ model monsters {
   wave                                            String?    @db.VarChar
   avatar                                          String?    @db.VarChar
   artsImage                                       String?    @db.VarChar
+  slug                                            String     @db.VarChar() @unique
 }
 
 model creators {
