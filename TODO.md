@@ -234,7 +234,7 @@ Optimasi SEO:
 
 # 20 Januari 2025
 
-- Tambahkan breadcrumb pada Degalog
+- Tambahkan breadcrumb pada Degalog (done)
 - Tambahkan JSON-LD untuk halaman detail monster
 - Tambahkan kolom slug pada tabel monster pada DB
 - Ubah URL halaman detail dari /degalog/[id] menjadi /degalog/[slug]

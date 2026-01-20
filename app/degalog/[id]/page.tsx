@@ -113,5 +113,38 @@ export default async function Page({ params }: Props) {
     tags.push(monsterDetail.additionalElement.indonesian_name);
   }
 
-  return <MonsterMain monster={monsterDetail} tags={tags} />;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: monsterDetail.name,
+    description: monsterDetail.description,
+    image: BASE_URL + monsterDetail.artsImage,
+    author: [
+      {
+        "@type": "Person",
+        name: monsterDetail.creator.name,
+      },
+      {
+        "@type": "Person",
+        name: monsterDetail.illustrator.name,
+      },
+    ],
+    keywords: `degalog, monster, pokemon, tcg, ${monsterDetail.number}, ${
+      monsterDetail.name
+    }, ${monsterDetail.element.indonesian_name}${
+      monsterDetail.additionalElement
+        ? `, ${monsterDetail.additionalElement.indonesian_name}`
+        : ""
+    }`,
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <MonsterMain monster={monsterDetail} tags={tags} />
+    </>
+  );
 }
