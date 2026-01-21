@@ -4,6 +4,10 @@ import { notFound } from "next/navigation";
 // import { Metadata } from "next";
 import MonsterMain from "@/app/components/degalog/monster/monster-main";
 import { BASE_URL } from "@/lib/env";
+import {
+  getAllMonstersWithDetails,
+  getMonsterWithDetails,
+} from "@/app/lib/data";
 
 // export const metadata: Metadata = {
 //   title: "Detail Monster - Degamon",
@@ -74,6 +78,14 @@ type Props = {
 //   };
 // }
 
+export async function generateStaticParams() {
+  const monsters = await getAllMonstersWithDetails();
+
+  return monsters.map((monster) => ({
+    slug: monster.slug,
+  }));
+}
+
 export default async function Page({ params }: Props) {
   // const monster
 
@@ -86,16 +98,7 @@ export default async function Page({ params }: Props) {
   // };
 
   const { id } = await params;
-  const monsterDetail = await prisma.monsters.findFirst({
-    where: { number: id },
-    include: {
-      element: true,
-      additionalElement: true,
-      weaknesses: true,
-      creator: true,
-      illustrator: true,
-    },
-  });
+  const monsterDetail = await getMonsterWithDetails(id);
 
   if (!monsterDetail) {
     notFound();

@@ -1,4 +1,7 @@
+import prisma from "@/lib/prisma";
 import { MonsterCard } from "@/types";
+import { MonsterWithDetails } from "../types";
+import { cache } from "react";
 
 /* export const monsterCards: MonsterCard[] = [
   {
@@ -184,3 +187,42 @@ import { MonsterCard } from "@/types";
 ]; */
 
 export const monsterCards: MonsterCard[] = [];
+
+export const getAllMonstersWithDetails = cache(async () => {
+  try {
+    const monsters = await prisma.monsters.findMany({
+      include: {
+        element: true,
+        additionalElement: true,
+        weaknesses: true,
+        creator: true,
+        illustrator: true,
+      },
+    });
+    return monsters;
+  } catch (error) {
+    console.error("getAllMonstersWithDetails error:", error);
+    return [] as MonsterWithDetails[];
+  }
+});
+
+export const getMonsterWithDetails = cache(
+  async (number: string /* slug: string */) => {
+    try {
+      const monsterDetail = await prisma.monsters.findFirst({
+        where: { number /* slug */ },
+        include: {
+          element: true,
+          additionalElement: true,
+          weaknesses: true,
+          creator: true,
+          illustrator: true,
+        },
+      });
+      return monsterDetail;
+    } catch (error) {
+      console.error("getAllMonstersWithDetails error:", error);
+      return null;
+    }
+  },
+);
