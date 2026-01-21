@@ -23,7 +23,7 @@ import {
 // };
 
 type Props = {
-  params: Promise<{ id: string }>;
+  params: Promise<{ slug: string }>;
 };
 
 // export async function generateMetadata({ params }: Props) {
@@ -81,7 +81,7 @@ export async function generateStaticParams() {
   const monsters = await getAllMonstersWithDetails();
 
   return monsters.map((monster) => ({
-    id: monster.number,
+    slug: monster.slug,
   }));
 }
 
@@ -96,8 +96,8 @@ export default async function Page({ params }: Props) {
   //   return monster;
   // };
 
-  const { id } = await params;
-  const monsterDetail = await getMonsterWithDetails(id);
+  const { slug } = await params;
+  const monsterDetail = await getMonsterWithDetails(slug);
 
   if (!monsterDetail) {
     notFound();
@@ -109,7 +109,7 @@ export default async function Page({ params }: Props) {
     notFound();
   }
 
-  const tags = [id, monsterDetail.element.indonesian_name];
+  const tags = [monsterDetail.number, monsterDetail.element.indonesian_name];
 
   if (monsterDetail.additionalElement) {
     tags.push(monsterDetail.additionalElement.indonesian_name);

@@ -206,23 +206,21 @@ export const getAllMonstersWithDetails = cache(async () => {
   }
 });
 
-export const getMonsterWithDetails = cache(
-  async (number: string /* slug: string */) => {
-    try {
-      const monsterDetail = await prisma.monsters.findFirst({
-        where: { number /* slug */ },
-        include: {
-          element: true,
-          additionalElement: true,
-          weaknesses: true,
-          creator: true,
-          illustrator: true,
-        },
-      });
-      return monsterDetail;
-    } catch (error) {
-      console.error("getAllMonstersWithDetails error:", error);
-      return null;
-    }
-  },
-);
+export const getMonsterWithDetails = cache(async (slug: string) => {
+  try {
+    const monsterDetail = await prisma.monsters.findFirst({
+      where: { slug },
+      include: {
+        element: true,
+        additionalElement: true,
+        weaknesses: true,
+        creator: true,
+        illustrator: true,
+      },
+    });
+    return monsterDetail;
+  } catch (error) {
+    console.error("getAllMonstersWithDetails error:", error);
+    return null;
+  }
+});

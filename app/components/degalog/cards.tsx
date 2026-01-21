@@ -57,11 +57,10 @@ export default function Cards({ query, currentPage, data }: CardsProps) {
     <div className="w-full flex flex-col gap-[30px]">
       <div className="monster-cards grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-[24px]">
         {data.map((monster, i) => {
-          const monsterNumber = monster.number;
           return (
             <Link
-              href={`/degalog/${monsterNumber}`}
-              key={monsterNumber}
+              href={`/degalog/${monster.slug}`}
+              key={monster.slug}
               className="monster-card bg-white rounded-[16px] shadow-card overflow-hidden flex flex-col group p-[20px] gap-[20px] w-full hover:scale-105 active:scale-95 transition-all duration-300"
               onClick={() => handleCardClick(monster)}>
               <div className="monster-card-image relative bg-neutral-100 aspect-square w-full flex items-start justify-center rounded-[12px] overflow-hidden">

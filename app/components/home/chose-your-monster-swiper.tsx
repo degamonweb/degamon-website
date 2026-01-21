@@ -38,7 +38,7 @@ interface ChoseYourMonsterSwiperProps {
 }
 
 export default function ChoseYourMonsterSwiper(
-  props: ChoseYourMonsterSwiperProps
+  props: ChoseYourMonsterSwiperProps,
 ) {
   const [slidesPerView, setSlidesPerView] = useState(4);
   const maxPreviewCard = slidesPerView === 1 ? 3 : 2 * slidesPerView;
@@ -82,8 +82,8 @@ export default function ChoseYourMonsterSwiper(
         {previewData.map((monster, i) => {
           return (
             <Link
-              href={`/degalog/${monster.number}`}
-              key={monster.number}
+              href={`/degalog/${monster.slug}`}
+              key={monster.slug}
               className="monster-card bg-white rounded-[16px] shadow-card overflow-hidden flex flex-col group p-[20px] gap-[20px] w-full hover:scale-105 transition-transform">
               <div
                 className="monster-card-image relative bg-neutral-100 aspect-square w-full flex items-start justify-center rounded-[12px] overflow-hidden"
