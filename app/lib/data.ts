@@ -220,7 +220,7 @@ export const getMonsterWithDetails = cache(async (slug: string) => {
     });
     return monsterDetail;
   } catch (error) {
-    console.error("getAllMonstersWithDetails error:", error);
+    console.error("getMonsterWithDetails error:", error);
     return null;
   }
 });

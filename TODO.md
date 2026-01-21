@@ -241,6 +241,6 @@ Optimasi SEO:
 ## 21 Januari 2025
 
 - Buat repo untuk lingkungan testing (done)
-- Implementasi SSG pada /degalog/[id]/page.tsx (testing)
-- Implementasi memoization pada /degalog/[id]/page.tsx
+- Implementasi SSG pada /degalog/[id]/page.tsx (preview)
+- Implementasi memoization pada /degalog/[id]/page.tsx (in progress)
 - Ubah URL halaman detail dari /degalog/[id] menjadi /degalog/[slug]
