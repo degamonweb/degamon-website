@@ -81,7 +81,7 @@ export async function generateStaticParams() {
   const monsters = await getAllMonstersWithDetails();
 
   return monsters.map((monster) => ({
-    slug: monster.slug,
+    id: monster.number,
   }));
 }
 
