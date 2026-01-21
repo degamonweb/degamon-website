@@ -175,7 +175,7 @@ Blockers:
 - Tambahkan redirect untuk degamon-rose.vercel.app
 - Atasi tech debt yang ditandai TODO
 
-# 9 Januari 2025
+## 9 Januari 2025
 
 1. (done) Desain Kartu 3 limited di carousle - Landing Page
 2. (done) Tokens darknessElementLabel-bgColorSolid : #E9D9FD;
@@ -215,7 +215,7 @@ Ngga terlalu penting:
 
 - (done) Rifky: oiyo zoom-in card monster e iku sedikut kurangono titik lek ngezoom
 
-# 12, 13, 18 Januari 2025
+## 12, 13, 18 Januari 2025
 
 - Integrasi google analytics:
   1. Tambahkan console.log(params) terlebih dahulu untuk memastikan data yang akan dikirim valid (done)
@@ -225,16 +225,22 @@ Ngga terlalu penting:
 
 - Cari penyebab FPS drop pada halaman home (done)
 
-# 19 Januari 2025
+## 19 Januari 2025
 
 Optimasi SEO:
 
 - Metadata statis/dinamis di setiap page.tsx (done)
 - Sesuaikan isi konten metadata dengan Degamon (done)
 
-# 20 Januari 2025
+## 20 Januari 2025
 
 - Tambahkan breadcrumb pada Degalog (done)
 - Tambahkan JSON-LD untuk halaman detail monster (done)
-- Tambahkan kolom slug pada tabel monster pada DB
+- Tambahkan kolom slug pada tabel monster pada DB (done)
+
+## 21 Januari 2025
+
+- Buat repo untuk lingkungan testing
 - Ubah URL halaman detail dari /degalog/[id] menjadi /degalog/[slug]
+- Implementasi memoization pada /degalog/[id]/page.tsx
+- Implementasi SSG pada /degalog/[id]/page.tsx
