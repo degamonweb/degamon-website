@@ -1,5 +1,4 @@
 import HomeNavbar from "./home-navbar";
-
 import { CompassRoseIcon } from "@phosphor-icons/react/dist/ssr";
 import ScrollToDownLink from "./scroll-to-down-link";
 import HomeCTALinks from "./home-cta-links";
@@ -10,7 +9,7 @@ export default function Hero() {
     <>
       <div className="top-section w-full max-w-[1536px] mx-auto relative">
         <div className="home-section relative w-full flex flex-col gap-[30px] lg:gap-[10px] rounded-xl rounded-bl-none rounded-br-none z-10">
-          <div className="absolute w-full h-full -z-1">
+          <div className="hero-bg-container absolute w-full h-full -z-1">
             {/* Mobile */}
             <Image
               src="/assets/home/bg-hero-transparent-mobile.webp"
