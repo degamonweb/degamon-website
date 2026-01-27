@@ -13,6 +13,26 @@ import { hiddenMonsterNames } from "@/lib/degamonData";
 import { MonsterElement, MonsterWeaknessElement } from "../monster-element";
 import { sendSelectMonsterEvent } from "@/lib/ga";
 
+// Data monster tiruan untuk demonstrasi
+const monsters = [
+  { id: 1, name: "Lumery", likes: 100, label: "Segera Hadir" },
+  { id: 2, name: "Lumery", likes: 100, label: "Baru" },
+  { id: 3, name: "Lumery", likes: 100, label: "Baru" },
+  { id: 4, name: "Lumery", likes: 100, label: null },
+  { id: 5, name: "Lumery", likes: 100, label: null },
+  { id: 6, name: "Lumery", likes: 100, label: null },
+  { id: 7, name: "Lumery", likes: 100, label: null },
+  { id: 8, name: "Lumery", likes: 100, label: null },
+  { id: 9, name: "Lumery", likes: 100, label: null },
+  { id: 10, name: "Lumery", likes: 100, label: null },
+  { id: 11, name: "Lumery", likes: 100, label: null },
+  { id: 12, name: "Lumery", likes: 100, label: null },
+  { id: 13, name: "Lumery", likes: 100, label: null },
+  { id: 14, name: "Lumery", likes: 100, label: null },
+  { id: 15, name: "Lumery", likes: 100, label: null },
+  { id: 16, name: "Lumery", likes: 100, label: null },
+];
+
 interface ChoseYourMonsterSwiperProps {
   data: MonsterWithDetails[];
 }
@@ -72,7 +92,7 @@ export default function ChoseYourMonsterSwiper(
                   src={monster.artsImage ?? ""}
                   alt={monster.name}
                   fill
-                  sizes="(max-width: 768px) 90vw, (max-width: 1024px) 30vw, 23vw"
+                  sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-cover rounded-[12px] transition-transform duration-500 group-hover:scale-110"
                 />
                 <div className="absolute top-[10px] left-[10px] right-[10px] flex justify-between items-start">
