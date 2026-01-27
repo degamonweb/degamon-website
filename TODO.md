@@ -241,6 +241,11 @@ Optimasi SEO:
 ## 21 Januari 2025
 
 - Buat repo untuk lingkungan testing (done)
-- Implementasi SSG pada /degalog/[id]/page.tsx (preview)
-- Implementasi memoization pada /degalog/[id]/page.tsx (preview)
-- Ubah URL halaman detail dari /degalog/[id] menjadi /degalog/[slug] (preview)
+- Implementasi SSG pada /degalog/[id]/page.tsx (done)
+- Implementasi memoization pada /degalog/[id]/page.tsx (done)
+- Ubah URL halaman detail dari /degalog/[id] menjadi /degalog/[slug] (done)
+
+## 27 Januari 2025
+
+- Optimasi performa lighthouse yang belum optimal
+- Ubah environtment production menjadi preview pada domain degamonverse-test.vercel.app
