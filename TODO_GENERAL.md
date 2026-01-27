@@ -2,6 +2,6 @@
 
 ## 21 Januari 2025
 
-- Optimasi koneksi dan query DB
-- Implementasi caching agar tidak overload koneksi DB
+- Optimasi koneksi dan query DB (done)
+- Implementasi caching agar tidak overload koneksi DB (done)
 - Uji coba traffic
