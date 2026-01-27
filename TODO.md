@@ -249,3 +249,4 @@ Optimasi SEO:
 
 - Optimasi performa lighthouse yang belum optimal
 - Ubah environtment production menjadi preview pada domain degamonverse-test.vercel.app
+-
