@@ -1,5 +1,5 @@
 import HomeNavbar from "./home-navbar";
-
+import Image from "next/image";
 import { CompassRoseIcon } from "@phosphor-icons/react/dist/ssr";
 import ScrollToDownLink from "./scroll-to-down-link";
 import HomeCTALinks from "./home-cta-links";
@@ -8,51 +8,67 @@ export default function Hero() {
   return (
     <>
       <div className="top-section w-full max-w-[1536px] mx-auto relative">
-        <div
-          className="home-section relative w-full flex flex-col gap-[30px] lg:gap-[10px] bg-[url(/assets/home/bg-hero-transparent-mobile.webp)] md:bg-[url(/assets/home/bg-hero-transparent.webp)] bg-no-repeat rounded-xl rounded-bl-none rounded-br-none z-10"
-          style={{ backgroundSize: "100% 100%" }}>
-          <div className="absolute flex justify-center items-center w-full h-[40px]">
-            <div
-              className="w-[52px] md:w-[74px] lg:w-[90px] h-[24px] md:h-[34px] lg:h-[41px] bg-[url(/assets/degamon-logo.webp)] bg-no-repeat"
-              style={{ backgroundSize: "100% 100%" }}></div>
-          </div>
-          {/* navbarSection */}
-          <HomeNavbar />
-          <div className="content-section gap-[40px] flex flex-col items-center">
-            <div className="title-container flex flex-col gap-[20px] px-[24px]">
-              <div className="label-section-wrapper flex justify-center">
-                <div className="font-sans-paragraph font-medium text-[8px] lg:text-[10px] leading-4 text-center text-neutral-500 w-[153px] lg:w-[160px] h-[24px] bg-neutral-200 border-[1px] border-neutral-300 flex justify-center items-center gap-[4px] rounded-[999px]">
-                  <CompassRoseIcon className="shrink-0 w-[10px] lg:w-[10px] h-[10px] lg:h-[10px]" />
-                  Petualangan Dimulai
+        <div className="home-section relative w-full flex flex-col gap-[30px] lg:gap-[10px] rounded-xl rounded-bl-none rounded-br-none z-10">
+          <Image
+            src="/assets/home/bg-hero-transparent-mobile.webp"
+            alt="Degamon Hero Background"
+            fill
+            sizes="100vw"
+            priority
+            className="object-cover -z-10 md:hidden"
+          />
+          <Image
+            src="/assets/home/bg-hero-transparent.webp"
+            alt="Degamon Hero Background"
+            fill
+            sizes="100vw"
+            priority
+            className="object-cover -z-10 hidden md:block"
+          />
+          <div className="relative z-10">
+            <div className="absolute flex justify-center items-center w-full h-[40px]">
+              <div
+                className="w-[52px] md:w-[74px] lg:w-[90px] h-[24px] md:h-[34px] lg:h-[41px] bg-[url(/assets/degamon-logo.webp)] bg-no-repeat"
+                style={{ backgroundSize: "100% 100%" }}></div>
+            </div>
+            {/* navbarSection */}
+            <HomeNavbar />
+            <div className="content-section gap-[40px] flex flex-col items-center">
+              <div className="title-container flex flex-col gap-[20px] px-[24px]">
+                <div className="label-section-wrapper flex justify-center">
+                  <div className="font-sans-paragraph font-medium text-[8px] lg:text-[10px] leading-4 text-center text-neutral-500 w-[153px] lg:w-[160px] h-[24px] bg-neutral-200 border-[1px] border-neutral-300 flex justify-center items-center gap-[4px] rounded-[999px]">
+                    <CompassRoseIcon className="shrink-0 w-[10px] lg:w-[10px] h-[10px] lg:h-[10px]" />
+                    Petualangan Dimulai
+                  </div>
+                </div>
+                <div className="title-text-wrapper flex flex-col gap-0 lg:gap-[10px]">
+                  <div className="flex justify-center">
+                    <h1 className="w-full max-w-[350px] md:max-w-[1020px] text-center font-sans-headline text-[42px] md:text-[56px] lg:text-[72px] leading-10.5 md:leading-16 text-red-500 drop-shadow-lg">
+                      DEGAMON TELAH RILIS!
+                    </h1>
+                  </div>
+                  <div className="flex justify-center">
+                    <h2 className="hidden md:block w-full max-w-[1020px] text-center font-sans-headline text-[56px] lg:text-[72px] leading-16 text-white drop-shadow-xs">
+                      SAATNYA BERKENALAN SAMA PARA MONSTER
+                    </h2>
+                  </div>
+                  <div className="flex justify-center">
+                    <h3 className="w-full max-w-[350px] md:max-w-[640px] lg:max-w-[840px] text-center font-sans-paragraph font-semibold text-[10px] md:text-[14px] lg:text-[16px] leading-3.5 md:leading-5 lg:leading-6 text-white drop-shadow-lg">
+                      Degamon Kini Resmi Diluncurkan! Temui Berbagai Monster Unik
+                      dan Mulai Koleksi Monster Pertamamu Di Fitur Degalog. Cari
+                      Tahu Kekuatan, Elemen, dan Kisah di Balik Tiap Karakter.
+                      Semua Menunggumu Untuk Dijelajahi!
+                    </h3>
+                  </div>
                 </div>
               </div>
-              <div className="title-text-wrapper flex flex-col gap-0 lg:gap-[10px]">
-                <div className="flex justify-center">
-                  <h1 className="w-full max-w-[350px] md:max-w-[1020px] text-center font-sans-headline text-[42px] md:text-[56px] lg:text-[72px] leading-10.5 md:leading-16 text-red-500 drop-shadow-lg">
-                    DEGAMON TELAH RILIS!
-                  </h1>
-                </div>
-                <div className="flex justify-center">
-                  <h2 className="hidden md:block w-full max-w-[1020px] text-center font-sans-headline text-[56px] lg:text-[72px] leading-16 text-white drop-shadow-xs">
-                    SAATNYA BERKENALAN SAMA PARA MONSTER
-                  </h2>
-                </div>
-                <div className="flex justify-center">
-                  <h3 className="w-full max-w-[350px] md:max-w-[640px] lg:max-w-[840px] text-center font-sans-paragraph font-semibold text-[10px] md:text-[14px] lg:text-[16px] leading-3.5 md:leading-5 lg:leading-6 text-white drop-shadow-lg">
-                    Degamon Kini Resmi Diluncurkan! Temui Berbagai Monster Unik
-                    dan Mulai Koleksi Monster Pertamamu Di Fitur Degalog. Cari
-                    Tahu Kekuatan, Elemen, dan Kisah di Balik Tiap Karakter.
-                    Semua Menunggumu Untuk Dijelajahi!
-                  </h3>
-                </div>
+              <div className="home-cta-section flex flex-col md:flex-row gap-[16px] md:gap-[40px]">
+                <HomeCTALinks />
               </div>
             </div>
-            <div className="home-cta-section flex flex-col md:flex-row gap-[16px] md:gap-[40px]">
-              <HomeCTALinks />
+            <div className="scroll-cta-section flex justify-center px-[10px] pt-[20px] pb-[40px]">
+              <ScrollToDownLink />
             </div>
-          </div>
-          <div className="scroll-cta-section flex justify-center px-[10px] pt-[20px] pb-[40px]">
-            <ScrollToDownLink />
           </div>
         </div>
       </div>
