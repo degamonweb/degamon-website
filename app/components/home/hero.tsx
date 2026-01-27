@@ -3,18 +3,33 @@ import HomeNavbar from "./home-navbar";
 import { CompassRoseIcon } from "@phosphor-icons/react/dist/ssr";
 import ScrollToDownLink from "./scroll-to-down-link";
 import HomeCTALinks from "./home-cta-links";
+import Image from "next/image";
 
 export default function Hero() {
   return (
     <>
       <div className="top-section w-full max-w-[1536px] mx-auto relative">
-        <div
-          className="home-section relative w-full flex flex-col gap-[30px] lg:gap-[10px] bg-[url(/assets/home/bg-hero-transparent-mobile.webp)] md:bg-[url(/assets/home/bg-hero-transparent.webp)] bg-no-repeat rounded-xl rounded-bl-none rounded-br-none z-10"
-          style={{ backgroundSize: "100% 100%" }}>
+        <div className="home-section relative w-full flex flex-col gap-[30px] lg:gap-[10px] rounded-xl rounded-bl-none rounded-br-none z-10">
+          <div className="absolute w-full h-full -z-1">
+            {/* Mobile */}
+            <Image
+              src="/assets/home/bg-hero-transparent-mobile.webp"
+              alt="Gambar Latar Belakang Hero Degamon"
+              fill
+              className="md:hidden"
+            />
+            {/* Desktop */}
+            <Image
+              src="/assets/home/bg-hero-transparent.webp"
+              alt="Gambar Latar Belakang Hero Degamon"
+              fill
+              className="hidden md:block"
+            />
+          </div>
           <div className="absolute flex justify-center items-center w-full h-[40px]">
-            <div
-              className="w-[52px] md:w-[74px] lg:w-[90px] h-[24px] md:h-[34px] lg:h-[41px] bg-[url(/assets/degamon-logo.webp)] bg-no-repeat"
-              style={{ backgroundSize: "100% 100%" }}></div>
+            <div className="relative w-[52px] md:w-[74px] lg:w-[90px] h-[24px] md:h-[34px] lg:h-[41px]">
+              <Image src="/assets/degamon-logo.webp" alt="Logo Degamon" fill />
+            </div>
           </div>
           {/* navbarSection */}
           <HomeNavbar />
