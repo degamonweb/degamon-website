@@ -1,4 +1,3 @@
-// chose-your-monster.tsx
 "use client";
 
 import {
@@ -16,26 +15,6 @@ import {
   translateElementName,
 } from "@/lib/elementUtils";
 
-// --- DATA STATIS ---
-const ELEMENT_NAMES = [
-  "Api",
-  "Air",
-  "Tumbuhan",
-  "Tanah",
-  "Kegelapan",
-  "Listrik",
-  "Netral",
-  "Baja",
-  "Psikis",
-];
-const STATS = [
-  "HP",
-  "Serangan",
-  "Serangan Spesial",
-  "Bertahan",
-  "Bertahan Spesial",
-  "Kecepatan",
-];
 export const SORT_OPTIONS = [
   "A sampai Z",
   "Z sampai A",
@@ -56,28 +35,20 @@ type ChoseYourMonsterProps = {
   setSortBy: (data: string[]) => void;
 };
 
-// --- KOMPONEN UTAMA ---
 export default function ChoseYourMonster(props: ChoseYourMonsterProps) {
-  // State untuk menyimpan pilihan user
-  // const [filterElements, setFilterElements] = useState<string[]>([]);
-  // const [filterStats, setFilterStats] = useState<string[]>([]);
-  // const [filterWeakness, setFilterWeakness] = useState<string[]>([]);
-  // const defaultSortBy = ["A sampai Z"];
-  // const [sortBy, setSortBy] = useState<string[]>(defaultSortBy);
-
   const indoElementNames = props.elements.map(
-    (element) => element.indonesian_name
+    (element) => element.indonesian_name,
   );
 
   const indoFilterElements = props.filterElements
     .map((elementName) =>
-      reverseTranslateElementName(elementName, props.elements)
+      reverseTranslateElementName(elementName, props.elements),
     )
     .filter((s) => s !== null);
 
   const indoFilterWeakness = props.filterWeakness
     .map((elementName) =>
-      reverseTranslateElementName(elementName, props.elements)
+      reverseTranslateElementName(elementName, props.elements),
     )
     .filter((s) => s !== null);
 
@@ -97,7 +68,6 @@ export default function ChoseYourMonster(props: ChoseYourMonsterProps) {
 
   return (
     <div className="chose-your-monster flex flex-col gap-[20px] md:gap-[40px] p-[20px] md:p-[30px] bg-white rounded-[12px] border border-neutral-300">
-      {/* Baris Judul */}
       <div className="flex justify-between items-center">
         <div className="flex items-center gap-[10px]">
           <div className="bg-red-500 text-white rounded-[4px] hidden md:flex items-center justify-center w-[30px] h-[30px]">
@@ -115,10 +85,8 @@ export default function ChoseYourMonster(props: ChoseYourMonsterProps) {
         </Link>
       </div>
 
-      {/* Baris Tombol Filter */}
       <div className="flex justify-between items-center gap-[10px] flex-wrap relative z-10">
         <div className="flex gap-[10px] lg:gap-[16px] flex-wrap">
-          {/* Dropdown 1: Elemen */}
           <FilterDropdown
             key={`home-filter-element-${props.filterElements.join()}`}
             label="Elemen"
@@ -158,7 +126,6 @@ export default function ChoseYourMonster(props: ChoseYourMonsterProps) {
           />
         </div>
 
-        {/* Dropdown 4: Urutkan (Align Right & Mode Radio) */}
         <div className="">
           <FilterDropdown
             key={`home-sort-${props.sortBy.join()}`}

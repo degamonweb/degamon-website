@@ -11,11 +11,7 @@ import {
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { BASE_URL } from "../lib/env";
 
-// export const getAbsolutePath = (relativePath: string) => {
-//   const baseURL =
-//     process.env.NEXT_PUBLIC_BASE_URL || "https://degaverse.vercel.app";
-//   const fullURL =
-// };
+
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
@@ -82,7 +78,6 @@ export default function RootLayout({
 
   return (
     <html lang="id">
-      {/* <GoogleTagManager gtmId="GTM-N3L6KNJN" /> */}
       <body
         className={`root-layout ${fontVariables.join(
           " ",

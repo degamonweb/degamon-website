@@ -8,19 +8,7 @@ import {
   getMonsterWithDetails,
 } from "@/app/lib/data";
 
-// export const metadata: Metadata = {
-//   title: "Detail Monster - Degamon",
-//   description: "Halaman Detail Monster Degamon",
-// };
 
-// export const metadata: Metadata = {
-//   title: "Beranda",
-//   description:
-//     "Selamat datang di Degamon. Mulai petualanganmu, cari monster favoritmu di Degalog, dan temukan berbagai ilustrasi menarik dari komunitas.",
-//   alternates: {
-//     canonical: "/",
-//   },
-// };
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -78,15 +66,7 @@ export async function generateStaticParams() {
 }
 
 export default async function Page({ params }: Props) {
-  // const monster
 
-  // const getMonsterDetail = (id: string): Degamon | undefined => {
-  //   const monsterNumber = parseInt(id);
-  //   const monster = degamonData.find(
-  //     (monster) => monster.number === monsterNumber
-  //   );
-  //   return monster;
-  // };
 
   const { slug } = await params;
   const monsterDetail = await getMonsterWithDetails(slug);

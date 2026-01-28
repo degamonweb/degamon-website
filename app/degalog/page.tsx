@@ -27,8 +27,7 @@ export default async function Degalog(props: {
       illustrator: true,
     },
   });
-  // const monsters: MonsterWithDetails[] = [];
-  // console.log("monsters", monsters);
+
   const elements = await prisma.elements.findMany();
 
   return <DegalogMain monsters={monsters} elements={elements} />;

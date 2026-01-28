@@ -17,8 +17,6 @@ export default function OverviewCardsSwiper({
 }: {
   monsters: MonsterWithDetails[];
 }) {
-  // const { width } = useWindowSize();
-  // const slidesPerView = width && width >= 768 ? 3 : 1;
   const initialSlideIndex = 0;
   const hiddenMonsters: MonsterWithDetails[] = [];
 

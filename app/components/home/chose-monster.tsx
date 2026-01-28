@@ -1,6 +1,5 @@
 "use client";
 
-// chose-monster.tsx
 import { useState } from "react";
 import ChoseYourMonster, { SORT_OPTIONS } from "./chose-your-monster";
 import ChoseYourMonsterSwiper from "./chose-your-monster-swiper";
@@ -8,8 +7,6 @@ import RunningText from "./running-text";
 import NoMonsterFound from "./no-monster-found";
 import { MonsterWithDetails } from "@/app/types";
 import { elements as Element } from "@/generated/prisma/client";
-
-// Define a type for the monster data fetched from Prisma, including all relations.
 
 interface ChoseMonsterProps {
   monsters: MonsterWithDetails[];
@@ -26,14 +23,7 @@ export default function ChoseMonster({
   const defaultSortBy = ["A sampai Z"];
   const [sortBy, setSortBy] = useState<string[]>(defaultSortBy);
 
-  // Use the monsters prop from the database instead of static data
   const sortedDegamonData = [...monsters].sort((a, b) => {
-    // if (sortBy.includes("A sampai Z")) {
-    //   return a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1;
-    // }
-    // return b.name.toLowerCase() < a.name.toLowerCase() ? -1 : 1;
-
-    // TODO: Ubah menjadi lebih otomatis
     switch (sortBy[0]) {
       case SORT_OPTIONS[0]:
         return a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1;
@@ -49,7 +39,6 @@ export default function ChoseMonster({
   });
 
   const filteredDegamonData = sortedDegamonData.filter((degamon) => {
-    // Updated filtering logic for the new data structure
     const elementMatch =
       filterElements.length === 0 ||
       filterElements.some((filter) => {
@@ -67,8 +56,6 @@ export default function ChoseMonster({
         )
       );
 
-    // const statsMatch = filterStats.length === 0 || ...;
-
     return elementMatch && weaknessMatch;
   });
 
@@ -85,14 +72,10 @@ export default function ChoseMonster({
     setSortBy,
   };
 
-  // console.log("Filtered Degamon Data:", filteredDegamonData);
-
   return (
     <>
-      {/* Teks berjalan */}
       <RunningText bgColor="red" text="Berburu Monster, Mulai Sekarang!" />
 
-      {/* Konten Utama */}
       <div className="content-section px-[20px] md:px-[40px]">
         <div className="content-subsection max-w-[1536px] mx-auto flex flex-col gap-[32px] md:gap-[40px]">
           <ChoseYourMonster {...choseYourMonsterProps} />

@@ -13,26 +13,6 @@ import { hiddenMonsterNames } from "@/lib/degamonData";
 import { MonsterElement, MonsterWeaknessElement } from "../monster-element";
 import { sendSelectMonsterEvent } from "@/lib/ga";
 
-// Data monster tiruan untuk demonstrasi
-const monsters = [
-  { id: 1, name: "Lumery", likes: 100, label: "Segera Hadir" },
-  { id: 2, name: "Lumery", likes: 100, label: "Baru" },
-  { id: 3, name: "Lumery", likes: 100, label: "Baru" },
-  { id: 4, name: "Lumery", likes: 100, label: null },
-  { id: 5, name: "Lumery", likes: 100, label: null },
-  { id: 6, name: "Lumery", likes: 100, label: null },
-  { id: 7, name: "Lumery", likes: 100, label: null },
-  { id: 8, name: "Lumery", likes: 100, label: null },
-  { id: 9, name: "Lumery", likes: 100, label: null },
-  { id: 10, name: "Lumery", likes: 100, label: null },
-  { id: 11, name: "Lumery", likes: 100, label: null },
-  { id: 12, name: "Lumery", likes: 100, label: null },
-  { id: 13, name: "Lumery", likes: 100, label: null },
-  { id: 14, name: "Lumery", likes: 100, label: null },
-  { id: 15, name: "Lumery", likes: 100, label: null },
-  { id: 16, name: "Lumery", likes: 100, label: null },
-];
-
 interface ChoseYourMonsterSwiperProps {
   data: MonsterWithDetails[];
 }
@@ -113,23 +93,9 @@ export default function ChoseYourMonsterSwiper(
                     {monster.name}
                   </div>
                   <div className="flex justify-end gap-[5px]">
-                    {/* <div className="complete-label-element w-6 h-6 rounded-[4px] flex items-center justify-center bg-grassElementLabel-bgColorTrasnparent/30 text-grassElement-color border border-grassElement-color">
-                      <LeafIcon width={16} height={16} />
-                    </div>
-                    <div className="complete-label-element w-6 h-6 rounded-[4px] flex items-center justify-center bg-lightningElementLabel-bgColorTrasnparent/30 text-lightningElement-color border border-lightningElement-color">
-                      <LightningIcon width={16} height={16} />
-                    </div> */}
-                    <MonsterElement
-                      // elementName={monster.element.name as MonsterElementName}
-                      element={monster.element}
-                    />
+                    <MonsterElement element={monster.element} />
                     {monster.additionalElement && (
-                      <MonsterElement
-                        // elementName={
-                        //   monster.additionalElement.name as MonsterElementName
-                        // }
-                        element={monster.additionalElement}
-                      />
+                      <MonsterElement element={monster.additionalElement} />
                     )}
                   </div>
                 </div>
@@ -141,11 +107,7 @@ export default function ChoseYourMonsterSwiper(
                     <div className="flex gap-[10px] flex-wrap">
                       {monster.weaknesses.length > 0 ? (
                         monster.weaknesses.map((weakness, i) => (
-                          <MonsterWeaknessElement
-                            key={i}
-                            // elementName={weakness.name as MonsterElementName}
-                            element={weakness}
-                          />
+                          <MonsterWeaknessElement key={i} element={weakness} />
                         ))
                       ) : (
                         <div className="text-neutral-500 texpt-xs">
@@ -154,26 +116,6 @@ export default function ChoseYourMonsterSwiper(
                       )}
                     </div>
                   </div>
-                  {/* <div className="worlds-element-label w-fit flex items-center gap-[5px] p-[10px] rounded-[6px] bg-fireElementLabel-bgColorSolid">
-                        <FireIcon
-                          width={16}
-                          height={16}
-                          className="text-fireElement-color"
-                        />
-                        <span className="font-sans-paragraph text-xs leading-4 text-fireElement-color font-medium">
-                          Api
-                        </span>
-                      </div>
-                      <div className="worlds-element-label w-fit flex items-center gap-[5px] p-[10px] rounded-[6px] bg-waterElementLabel-bgColorSolid">
-                        <DropIcon
-                          width={16}
-                          height={16}
-                          className="text-waterElement-color"
-                        />
-                        <span className="font-sans-paragraph text-xs leading-4 text-waterElement-color font-medium">
-                          Air
-                        </span>
-                      </div> */}
                 </div>
               </div>
             </Link>
@@ -190,28 +132,3 @@ export default function ChoseYourMonsterSwiper(
     </div>
   );
 }
-
-/* <div className="monster-card-stats flex flex-col gap-[10px]">
-                <div className="monster-card-stats-title font-sans-paragraph text-xs leading-4 font-medium text-black">
-                  Statistik
-                </div>
-                <div className="monster-card-stats-grid-wrappers grid grid-cols-3 gap-[5px]">
-                  {[
-                    { Icon: HeartbeatIcon, value: "2500" },
-                    { Icon: SwordIcon, value: "2500" },
-                    { Icon: MagicWandIcon, value: "100%" },
-                    { Icon: WindIcon, value: "2500" },
-                    { Icon: ShieldIcon, value: "2500" },
-                    { Icon: ShieldStarIcon, value: "120%" },
-                  ].map(({ Icon, value }, i) => (
-                    <div
-                      key={i}
-                      className="monster-card-stats-item flex items-center gap-[4px] text-neutral-500">
-                      <Icon width={16} height={16} weight="fill" />
-                      <span className="font-sans-paragraph text-xs leading-5  font-medium">
-                        {value}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div> */

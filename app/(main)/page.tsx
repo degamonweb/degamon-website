@@ -1,6 +1,3 @@
-// import PopularDegamon from "../components/home/popular-degamon";
-// import PopularIllustrators from "../components/home/popular-illustrators";
-// import PopularCollections from "../components/home/popular-collections";
 import prisma from "@/lib/prisma";
 import { Metadata } from "next";
 import HomeMain from "../components/home/home-main";
@@ -24,8 +21,6 @@ export default async function Home() {
       illustrator: true,
     },
   });
-  // const monsters: MonsterWithDetails[] = [];
-  // console.log("monsters", monsters);
   const elements = await prisma.elements.findMany();
 
   return <HomeMain monsters={monsters} elements={elements} />;
