@@ -7,7 +7,6 @@ import { XIcon } from "lucide-react";
 import { capitalize } from "@/lib/utils";
 import { elements as Element } from "@/generated/prisma/client";
 
-
 import { sendApplyFilterEvent } from "@/lib/ga";
 import { MonsterFilterType } from "@/app/types";
 
@@ -109,11 +108,14 @@ export default function FilterDropdown({
         : capitalizedSelected.join(", ")
       : label;
 
+  const ariaLabel = `Tombol ${isSort ? "sortir" : "filter"} ${label.toLowerCase()}`;
+
   return (
     <div className={className} ref={dropdownRef}>
       {/* Tombol Trigger */}
       <button
         onClick={() => setIsOpen(!isOpen)}
+        aria-label={ariaLabel}
         className={`btn flex items-center gap-[5px] md:gap-[10px] px-[10px] md:px-[20px] py-[10px] rounded-[8px] transition-colors duration-200 border border-transparent
           bg-red-500 text-white cursor-pointer hover:bg-red-600 active:scale-95`}>
         {icon}

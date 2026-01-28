@@ -7,7 +7,6 @@ import { XIcon } from "lucide-react";
 import { capitalize } from "@/lib/utils";
 import { elements as Element } from "@/generated/prisma/client";
 
-
 import { MonsterFilterType } from "@/app/types";
 import { sendApplyFilterEvent } from "@/lib/ga";
 
@@ -42,7 +41,7 @@ export default function FilterDropdown({
 }: FilterDropdownProps) {
   if (!isSort && !elements) {
     throw new Error(
-      "'elements' is required in <FilterDropdown /> for isSort = false"
+      "'elements' is required in <FilterDropdown /> for isSort = false",
     );
   }
 
@@ -114,10 +113,15 @@ export default function FilterDropdown({
     ? "btn flex items-center justify-center gap-[5px] md:gap-[10px] px-[16px] md:px-[12px] py-[10px] _aspect-square _md:aspect-auto rounded-[8px] bg-red-500 text-white cursor-pointer hover:bg-red-600 active:scale-95 transition-all duration-300"
     : "btn w-full flex items-center justify-between gap-[5px] md:gap-[10px] px-[10px] md:px-[20px] py-[10px] rounded-[8px] bg-red-500 text-white cursor-pointer hover:bg-red-600 active:scale-95 transition-all duration-300";
 
+  const ariaLabel = `Tombol ${isSort ? "sortir" : "filter"} ${label.toLowerCase()}`;
+
   return (
     <div className={className} ref={dropdownRef}>
       {/* Tombol Trigger */}
-      <button onClick={() => setIsOpen(!isOpen)} className={btnClassName}>
+      <button
+        onClick={() => setIsOpen(!isOpen)}
+        aria-label={ariaLabel}
+        className={btnClassName}>
         <div className="flex items-center justify-between gap-[5px] md:gap-[10px]">
           {icon}
           {!isSort && (

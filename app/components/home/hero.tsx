@@ -15,6 +15,7 @@ export default function Hero() {
               src="/assets/home/bg-hero-transparent-mobile.webp"
               alt="Gambar Latar Belakang Hero Degamon"
               fill
+              priority
               className="md:hidden"
             />
             {/* Desktop */}
@@ -22,6 +23,7 @@ export default function Hero() {
               src="/assets/home/bg-hero-transparent.webp"
               alt="Gambar Latar Belakang Hero Degamon"
               fill
+              priority
               className="hidden md:block"
             />
           </div>

@@ -68,6 +68,7 @@ export default function Cards({ query, currentPage, data }: CardsProps) {
                   src={monster.artsImage ?? ""}
                   alt={monster.name}
                   fill
+                  priority={i === 0}
                   sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-cover rounded-[12px] transition-transform duration-500 group-hover:scale-110"
                 />

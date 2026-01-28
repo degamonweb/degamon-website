@@ -245,7 +245,16 @@ Optimasi SEO:
 - Implementasi memoization pada /degalog/[id]/page.tsx (done)
 - Ubah URL halaman detail dari /degalog/[id] menjadi /degalog/[slug] (done)
 
-## 27 Januari 2025
+## 27, 28 Januari 2025
 
+- Menambahkan APP_ENV=test pada .env dan vercel akun degaverse-test.vercel.app, ubah semua process.env.NODE_ENV menjadi process.env.APP_ENV
 - Optimasi performa lighthouse yang belum optimal
-- Ubah environtment production menjadi preview pada domain degamonverse-test.vercel.app
+- Integrasi google search console (GSC)
+- Tambahkan property sizes pada semua <Image /> - All page
+- Urutkan heading h1, h2, h3, ... - All page
+- Tambahkan dynamic import menggunakan next/dynamic untuk memuat komponen hanya ketika dibutuhkan - Home, Degalog
+- Hapus kode yang tidak digunakan - All page
+
+## Selanjutnya
+
+- Optimasi "network dependency tree", hindari chaining critical request, by reducing the length of chains, reducing the download size of resources, or deferring the download of unnecessary resources to improve page load. - Home, Degalog
