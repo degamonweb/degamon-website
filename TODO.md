@@ -253,7 +253,7 @@ Optimasi SEO:
 - (done) Tambahkan property sizes pada semua <Image /> - All page
 - (done) Urutkan heading h1, h2, h3, ... - All page
 - Tambahkan dynamic import menggunakan next/dynamic untuk memuat komponen hanya ketika dibutuhkan - Home, Degalog
-- Hapus kode yang tidak digunakan - All page
+- (done) Hapus kode yang tidak digunakan - All page
 
 ## Selanjutnya
 
