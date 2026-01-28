@@ -11,8 +11,6 @@ import {
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { BASE_URL } from "../lib/env";
 
-
-
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
@@ -74,7 +72,7 @@ export default function RootLayout({
     openSans.variable,
     merriweather.variable,
   ];
-  const isProduction = process.env.APP_ENV === "production";
+  const isProduction = process.env.NEXT_PUBLIC_APP_ENV === "production";
 
   return (
     <html lang="id">

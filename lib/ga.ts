@@ -92,7 +92,7 @@ type SendEventParams =
   | SendSubmitMonsterFailedEventParams;
 
 const sendEvent = (eventName: string, params: SendEventParams) => {
-  if (process.env.APP_ENV !== "production") {
+  if (process.env.NEXT_PUBLIC_APP_ENV !== "production") {
     console.log(
       "GA event won't be triggered on development and testing environment",
     );

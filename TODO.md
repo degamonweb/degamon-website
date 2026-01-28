@@ -247,7 +247,7 @@ Optimasi SEO:
 
 ## 27, 28 Januari 2025
 
-- (preview) Menambahkan APP_ENV=test pada vercel akun degaverse-test.vercel.app, tambahkan APP_ENV=production pada akun degaverse.vercel.app, ubah semua process.env.NODE_ENV menjadi process.env.APP_ENV
+- (preview) Menambahkan APP_ENV=test pada vercel akun degaverse-test.vercel.app, tambahkan APP_ENV=production pada akun degaverse.vercel.app, ubah semua process.env.NODE_ENV menjadi process.env.NEXT_PUBLIC_APP_ENV
 - (done) Tambahkan property sizes pada semua <Image /> - All page
 - (done) Urutkan heading h1, h2, h3, ... - All page
 - (done) Hapus kode yang tidak digunakan - All page
