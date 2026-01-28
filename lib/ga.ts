@@ -96,6 +96,7 @@ const sendEvent = (eventName: string, params: SendEventParams) => {
     console.log(
       "GA event won't be triggered on development and testing environment",
     );
+    console.log("Current environment:", process.env.APP_ENV);
     return;
   }
   sendGAEvent("event", eventName, params);
