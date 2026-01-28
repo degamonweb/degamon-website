@@ -92,8 +92,10 @@ type SendEventParams =
   | SendSubmitMonsterFailedEventParams;
 
 const sendEvent = (eventName: string, params: SendEventParams) => {
-  if (process.env.APP_ENV === "development") {
-    console.log("GA event won't be triggered on development");
+  if (process.env.APP_ENV !== "production") {
+    console.log(
+      "GA event won't be triggered on development and testing environment",
+    );
     return;
   }
   sendGAEvent("event", eventName, params);
@@ -112,7 +114,7 @@ export const sendClickCTAEvent = (params: SendClickCTAEventParams) => {
  * @param {SendViewHomeSectionEventParams} params - Identifikasi section yang dilihat.
  */
 export const sendViewHomeSectionEvent = (
-  params: SendViewHomeSectionEventParams
+  params: SendViewHomeSectionEventParams,
 ) => {
   sendEvent("view_home_section", params);
 };
@@ -122,7 +124,7 @@ export const sendViewHomeSectionEvent = (
  * @param {SendSearchMonsterEventParams} params - Keyword, panjang kata, dan status hasil pencarian.
  */
 export const sendSearchMonsterEvent = (
-  params: SendSearchMonsterEventParams
+  params: SendSearchMonsterEventParams,
 ) => {
   sendEvent("search_monster", params);
 };
@@ -140,7 +142,7 @@ export const sendApplyFilterEvent = (params: SendApplyFilterEventParams) => {
  * @param {SendSelectMonsterEventParams} params - ID monster, nama, dan sumber klik.
  */
 export const sendSelectMonsterEvent = (
-  params: SendSelectMonsterEventParams
+  params: SendSelectMonsterEventParams,
 ) => {
   sendEvent("select_monster", params);
 };
@@ -150,7 +152,7 @@ export const sendSelectMonsterEvent = (
  * @param {SendViewMonsterDetailEventParams} params - ID dan nama monster.
  */
 export const sendViewMonsterDetailEvent = (
-  params: SendViewMonsterDetailEventParams
+  params: SendViewMonsterDetailEventParams,
 ) => {
   sendEvent("view_monster_detail", params);
 };
@@ -160,7 +162,7 @@ export const sendViewMonsterDetailEvent = (
  * @param {SendEngageMonsterEventParams} params - Jenis aksi dan ID monster.
  */
 export const sendEngageMonsterEvent = (
-  params: SendEngageMonsterEventParams
+  params: SendEngageMonsterEventParams,
 ) => {
   sendEvent("engage_monster", params);
 };
@@ -177,7 +179,7 @@ export const sendRegisterAccountEvent = () => {
  * @param {SendSubmitMonsterEventParams} params - ID dan nama monster yang disubmit.
  */
 export const sendSubmitMonsterEvent = (
-  params: SendSubmitMonsterEventParams
+  params: SendSubmitMonsterEventParams,
 ) => {
   sendEvent("submit_monster", params);
 };
@@ -187,7 +189,7 @@ export const sendSubmitMonsterEvent = (
  * @param {SendSubmitMonsterFailedEventParams} params - Alasan kegagalan.
  */
 export const sendSubmitMonsterFailedEvent = (
-  params: SendSubmitMonsterFailedEventParams
+  params: SendSubmitMonsterFailedEventParams,
 ) => {
   sendEvent("submit_monster_failed", params);
 };
