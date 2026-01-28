@@ -23,6 +23,7 @@ export default function Navbar() {
               src="/assets/degamon-logo-large.webp"
               alt="Logo Degamon"
               fill
+              sizes="(max-width: 767px) 87px, 120px"
             />
           </Link>
         </div>

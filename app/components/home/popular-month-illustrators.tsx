@@ -27,6 +27,7 @@ export default function PopularMonthIllustrator() {
             width={42}
             height={42}
             alt=""
+            sizes="42px"
             className="rounded-[4px] shrink-0"
           />
           <div className="profile-details flex flex-col gap-[2px]">
@@ -94,6 +95,7 @@ export default function PopularMonthIllustrator() {
             width={42}
             height={42}
             alt=""
+            sizes="42px"
             className="rounded-[4px] shrink-0"
           />
           <div className="profile-details flex flex-col gap-[2px]">

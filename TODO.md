@@ -247,10 +247,10 @@ Optimasi SEO:
 
 ## 27, 28 Januari 2025
 
-- Menambahkan APP_ENV=test pada vercel akun degaverse-test.vercel.app, tambahkan APP_ENV=production pada akun degaverse.vercel.app, ubah semua process.env.NODE_ENV menjadi process.env.APP_ENV (preview)
+- (preview) Menambahkan APP_ENV=test pada vercel akun degaverse-test.vercel.app, tambahkan APP_ENV=production pada akun degaverse.vercel.app, ubah semua process.env.NODE_ENV menjadi process.env.APP_ENV
 - Optimasi performa lighthouse yang belum optimal
 - Integrasi google search console (GSC)
-- Tambahkan property sizes pada semua <Image /> - All page
+- (done) Tambahkan property sizes pada semua <Image /> - All page
 - Urutkan heading h1, h2, h3, ... - All page
 - Tambahkan dynamic import menggunakan next/dynamic untuk memuat komponen hanya ketika dibutuhkan - Home, Degalog
 - Hapus kode yang tidak digunakan - All page

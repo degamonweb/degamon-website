@@ -114,6 +114,7 @@ export default function PopularCollectionsSwiper({
                     width={60}
                     height={60}
                     alt=""
+                    sizes="60px"
                     className="rounded-[8px] shrink-0"
                   />
                   <div className="profile-details flex flex-col gap-[2px]">
@@ -141,6 +142,7 @@ export default function PopularCollectionsSwiper({
                     src="/assets/collection-card1.png"
                     alt=""
                     fill
+                    sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
                     className="image-cover image-center rounded-[12px]"
                   />
                 </div>
@@ -151,6 +153,7 @@ export default function PopularCollectionsSwiper({
                         src="/assets/collection-card2.png"
                         alt=""
                         fill
+                        sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
                         className="image-cover image-center rounded-[12px]"
                       />
                     </div>
@@ -159,6 +162,7 @@ export default function PopularCollectionsSwiper({
                         src="/assets/collection-card3.png"
                         alt=""
                         fill
+                        sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
                         className="image-cover image-center rounded-[12px]"
                       />
                     </div>
@@ -168,6 +172,7 @@ export default function PopularCollectionsSwiper({
                       src="/assets/collection-card4.png"
                       alt=""
                       fill
+                      sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
                       className="image-cover image-center rounded-[12px]"
                     />
                   </div>

@@ -14,6 +14,7 @@ interface HoloCardProps {
   disabledBehaviour?: boolean;
   className?: string;
   priority?: boolean;
+  sizes?: string;
 }
 
 export default function HoloCard({
@@ -25,6 +26,7 @@ export default function HoloCard({
   disabledBehaviour = false,
   className,
   priority = true,
+  sizes,
 }: HoloCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -54,7 +56,7 @@ export default function HoloCard({
       cardRef.current.style.setProperty("--bg-x", `${bgX}%`);
       cardRef.current.style.setProperty("--bg-y", `${bgY}%`);
     },
-    [disabledBehaviour]
+    [disabledBehaviour],
   );
 
   const handleMouseLeave = useCallback(() => {
@@ -104,7 +106,7 @@ export default function HoloCard({
       ref={cardRef}
       className={cn(
         "relative z-10 transition-all duration-200 ease-out perspective-1000",
-        className
+        className,
       )}
       style={
         {
@@ -126,6 +128,7 @@ export default function HoloCard({
           width={width}
           height={height}
           alt={alt}
+          sizes={sizes ?? `${width}px`}
           className="w-full h-auto object-cover"
           priority={priority}
         />
@@ -134,7 +137,7 @@ export default function HoloCard({
         {showOverlay && (
           <div
             className={cn(
-              "absolute inset-0 pointer-events-none mix-blend-color-dodge"
+              "absolute inset-0 pointer-events-none mix-blend-color-dodge",
             )}
             style={{
               background: isRare ? rareGradient : limitedGradient,

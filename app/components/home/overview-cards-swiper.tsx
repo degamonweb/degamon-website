@@ -75,6 +75,7 @@ export default function OverviewCardsSwiper({
                   width={300}
                   height={300}
                   alt={monster.name}
+                  sizes="(max-width: 768px) 80vw, 33vw"
                   className="w-full h-auto"
                 />
               </SwiperSlide>

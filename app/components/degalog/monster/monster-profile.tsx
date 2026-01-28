@@ -77,6 +77,7 @@ export default function MonsterProfile({
             src={monster.avatar || ""}
             alt=""
             fill
+            sizes="100px"
             className="monster-avatar rounded-[8px] bg-linear-to-b from-lightningElement-color to-[#95721B]"
           />
         </div>

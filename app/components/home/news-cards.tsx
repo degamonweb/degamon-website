@@ -26,6 +26,7 @@ Kami masih terus mengembangkan fitur-fitur menarik lainnya, termasuk arena perte
                   src="/assets/degamon-bg-red.png"
                   alt=""
                   fill
+                  sizes="(max-width: 767px) 100vw, 240px"
                   className="image-cover image-center rounded-[8px] shrink-0"
                 />
               </div>
@@ -47,6 +48,7 @@ Kami masih terus mengembangkan fitur-fitur menarik lainnya, termasuk arena perte
                           src="/assets/degamon-profile-avatar.png"
                           alt=""
                           fill
+                          sizes="24px"
                           className="image-cover image-center rounded-full"
                         />
                       </div>
@@ -66,6 +68,7 @@ Kami masih terus mengembangkan fitur-fitur menarik lainnya, termasuk arena perte
                         src="/assets/degamon-profile-avatar.png"
                         alt=""
                         fill
+                        sizes="24px"
                         className="image-cover image-center rounded-full"
                       />
                     </div>

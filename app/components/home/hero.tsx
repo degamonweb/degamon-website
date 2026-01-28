@@ -16,6 +16,7 @@ export default function Hero() {
               alt="Gambar Latar Belakang Hero Degamon"
               fill
               priority
+              sizes="(max-width: 767px) 100vw, 0px"
               className="md:hidden"
             />
             {/* Desktop */}
@@ -24,12 +25,18 @@ export default function Hero() {
               alt="Gambar Latar Belakang Hero Degamon"
               fill
               priority
+              sizes="(min-width: 768px) 100vw, 0px"
               className="hidden md:block"
             />
           </div>
           <div className="absolute flex justify-center items-center w-full h-[40px]">
             <div className="relative w-[52px] md:w-[74px] lg:w-[90px] h-[24px] md:h-[34px] lg:h-[41px]">
-              <Image src="/assets/degamon-logo.webp" alt="Logo Degamon" fill />
+              <Image
+                src="/assets/degamon-logo.webp"
+                alt="Logo Degamon"
+                fill
+                sizes="(max-width: 767px) 52px, (max-width: 1023px) 74px, 90px"
+              />
             </div>
           </div>
           {/* navbarSection */}

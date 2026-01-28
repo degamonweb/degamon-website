@@ -84,6 +84,7 @@ export default function MonsterGalleryCard({
                   src={monster.cardImage || ""}
                   alt=""
                   fill
+                  sizes="(max-width: 767px) 375px, 50vw"
                   className="monster-card"
                   style={{ objectFit: "contain" }}
                 />
