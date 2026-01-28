@@ -28,10 +28,10 @@ export default function Overview({
               </div>
               <div className="title-text-wrapper flex flex-col gap-[10px]">
                 <div className="flex justify-center">
-                  <h2 className="w-full max-w-[752px] text-center font-sans-headline text-[38px] md:text-[70px] lg:text-[80px] leading-9.5 md:leading-17.5 lg:leading-20 text-black">
+                  <h3 className="w-full max-w-[752px] text-center font-sans-headline text-[38px] md:text-[70px] lg:text-[80px] leading-9.5 md:leading-17.5 lg:leading-20 text-black">
                     <span className="text-red-500">Waspada!</span> Monster
                     Degamon Baru Telah Lepas ke Arena
-                  </h2>
+                  </h3>
                 </div>
               </div>
             </div>
@@ -56,10 +56,10 @@ export default function Overview({
               </div>
               <div className="title-text-wrapper flex flex-col gap-[10px]">
                 <div className="flex justify-center">
-                  <h2 className="w-full max-w-[752px] text-center font-sans-headline text-[38px] md:text-[70px] lg:text-[80px] leading-9.5 md:leading-17.5 lg:leading-20 text-black">
+                  <h3 className="w-full max-w-[752px] text-center font-sans-headline text-[38px] md:text-[70px] lg:text-[80px] leading-9.5 md:leading-17.5 lg:leading-20 text-black">
                     Jenis <span className="text-red-500">Elemen</span> yang
                     Membentuk Dunia
-                  </h2>
+                  </h3>
                 </div>
               </div>
             </div>

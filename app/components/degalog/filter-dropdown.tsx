@@ -160,9 +160,9 @@ export default function FilterDropdown({
             {/* Header Mobile */}
             <div className="flex items-center justify-between mb-2 relative">
               <div className="w-8" /> {/* Spacer */}
-              <h3 className="text-red-500 font-bold text-lg text-center">
+              <h2 className="text-red-500 font-bold text-lg text-center">
                 Filter {label}
-              </h3>
+              </h2>
               <button
                 onClick={() => setIsOpen(false)}
                 className="w-8 h-8 flex items-center justify-center text-neutral-400 hover:text-neutral-600">

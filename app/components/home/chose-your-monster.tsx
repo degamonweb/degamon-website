@@ -103,9 +103,9 @@ export default function ChoseYourMonster(props: ChoseYourMonsterProps) {
           <div className="bg-red-500 text-white rounded-[4px] hidden md:flex items-center justify-center w-[30px] h-[30px]">
             <CompassRoseIcon width={18} height={18} weight="fill" />
           </div>
-          <div className="font-sans-paragraph text-[18px] lg:text-[20px] font-semibold leading-7 text-red-500">
+          <h2 className="font-sans-paragraph text-[18px] lg:text-[20px] font-semibold leading-7 text-red-500">
             Pilih monster andalanmu!
-          </div>
+          </h2>
         </div>
         <Link
           href="/degalog"

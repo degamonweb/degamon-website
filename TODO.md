@@ -251,7 +251,7 @@ Optimasi SEO:
 - Optimasi performa lighthouse yang belum optimal
 - Integrasi google search console (GSC)
 - (done) Tambahkan property sizes pada semua <Image /> - All page
-- Urutkan heading h1, h2, h3, ... - All page
+- (done) Urutkan heading h1, h2, h3, ... - All page
 - Tambahkan dynamic import menggunakan next/dynamic untuk memuat komponen hanya ketika dibutuhkan - Home, Degalog
 - Hapus kode yang tidak digunakan - All page
 

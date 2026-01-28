@@ -174,9 +174,9 @@
   --tracking-8: 32em;
   --tracking-9: 36em;
   --tracking-7: 28em;
-  --tracking-48: 192em;
-  --tracking-32: 128em;
-  --tracking-5: 20em;
+  --tracking-48: 192px;
+  --tracking-32: 128px;
+  --spacing-5: 20em;
   --tracking-0: 0em;
 
   /* Text Styles */
@@ -617,6 +617,17 @@
 }
 
 @layer utilities {
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
   /* .hero-section {
     background-image: radial-gradient(
         circle at 0% 0%,
