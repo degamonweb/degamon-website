@@ -1,4 +1,8 @@
-import BackgroundGlows from "../components/background-glows";
+import dynamic from "next/dynamic";
+
+const BackgroundGlows = dynamic(
+  () => import("../components/background-glows")
+);
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

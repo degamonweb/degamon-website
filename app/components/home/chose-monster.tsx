@@ -1,12 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import ChoseYourMonster, { SORT_OPTIONS } from "./chose-your-monster";
-import ChoseYourMonsterSwiper from "./chose-your-monster-swiper";
+import { SORT_OPTIONS } from "./chose-your-monster";
 import RunningText from "./running-text";
 import NoMonsterFound from "./no-monster-found";
 import { MonsterWithDetails } from "@/app/types";
 import { elements as Element } from "@/generated/prisma/client";
+import dynamic from "next/dynamic";
+
+const ChoseYourMonster = dynamic(() => import("./chose-your-monster"));
+const ChoseYourMonsterSwiper = dynamic(
+  () => import("./chose-your-monster-swiper")
+);
 
 interface ChoseMonsterProps {
   monsters: MonsterWithDetails[];

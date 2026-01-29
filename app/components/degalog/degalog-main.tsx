@@ -1,8 +1,7 @@
 "use client";
 
 import { Suspense, useEffect, useState } from "react";
-import Cards from "./cards";
-import Search, { SORT_OPTIONS } from "./search";
+import { SORT_OPTIONS } from "./search";
 import Title from "./title";
 // import { degamonData } from "@/lib/degamonData";
 import { MonsterWithDetails } from "@/app/types";
@@ -12,6 +11,10 @@ import LoadingSpinner from "../loading-spinner";
 import { hiddenMonsterNames } from "@/lib/degamonData";
 import { sendSearchMonsterEvent } from "@/lib/ga";
 import Breadcrumb from "./breadcrumb";
+import dynamic from "next/dynamic";
+
+const Cards = dynamic(() => import("./cards"));
+const Search = dynamic(() => import("./search"));
 
 export default function DegalogMain({
   monsters,

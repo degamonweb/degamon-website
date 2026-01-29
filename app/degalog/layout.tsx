@@ -1,5 +1,7 @@
-import Navbar from "@/components/degalog/navbar";
-import Footer from "@/components/footer";
+import Navbar from "@/app/components/degalog/navbar";
+import dynamic from "next/dynamic";
+
+const Footer = dynamic(() => import("@/app/components/footer"));
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

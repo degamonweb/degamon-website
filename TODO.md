@@ -254,7 +254,7 @@ Optimasi SEO:
 
 ## Selanjutnya
 
-- Optimasi performa lighthouse yang belum optimal
+- (in progress) Optimasi performa lighthouse yang belum optimal
 - Integrasi google search console (GSC)
-- Tambahkan dynamic import menggunakan next/dynamic untuk memuat komponen hanya ketika dibutuhkan - Home, Degalog
+- (in progress) Tambahkan dynamic import menggunakan next/dynamic untuk memuat komponen hanya ketika dibutuhkan - Home, Degalog
 - Optimasi "network dependency tree", hindari chaining critical request, by reducing the length of chains, reducing the download size of resources, or deferring the download of unnecessary resources to improve page load. - Home, Degalog
