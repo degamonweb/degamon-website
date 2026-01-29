@@ -3,12 +3,14 @@
 import { MonsterWithDetails } from "@/app/types";
 import { elements as Element } from "@/generated/prisma/client";
 import Hero from "./hero";
-import Overview from "./overview";
-import ChoseMonster from "./chose-monster";
-import FindDegamonWorld from "./find-degamon-world";
-import CTACards from "./cta-cards";
-import Footer from "../footer";
 import { useViewSection } from "@/hooks/useViewSection";
+import dynamic from "next/dynamic";
+
+const Overview = dynamic(() => import("./overview"));
+const ChoseMonster = dynamic(() => import("./chose-monster"));
+const FindDegamonWorld = dynamic(() => import("./find-degamon-world"));
+const CTACards = dynamic(() => import("./cta-cards"));
+const Footer = dynamic(() => import("../footer"));
 
 /**
  * Komponen kontainer utama untuk halaman Beranda (Home).
