@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   description:
     "Degamon adalah platform kreatif interaktif yang menggabungkan website kolektif dan Trading Card Game (TCG) dengan ilustrasi monster orisinal. Degamon menjadi wadah bagi pelajar dan kreator muda untuk membangun Intellectual Property (IP), mengembangkan ide monster, karya desain, ekosistem game, serta komunitas kreatif yang terbuka dan berdaya saing global.",
   verification: {
-    google: "ip5rzNzIbKK1c5EtCPNEizZi4qAG8xb1FTfuuwBAFzw",
+    google: "Pywjk801kuMBL2-9zqX0scH2exF6QzLKTFI7pvZwJ6A",
   },
   keywords: [
     "degamon",
