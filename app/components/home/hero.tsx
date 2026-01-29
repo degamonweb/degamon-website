@@ -16,7 +16,6 @@ export default function Hero() {
               alt="Gambar Latar Belakang Hero Degamon"
               fill
               priority
-              sizes="(max-width: 767px) 100vw, 0px"
               className="md:hidden"
             />
             {/* Desktop */}

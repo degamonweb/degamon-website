@@ -1,8 +1,15 @@
 import { PawPrintIcon, PuzzlePieceIcon } from "@phosphor-icons/react/dist/ssr";
-import OverviewCardsSwiper from "./overview-cards-swiper";
 import { MonsterWithDetails } from "@/app/types";
 import WorldsElements from "./worlds-elements";
 import { elements as Element } from "@/generated/prisma/client";
+import dynamic from "next/dynamic";
+
+const OverviewCardsSwiper = dynamic(
+  () => import("./overview-cards-swiper"),
+  {
+    loading: () => <div className="w-full h-[450px] bg-neutral-200 animate-pulse rounded-lg"></div>,
+  }
+);
 
 export default function Overview({
   monsters,
