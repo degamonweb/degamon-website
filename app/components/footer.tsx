@@ -1,4 +1,3 @@
-import { CaretDoubleUpIcon } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 import ScrollToTop from "./footer/scroll-to-top";
 
