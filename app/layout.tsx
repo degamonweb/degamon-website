@@ -10,6 +10,7 @@ import {
 } from "./fonts";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { BASE_URL } from "../lib/env";
+import { ReactLenis } from "@/lib/lenis";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
@@ -79,13 +80,15 @@ export default function RootLayout({
 
   return (
     <html lang="id">
-      <body
-        className={`root-layout ${fontVariables.join(
-          " ",
-        )} antialiased bg-white`}
-        cz-shortcut-listen="true">
-        {children}
-      </body>
+      <ReactLenis root>
+        <body
+          className={`root-layout ${fontVariables.join(
+            " ",
+          )} antialiased bg-white`}
+          cz-shortcut-listen="true">
+          {children}
+        </body>
+      </ReactLenis>
       {isProduction && <GoogleAnalytics gaId="G-PF27PCPEYS" />}
     </html>
   );
