@@ -1,5 +1,6 @@
 import { CaretDoubleUpIcon } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
+import ScrollToTop from "./footer/scroll-to-top";
 
 export default function Footer() {
   return (
@@ -130,21 +131,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="on-top-btn-wrapper static md:absolute md:bottom-0 md:-translate-y-0.5 flex justify-center w-full md:h-0 mt-[15px] md:mt-0">
-          <a
-            href="#"
-            className="on-top-btn static flex flex-col items-center cursor-pointer active:scale-95 transition-all duration-300 group shrink-0 md:h-fit md:translate-y-[-100%]">
-            <CaretDoubleUpIcon
-              width={14}
-              height={14}
-              className="text-black transition-all duration-300 group-hover:-translate-y-1 shrink-0"
-            />
-            <div className="hidden lg:block font-sans-paragraph font-medium text-xs leading-4 text-black">
-              Tap Untuk Kembali
-            </div>
-            <div className="lg:hidden font-sans-paragraph font-medium text-xs leading-4 text-black">
-              Kembali
-            </div>
-          </a>
+          <ScrollToTop />
         </div>
       </div>
     </footer>
