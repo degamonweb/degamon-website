@@ -8,12 +8,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Ambil data monster untuk sitemap dinamis
   const monsters = await prisma.monsters.findMany({
     select: {
-      number: true,
+      slug: true,
     },
   });
 
   const monsterEntries: MetadataRoute.Sitemap = monsters.map((monster) => ({
-    url: `${baseUrl}/degalog/${monster.number}`,
+    url: `${baseUrl}/degalog/${monster.slug}`,
     lastModified: new Date(),
     changeFrequency: "weekly",
     priority: 0.6,
