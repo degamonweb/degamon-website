@@ -85,22 +85,26 @@ export default function RootLayout({
   return (
     <html lang="id">
       <head>
-        <Script
-          id="contentsquare-tag"
-          src="https://t.contentsquare.net/uxa/71d57a9a577c0.js"
-          strategy="afterInteractive"
-        />
+        {isProduction && (
+          <Script
+            id="contentsquare-tag"
+            src="https://t.contentsquare.net/uxa/71d57a9a577c0.js"
+            strategy="afterInteractive"
+          />
+        )}
       </head>
-      <Amplitude />
+      {isProduction && <Amplitude />}
       <ReactLenis root>
         <body
           className={`root-layout ${fontVariables.join(
             " ",
           )} antialiased bg-white`}
           cz-shortcut-listen="true">
-          <Suspense fallback={null}>
-            <ContentsquareTracker />
-          </Suspense>
+          {isProduction && (
+            <Suspense fallback={null}>
+              <ContentsquareTracker />
+            </Suspense>
+          )}
           {children}
         </body>
       </ReactLenis>
