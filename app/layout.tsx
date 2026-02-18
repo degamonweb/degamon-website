@@ -57,9 +57,6 @@ export const metadata: Metadata = {
     description: "Temukan berbagai monster unik di Degamon.",
     images: [`${BASE_URL}/assets/degamon-bg-red.webp`],
   },
-  appleWebApp: {
-    title: "Degamon",
-  },
   robots: {
     index: true,
     follow: true,
