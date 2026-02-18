@@ -11,6 +11,10 @@ import {
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { BASE_URL } from "../lib/env";
 import { ReactLenis } from "@/lib/lenis";
+import { Amplitude } from "./amplitude";
+import Script from "next/script";
+import { Suspense } from "react";
+import ContentsquareTracker from "./components/analytics/contentsquare-tracker";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
@@ -80,12 +84,23 @@ export default function RootLayout({
 
   return (
     <html lang="id">
+      <head>
+        <Script
+          id="contentsquare-tag"
+          src="https://t.contentsquare.net/uxa/71d57a9a577c0.js"
+          strategy="afterInteractive"
+        />
+      </head>
+      <Amplitude />
       <ReactLenis root>
         <body
           className={`root-layout ${fontVariables.join(
             " ",
           )} antialiased bg-white`}
           cz-shortcut-listen="true">
+          <Suspense fallback={null}>
+            <ContentsquareTracker />
+          </Suspense>
           {children}
         </body>
       </ReactLenis>
