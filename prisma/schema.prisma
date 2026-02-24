@@ -78,3 +78,8 @@ model illustrators {
   monsters       monsters[] @relation("MonsterIllustrator")
   created_at     DateTime   @default(now())
 }
+
+model site_stats {
+  id             Int        @id @default(autoincrement())
+  total_visits   BigInt     @default(0)
+}

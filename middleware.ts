@@ -1,6 +1,5 @@
 import { NextResponse, NextRequest } from "next/server";
 
-// This function can be marked `async` if using `await` inside
 export default function middleware(request: NextRequest) {
   const visitorId = request.cookies.get("visitor_id")?.value;
   if (visitorId) return NextResponse.next();
