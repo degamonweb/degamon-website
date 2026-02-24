@@ -41,8 +41,8 @@ yarn-error.log*
 next-env.d.ts
 
 /generated/prisma
-*.csv
-*.sql
+/*.csv
+/*.sql
 /cmd
 /lighthouse
 *_PRIVATE.*
