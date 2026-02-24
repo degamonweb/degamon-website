@@ -1,7 +1,10 @@
 "use client";
 
 import { MonsterWithDetails } from "@/app/types";
-import { elements as Element } from "@/generated/prisma/client";
+import {
+  elements as Element,
+  site_stats as SiteStats,
+} from "@/generated/prisma/client";
 import Hero from "./hero";
 import { useViewSection } from "@/hooks/useViewSection";
 import dynamic from "next/dynamic";
@@ -22,9 +25,11 @@ const Footer = dynamic(() => import("../footer"));
  * @returns {JSX.Element} Render tata letak halaman beranda.
  */
 export default function HomeMain({
+  siteStats,
   monsters,
   elements,
 }: {
+  siteStats: SiteStats | null;
   monsters: MonsterWithDetails[];
   elements: Element[];
 }) {
@@ -39,7 +44,7 @@ export default function HomeMain({
       <section
         ref={heroRef}
         className="hero-section px-[20px] md:px-[40px] py-[40px] pb-0">
-        <Hero />
+        <Hero siteStats={siteStats} />
       </section>
       <section
         ref={overviewRef}
