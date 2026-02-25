@@ -4,15 +4,12 @@ import ScrollToDownLink from "./scroll-to-down-link";
 import HomeCTALinks from "./home-cta-links";
 import Image from "next/image";
 import RealtimeStats from "./realtime-stats";
-import { Suspense } from "react";
-import { site_stats as SiteStats } from "@/generated/prisma/client";
 
 type HeroProps = {
-  siteStats: SiteStats | null;
   totalVisitors: number;
 };
 
-export default function Hero({ siteStats, totalVisitors }: HeroProps) {
+export default function Hero({ totalVisitors }: HeroProps) {
   // const totalVisitors = Number(siteStats?.total_visits ?? 0);
   return (
     <>

@@ -12,7 +12,6 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-  const siteStats = await prisma.site_stats.findFirst({ where: { id: 1 } });
   const monsters = await prisma.monsters.findMany({
     include: {
       element: true,
@@ -24,7 +23,5 @@ export default async function Home() {
   });
   const elements = await prisma.elements.findMany();
 
-  return (
-    <HomeMain siteStats={siteStats} monsters={monsters} elements={elements} />
-  );
+  return <HomeMain monsters={monsters} elements={elements} />;
 }

@@ -1,9 +1,9 @@
 "use client";
 
 export const getCookie = (name: string) => {
-  let nameEQ = name + "=";
-  let decodedCookie = decodeURIComponent(document.cookie); // Decode URI components
-  let ca = decodedCookie.split(";"); // Split the string into an array of name-value pairs
+  const nameEQ = name + "=";
+  const decodedCookie = decodeURIComponent(document.cookie); // Decode URI components
+  const ca = decodedCookie.split(";"); // Split the string into an array of name-value pairs
 
   for (let i = 0; i < ca.length; i++) {
     let c = ca[i];
