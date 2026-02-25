@@ -15,6 +15,7 @@ import { Amplitude } from "./amplitude";
 import Script from "next/script";
 import { Suspense } from "react";
 import ContentsquareTracker from "./components/analytics/contentsquare-tracker";
+import MainProvider from "./context/main-provider";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
@@ -105,7 +106,7 @@ export default function RootLayout({
               <ContentsquareTracker />
             </Suspense>
           )}
-          {children}
+          <MainProvider>{children}</MainProvider>
         </body>
       </ReactLenis>
       {isProduction && <GoogleAnalytics gaId="G-PF27PCPEYS" />}

@@ -34,9 +34,7 @@ export default function HomeMain({
   monsters: MonsterWithDetails[];
   elements: Element[];
 }) {
-  const { count: totalVisitors } = useCountVisitors(
-    Number(siteStats?.total_visits ?? 0),
-  );
+  const totalVisitors = useCountVisitors();
   const heroRef = useViewSection({ section: "hero" });
   const overviewRef = useViewSection({ section: "overview" });
   const monsterListRef = useViewSection({ section: "monster_list" });
