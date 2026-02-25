@@ -3,12 +3,12 @@ type RealtimeStatsProps = {
 };
 
 export default function RealtimeStats({ totalVisitors }: RealtimeStatsProps) {
-  const totalVisitorsStr =
-    totalVisitors <= 50
+  const totalVisitorsStr = totalVisitors; /* <= 50
       ? "50+"
       : totalVisitors > 500
         ? "500+"
-        : `${totalVisitors}`;
+        : `${totalVisitors}`; */
+  console.log("totalVisitorsStr", totalVisitorsStr);
   return (
     <div className="realtime-stats-section max-w-[1536px] mx-auto flex justify-center py-[40px]">
       <div className="data-overview grid md:flex grid-cols-2 md:grid-cols-none md:items-center gap-[26px] md:gap-[40px] lg:gap-[50px]">

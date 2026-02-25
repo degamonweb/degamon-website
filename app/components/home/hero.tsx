@@ -9,10 +9,11 @@ import { site_stats as SiteStats } from "@/generated/prisma/client";
 
 type HeroProps = {
   siteStats: SiteStats | null;
+  totalVisitors: number;
 };
 
-export default function Hero({ siteStats }: HeroProps) {
-  const totalVisitors = Number(siteStats?.total_visits ?? 0);
+export default function Hero({ siteStats, totalVisitors }: HeroProps) {
+  // const totalVisitors = Number(siteStats?.total_visits ?? 0);
   return (
     <>
       <div className="top-section w-full max-w-[1536px] mx-auto relative">
