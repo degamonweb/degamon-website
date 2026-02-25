@@ -1,13 +1,20 @@
-type RealtimeStatsProps = {
-  totalVisitors: number;
-};
+"use client";
 
-export default function RealtimeStats({ totalVisitors }: RealtimeStatsProps) {
-  const totalVisitorsStr = totalVisitors; /* <= 50
+import useCountVisitors from "@/hooks/useCountVisitors";
+
+// type RealtimeStatsProps = {
+//   totalVisitors: number;
+// };
+
+export default function RealtimeStats() {
+  const totalVisitors = useCountVisitors();
+  console.log("totalVisitors", totalVisitors);
+  const totalVisitorsStr =
+    totalVisitors <= 50
       ? "50+"
       : totalVisitors > 500
         ? "500+"
-        : `${totalVisitors}`; */
+        : `${totalVisitors}`;
   console.log("totalVisitorsStr", totalVisitorsStr);
   return (
     <div className="realtime-stats-section max-w-[1536px] mx-auto flex justify-center py-[40px]">

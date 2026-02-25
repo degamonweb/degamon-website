@@ -5,12 +5,11 @@ import HomeCTALinks from "./home-cta-links";
 import Image from "next/image";
 import RealtimeStats from "./realtime-stats";
 
-type HeroProps = {
-  totalVisitors: number;
-};
+// type HeroProps = {
+//   totalVisitors: number;
+// };
 
-export default function Hero({ totalVisitors }: HeroProps) {
-  // const totalVisitors = Number(siteStats?.total_visits ?? 0);
+export default function Hero() {
   return (
     <>
       <div className="top-section w-full max-w-[1536px] mx-auto relative">
@@ -84,7 +83,7 @@ export default function Hero({ totalVisitors }: HeroProps) {
           </div>
         </div>
       </div>
-      <RealtimeStats totalVisitors={totalVisitors} />
+      <RealtimeStats />
     </>
   );
 }

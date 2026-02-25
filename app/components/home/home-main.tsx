@@ -1,13 +1,10 @@
 "use client";
 
 import { MonsterWithDetails } from "@/app/types";
-import {
-  elements as Element,
-} from "@/generated/prisma/client";
+import { elements as Element } from "@/generated/prisma/client";
 import Hero from "./hero";
 import { useViewSection } from "@/hooks/useViewSection";
 import dynamic from "next/dynamic";
-import useCountVisitors from "@/hooks/useCountVisitors";
 
 const Overview = dynamic(() => import("./overview"));
 const ChoseMonster = dynamic(() => import("./chose-monster"));
@@ -31,21 +28,18 @@ export default function HomeMain({
   monsters: MonsterWithDetails[];
   elements: Element[];
 }) {
-  const totalVisitors = useCountVisitors();
   const heroRef = useViewSection({ section: "hero" });
   const overviewRef = useViewSection({ section: "overview" });
   const monsterListRef = useViewSection({ section: "monster_list" });
   const worldRef = useViewSection({ section: "degamon_world" });
   const ctaRef = useViewSection({ section: "cta" });
 
-  console.log("totalVisitors", totalVisitors);
-
   return (
     <main className="home-main-container">
       <section
         ref={heroRef}
         className="hero-section px-[20px] md:px-[40px] py-[40px] pb-0">
-        <Hero totalVisitors={totalVisitors ?? 0} />
+        <Hero />
       </section>
       <section
         ref={overviewRef}
