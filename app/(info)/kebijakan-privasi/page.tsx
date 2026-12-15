@@ -89,7 +89,7 @@ const cookieRows: {
 
 export default function PrivacyPolicyPage() {
   return (
-    <article className="flex flex-col gap-[24px] font-sans-paragraph text-black">
+    <article className="max-w-[880px] mx-auto flex flex-col gap-[24px] font-sans-paragraph text-black">
       <header className="flex flex-col gap-[8px]">
         <Link
           href="/"

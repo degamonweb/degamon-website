@@ -826,3 +826,29 @@ html.lenis body {
 .lenis.lenis-smooth [data-lenis-prevent] {
   overscroll-behavior: contain;
 }
+
+/* Scrollbar merah bertema Degamon untuk panel daftar isi */
+.toc-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-red-500) var(--color-red-50);
+}
+
+@supports not (scrollbar-color: auto) {
+  .toc-scrollbar::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .toc-scrollbar::-webkit-scrollbar-track {
+    background: var(--color-red-50);
+    border-radius: 9999px;
+  }
+
+  .toc-scrollbar::-webkit-scrollbar-thumb {
+    background: var(--color-red-500);
+    border-radius: 9999px;
+  }
+
+  .toc-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: var(--color-red-600);
+  }
+}
