@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ScrollToTop from "./footer/scroll-to-top";
+import CookieSettingsButton from "./consent/cookie-settings-button";
 
 export default function Footer() {
   return (
@@ -116,9 +117,13 @@ export default function Footer() {
               Syarat&nbsp;&amp;&nbsp;Ketentuan
             </div>
             <div className="vertical-bar w-[1px] h-[11.5px] rounded-full bg-neutral-700"></div>
-            <div className="hover:text-white hover:font-medium transition-colors duration-300 cursor-pointer">
+            <Link
+              href="/kebijakan-privasi"
+              className="hover:text-white hover:font-medium transition-colors duration-300 cursor-pointer">
               Kebijakan&nbsp;Privasi
-            </div>
+            </Link>
+            <div className="vertical-bar w-[1px] h-[11.5px] rounded-full bg-neutral-700"></div>
+            <CookieSettingsButton />
             <div className="vertical-bar w-[1px] h-[11.5px] rounded-full bg-neutral-700"></div>
             <div className="hover:text-white hover:font-medium transition-colors duration-300 cursor-pointer">
               Lisensi&nbsp;Aset

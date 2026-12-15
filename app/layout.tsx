@@ -8,13 +8,10 @@ import {
   openSans,
   merriweather,
 } from "./fonts";
-import { GoogleAnalytics } from "@next/third-parties/google";
 import { BASE_URL } from "../lib/env";
 import { ReactLenis } from "@/lib/lenis";
-import { Amplitude } from "./amplitude";
-import Script from "next/script";
-import { Suspense } from "react";
-import ContentsquareTracker from "./components/analytics/contentsquare-tracker";
+import AnalyticsLoader from "./components/analytics/analytics-loader";
+import CookieBanner from "./components/consent/cookie-banner";
 import MainProvider from "./context/main-provider";
 
 export const metadata: Metadata = {
@@ -81,35 +78,22 @@ export default function RootLayout({
     openSans.variable,
     merriweather.variable,
   ];
-  const isProduction = process.env.NEXT_PUBLIC_APP_ENV === "production";
 
   return (
     <html lang="id">
-      <head>
-        {isProduction && (
-          <Script
-            id="contentsquare-tag"
-            src="https://t.contentsquare.net/uxa/71d57a9a577c0.js"
-            strategy="afterInteractive"
-          />
-        )}
-      </head>
-      {isProduction && <Amplitude />}
       <ReactLenis root>
         <body
           className={`root-layout ${fontVariables.join(
             " ",
           )} antialiased bg-white`}
           cz-shortcut-listen="true">
-          {isProduction && (
-            <Suspense fallback={null}>
-              <ContentsquareTracker />
-            </Suspense>
-          )}
-          <MainProvider>{children}</MainProvider>
+          <MainProvider>
+            {children}
+            <AnalyticsLoader />
+            <CookieBanner />
+          </MainProvider>
         </body>
       </ReactLenis>
-      {isProduction && <GoogleAnalytics gaId="G-PF27PCPEYS" />}
     </html>
   );
 }
