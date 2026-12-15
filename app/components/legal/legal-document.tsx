@@ -31,7 +31,8 @@ export default function LegalDocument({
       <div className="flex flex-col gap-[24px] lg:grid lg:grid-cols-[260px_minmax(0,1fr)] lg:items-start lg:gap-[40px]">
         <nav
           aria-label="Daftar isi"
-          className="rounded-[12px] border border-neutral-200 bg-neutral-50 px-[18px] py-[16px] lg:sticky lg:top-[24px] lg:max-h-[calc(100vh-48px)] lg:overflow-y-auto">
+          data-lenis-prevent
+          className="toc-scrollbar rounded-[12px] border border-neutral-200 bg-neutral-50 px-[18px] py-[16px] lg:sticky lg:top-[24px] lg:max-h-[calc(100vh-48px)] lg:overflow-y-auto">
           <p className="font-sans-headline font-bold text-lg leading-6 mb-[8px]">
             Daftar Isi
           </p>
