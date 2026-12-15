@@ -47,3 +47,4 @@ next-env.d.ts
 /cmd
 /lighthouse
 *_PRIVATE.*
+/docs
