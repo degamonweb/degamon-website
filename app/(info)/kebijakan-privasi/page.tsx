@@ -15,45 +15,75 @@ export const metadata: Metadata = {
   },
 };
 
-const cookieRows = [
+type CookieCategory = "fungsional" | "analitik";
+
+const categoryInfo: Record<
+  CookieCategory,
+  { label: string; hint: string; badgeClassName: string }
+> = {
+  fungsional: {
+    label: "Fungsional",
+    hint: "Selalu aktif",
+    badgeClassName: "bg-neutral-100 text-neutral-700",
+  },
+  analitik: {
+    label: "Analitik",
+    hint: "Butuh persetujuanmu",
+    badgeClassName: "bg-amber-100 text-amber-700",
+  },
+};
+
+const cookieRows: {
+  label: string;
+  technicalName: string;
+  purpose: string;
+  category: CookieCategory;
+  provider: string;
+  duration: string;
+}[] = [
   {
-    name: "cookie_consent",
+    label: "Pilihan cookie kamu",
+    technicalName: "cookie_consent",
+    purpose: "Mengingat apakah kamu menerima atau menolak cookie.",
+    category: "fungsional",
     provider: "Degamon",
-    purpose: "Menyimpan pilihan persetujuan cookie kamu.",
     duration: "180 hari",
-    required: "Ya",
   },
   {
-    name: "visitor_id",
-    provider: "Degamon",
+    label: "Penghitung pengunjung",
+    technicalName: "visitor_id",
     purpose:
       "Menghitung jumlah pengunjung unik yang tampil di beranda. Hanya dibuat jika kamu menerima cookie.",
+    category: "analitik",
+    provider: "Degamon",
     duration: "365 hari",
-    required: "Tidak",
   },
   {
-    name: "_ga, _ga_*",
-    provider: "Google Analytics",
+    label: "Google Analytics",
+    technicalName: "_ga, _ga_*",
     purpose:
       "Mengukur penggunaan situs, misalnya halaman yang dilihat, pencarian, dan filter monster.",
+    category: "analitik",
+    provider: "Google",
     duration: "Sesuai kebijakan Google",
-    required: "Tidak",
   },
   {
-    name: "AMP_*",
-    provider: "Amplitude",
+    label: "Amplitude",
+    technicalName: "AMP_*",
     purpose:
       "Mengenali perangkat dan sesi untuk analitik perilaku otomatis serta rekaman sesi (session replay). Seluruh kolom input otomatis disamarkan pada rekaman.",
+    category: "analitik",
+    provider: "Amplitude",
     duration: "365 hari",
-    required: "Tidak",
   },
   {
-    name: "_cs_*",
-    provider: "Contentsquare",
+    label: "Contentsquare",
+    technicalName: "_cs_*",
     purpose:
       "Menganalisis pola penggunaan halaman untuk meningkatkan pengalaman pengguna.",
+    category: "analitik",
+    provider: "Contentsquare",
     duration: "Sesuai kebijakan Contentsquare",
-    required: "Tidak",
   },
 ];
 
@@ -116,37 +146,58 @@ export default function PrivacyPolicyPage() {
         <h2 className="font-sans-headline font-bold text-2xl leading-8">
           Cookie yang digunakan
         </h2>
+        <p className="text-base leading-6 text-neutral-700">
+          Hanya cookie fungsional yang selalu aktif. Cookie analitik baru
+          dibuat setelah kamu menekan <em>Terima</em> pada banner cookie.
+        </p>
         <div className="overflow-x-auto rounded-[12px] border border-neutral-200">
-          <table className="w-full min-w-[640px] text-left text-sm leading-5">
+          <table className="w-full min-w-[560px] text-left text-sm leading-5">
             <thead className="bg-neutral-100 text-neutral-700">
               <tr>
-                <th className="px-[14px] py-[10px] font-semibold">Nama</th>
-                <th className="px-[14px] py-[10px] font-semibold">
-                  Penyedia
-                </th>
-                <th className="px-[14px] py-[10px] font-semibold">
-                  Fungsi
-                </th>
+                <th className="px-[14px] py-[10px] font-semibold">Cookie</th>
+                <th className="px-[14px] py-[10px] font-semibold">Kegunaan</th>
+                <th className="px-[14px] py-[10px] font-semibold">Jenis</th>
                 <th className="px-[14px] py-[10px] font-semibold">
                   Masa berlaku
-                </th>
-                <th className="px-[14px] py-[10px] font-semibold">
-                  Wajib
                 </th>
               </tr>
             </thead>
             <tbody>
-              {cookieRows.map((row) => (
-                <tr key={row.name} className="border-t border-neutral-200">
-                  <td className="px-[14px] py-[10px] font-mono">
-                    {row.name}
-                  </td>
-                  <td className="px-[14px] py-[10px]">{row.provider}</td>
-                  <td className="px-[14px] py-[10px]">{row.purpose}</td>
-                  <td className="px-[14px] py-[10px]">{row.duration}</td>
-                  <td className="px-[14px] py-[10px]">{row.required}</td>
-                </tr>
-              ))}
+              {cookieRows.map((row) => {
+                const category = categoryInfo[row.category];
+                return (
+                  <tr
+                    key={row.technicalName}
+                    className="border-t border-neutral-200">
+                    <td className="px-[14px] py-[10px] align-top">
+                      <div className="font-semibold text-black">
+                        {row.label}
+                      </div>
+                      <code className="text-xs leading-4 text-neutral-500 break-words font-[ui-monospace,SFMono-Regular,Menlo,Consolas,monospace]">
+                        {row.technicalName}
+                      </code>
+                    </td>
+                    <td className="px-[14px] py-[10px] align-top">
+                      {row.purpose}
+                    </td>
+                    <td className="px-[14px] py-[10px] align-top">
+                      <span
+                        className={`inline-block rounded-full px-[10px] py-[2px] text-xs leading-4 font-semibold ${category.badgeClassName}`}>
+                        {category.label}
+                      </span>
+                      <div className="mt-[4px] text-xs leading-4 text-neutral-500">
+                        {category.hint}
+                      </div>
+                      <div className="text-xs leading-4 text-neutral-500">
+                        Penyedia: {row.provider}
+                      </div>
+                    </td>
+                    <td className="px-[14px] py-[10px] align-top">
+                      {row.duration}
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
