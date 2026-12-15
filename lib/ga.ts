@@ -6,6 +6,7 @@ import {
   ViewHomeSection,
 } from "@/app/types";
 import { sendGAEvent } from "@next/third-parties/google";
+import { hasAnalyticsConsent } from "@/lib/consent";
 
 /**
  * Parameter untuk event klik Call To Action (CTA).
@@ -99,6 +100,8 @@ const sendEvent = (eventName: string, params: SendEventParams) => {
     console.log("Current environment:", process.env.NEXT_PUBLIC_APP_ENV);
     return;
   }
+  // Event dibuang (tidak diantrekan) jika pengunjung belum/tidak menyetujui cookie.
+  if (!hasAnalyticsConsent()) return;
   sendGAEvent("event", eventName, params);
 };
 

@@ -3,6 +3,7 @@
 import { VISITOR_ID_NAME } from "@/constants/cookies";
 import { getCookie, setCookie } from "@/lib/cookies";
 import { TotalVisitorsResponse } from "@/types/api-response";
+import useConsent from "@/hooks/useConsent";
 import { createContext, ReactNode, useEffect, useState } from "react";
 
 export const CountVisitorsContext = createContext<number | undefined>(
@@ -16,6 +17,7 @@ type CountVisitorsProviderProps = {
 export default function CountVisitorsProvider({
   children,
 }: CountVisitorsProviderProps) {
+  const { isReady, status } = useConsent();
   const [count, setCount] = useState<number>(0);
 
   const getCount = async () => {
@@ -43,6 +45,15 @@ export default function CountVisitorsProvider({
   };
 
   useEffect(() => {
+    if (!isReady) return;
+
+    // Cookie visitor_id adalah pengenal yang bertahan lama, sehingga hanya dibuat
+    // dan dihitung jika pengunjung menyetujui cookie. Jika tidak, angka hanya ditampilkan.
+    if (status !== "granted") {
+      getCount();
+      return;
+    }
+
     const visitorId = getCookie(VISITOR_ID_NAME);
     if (visitorId.trim().length === 0) {
       incrementCount();
@@ -51,7 +62,7 @@ export default function CountVisitorsProvider({
     } else {
       getCount();
     }
-  }, []);
+  }, [isReady, status]);
 
   return (
     <CountVisitorsContext.Provider value={count}>

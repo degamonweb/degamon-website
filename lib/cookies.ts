@@ -18,6 +18,37 @@ export const getCookie = (name: string) => {
 };
 
 /**
+ * Mengembalikan nama semua cookie yang tersimpan di browser.
+ */
+export const getCookieNames = (): string[] => {
+  if (typeof document === "undefined" || document.cookie.length === 0) {
+    return [];
+  }
+  return document.cookie
+    .split(";")
+    .map((pair) => pair.split("=")[0].trim())
+    .filter((name) => name.length > 0);
+};
+
+/**
+ * Menghapus cookie. Karena cookie pihak ketiga seperti `_ga` bisa dipasang pada
+ * domain induk, penghapusan dicoba pada host saat ini dan semua domain induknya.
+ * @param {string} name Nama cookie yang akan dihapus.
+ */
+export const deleteCookie = (name: string) => {
+  if (typeof document === "undefined") return;
+  const expired = "; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
+  const hostParts = window.location.hostname.split(".");
+
+  document.cookie = name + "=" + expired;
+  for (let i = 0; i < hostParts.length - 1; i++) {
+    const domain = hostParts.slice(i).join(".");
+    document.cookie = `${name}=${expired}; domain=${domain}`;
+    document.cookie = `${name}=${expired}; domain=.${domain}`;
+  }
+};
+
+/**
  * Sets a cookie with a given name, value, and expiration days.
  * @param {string} name The name of the cookie.
  * @param {string} value The value to store in the cookie. This will be URI encoded.

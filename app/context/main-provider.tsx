@@ -1,4 +1,5 @@
 import { ReactNode } from "react";
+import ConsentProvider from "./consent-provider";
 import CountVisitorsProvider from "./count-visitors-provider";
 
 type MainProviderProps = {
@@ -6,5 +7,9 @@ type MainProviderProps = {
 };
 
 export default function MainProvider({ children }: MainProviderProps) {
-  return <CountVisitorsProvider>{children}</CountVisitorsProvider>;
+  return (
+    <ConsentProvider>
+      <CountVisitorsProvider>{children}</CountVisitorsProvider>
+    </ConsentProvider>
+  );
 }
