@@ -1,6 +1,7 @@
 import Link from "next/link";
 import ScrollToTop from "./footer/scroll-to-top";
 import CookieSettingsButton from "./consent/cookie-settings-button";
+import { APP_VERSION } from "@/lib/version";
 
 export default function Footer() {
   return (
@@ -91,7 +92,7 @@ export default function Footer() {
                   Laporan Kesalahan Sistem
                 </Link>
                 <Link
-                  href="#"
+                  href="/catatan-rilis"
                   className="hover:text-white hover:font-medium active:text-red-700 transition-all duration-300">
                   Catatan Rilis
                 </Link>
@@ -113,9 +114,11 @@ export default function Footer() {
             </div>
           </div>
           <div className="legal-section md:max-w-[268px] lg:max-w-none copyright-section font-sans-paragraph font-medium text-xs leading-4 text-neutral-500 flex items-center justify-center md:justify-end flex-wrap gap-[10px]">
-            <div className="hover:text-white hover:font-medium transition-colors duration-300 cursor-pointer">
+            <Link
+              href="/syarat-ketentuan"
+              className="hover:text-white hover:font-medium transition-colors duration-300 cursor-pointer">
               Syarat&nbsp;&amp;&nbsp;Ketentuan
-            </div>
+            </Link>
             <div className="vertical-bar w-[1px] h-[11.5px] rounded-full bg-neutral-700"></div>
             <Link
               href="/kebijakan-privasi"
@@ -125,13 +128,17 @@ export default function Footer() {
             <div className="vertical-bar w-[1px] h-[11.5px] rounded-full bg-neutral-700"></div>
             <CookieSettingsButton />
             <div className="vertical-bar w-[1px] h-[11.5px] rounded-full bg-neutral-700"></div>
-            <div className="hover:text-white hover:font-medium transition-colors duration-300 cursor-pointer">
+            <Link
+              href="/lisensi-aset"
+              className="hover:text-white hover:font-medium transition-colors duration-300 cursor-pointer">
               Lisensi&nbsp;Aset
-            </div>
+            </Link>
             <div className="vertical-bar w-[1px] h-[11.5px] rounded-full bg-neutral-700"></div>
-            <div className="hover:text-white hover:font-medium transition-colors duration-300 cursor-pointer">
-              Versi&nbsp;1.0.0
-            </div>
+            <Link
+              href="/catatan-rilis"
+              className="hover:text-white hover:font-medium transition-colors duration-300 cursor-pointer">
+              Versi&nbsp;{APP_VERSION}
+            </Link>
           </div>
         </div>
         <div className="on-top-btn-wrapper static md:absolute md:bottom-0 md:-translate-y-0.5 flex justify-center w-full md:h-0 mt-[15px] md:mt-0">
