@@ -12,7 +12,7 @@ export default function InfoLayout({
   return (
     <>
       <main className="info-main-container px-[20px] md:px-[40px] py-[50px] md:py-[40px]">
-        <div className="max-w-[880px] mx-auto">{children}</div>
+        <div className="max-w-[1120px] mx-auto">{children}</div>
       </main>
       <Footer />
     </>

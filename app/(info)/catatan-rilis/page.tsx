@@ -20,7 +20,7 @@ const changeLabels: Record<ReleaseChangeType, { label: string; className: string
 
 export default function ReleaseNotesPage() {
   return (
-    <article className="release-notes flex flex-col gap-[28px] font-sans-paragraph text-black">
+    <article className="release-notes max-w-[880px] mx-auto flex flex-col gap-[28px] font-sans-paragraph text-black">
       <header className="flex flex-col gap-[8px]">
         <Link
           href="/"
