@@ -1,0 +1,5 @@
+- Start the dev server with `npm run dev`, which runs Next.js with Turbopack.
+- Run `npx prisma generate` after changing `prisma/schema.prisma`, since the client is generated.
+- Run `npx tsx scripts/migrate-weaknesses.ts` only once, and only after the Prisma migration has succeeded.
+- Import Phosphor icons with names ending in `Icon`, such as `StarIcon`, not `Star`.
+- Keep existing className values unchanged and only add new class values alongside them.
