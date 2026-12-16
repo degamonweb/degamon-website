@@ -1,43 +1,43 @@
 "use client";
 
-import "swiper/css";
-import "swiper/css/effect-coverflow";
-import "swiper/css/pagination";
-import "swiper/css/navigation";
-
-import Image from "next/image";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { MonsterWithDetails } from "@/app/types";
 import { hiddenMonsterNames } from "@/lib/degamonData";
-import { MonsterElement, MonsterWeaknessElement } from "../monster-element";
 import { sendSelectMonsterEvent } from "@/lib/ga";
+import HomeMonsterCard from "./home-monster-card";
+import HomePagination from "./home-pagination";
 
 interface ChoseYourMonsterSwiperProps {
   data: MonsterWithDetails[];
 }
 
+/** Monster grid (4x2 on desktop) with pagination. */
 export default function ChoseYourMonsterSwiper(
   props: ChoseYourMonsterSwiperProps,
 ) {
-  const [slidesPerView, setSlidesPerView] = useState(4);
-  const maxPreviewCard = slidesPerView === 1 ? 3 : 2 * slidesPerView;
-  const withoutHiddenMonsters = props.data.filter((monster) => {
-    return !hiddenMonsterNames.includes(monster.name);
-  });
-  const previewData = withoutHiddenMonsters.slice(0, maxPreviewCard);
+  const [columns, setColumns] = useState(4);
+  const [page, setPage] = useState(0);
+  const pageSize = columns === 1 ? 3 : 2 * columns;
+  const visibleMonsters = props.data.filter(
+    (monster) => !hiddenMonsterNames.includes(monster.name),
+  );
+  const totalPages = Math.max(1, Math.ceil(visibleMonsters.length / pageSize));
+  const currentPage = Math.min(page, totalPages - 1);
+  const pageData = visibleMonsters.slice(
+    currentPage * pageSize,
+    currentPage * pageSize + pageSize,
+  );
 
-  const updateSlidesPerView = () => {
-    const windowWidth = window.innerWidth;
-
-    if (windowWidth < 768) {
-      setSlidesPerView(1);
-    } else if (windowWidth < 1024) {
-      setSlidesPerView(3);
-    } else {
-      setSlidesPerView(4);
-    }
-  };
+  useEffect(() => {
+    const update = () => {
+      const w = window.innerWidth;
+      setColumns(w < 768 ? 1 : w < 1024 ? 3 : 4);
+    };
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
 
   const handleCardClick = (monster: MonsterWithDetails) => {
     sendSelectMonsterEvent({
@@ -47,85 +47,26 @@ export default function ChoseYourMonsterSwiper(
     });
   };
 
-  useEffect(() => {
-    updateSlidesPerView();
-    window.addEventListener("resize", updateSlidesPerView);
-
-    return () => {
-      window.removeEventListener("resize", updateSlidesPerView);
-    };
-  }, []);
-
   return (
-    <div className="w-full flex flex-col gap-[30px]">
-      <div className="monster-cards grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-[24px]">
-        {previewData.map((monster, i) => {
-          return (
-            <Link
-              href={`/degalog/${monster.slug}`}
-              key={monster.slug}
-              className="monster-card bg-white rounded-[16px] shadow-card overflow-hidden flex flex-col group p-[20px] gap-[20px] w-full hover:scale-105 transition-transform">
-              <div
-                className="monster-card-image relative bg-neutral-100 aspect-square w-full flex items-start justify-center rounded-[12px] overflow-hidden"
-                onClick={() => handleCardClick(monster)}>
-                <Image
-                  src={monster.artsImage ?? ""}
-                  alt={monster.name}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover rounded-[12px] transition-transform duration-500 group-hover:scale-110"
-                />
-                <div className="absolute top-[10px] left-[10px] right-[10px] flex justify-between items-start">
-                  {/* {monster.label && (
-                    <div className="monster-card-label font-sans-paragraph bg-red-500 text-white text-[12px] lg:text-[14px] font-medium leading-4 px-[12px] lg:px-[16px] py-[6px] lg:py-[10px] rounded-[8px]">
-                      {monster.label}
-                    </div>
-                  )} */}
-                  {/* <div className="monster-card-like-btn ml-auto bg-white/10 backdrop-blur-sm border border-neutral-200 rounded-[8px] px-[12px] py-[4.5px] lg:py-[6px] flex items-center gap-[10px] text-[12px] lg:text-[14px] text-white cursor-pointer">
-                    <HeartIcon width={14} height={14} />
-                    <span className="font-sans-paragraph">{monster.likes}</span>
-                  </div> */}
-                </div>
-              </div>
-              <div className="monster-card-details p-spacing-4 flex flex-col gap-[16px] flex-grow">
-                <div className="flex justify-between items-start">
-                  <div className="monster-name font-sans-paragraph text-[24px] leading-8 font-bold text-black">
-                    {monster.name}
-                  </div>
-                  <div className="flex justify-end gap-[5px]">
-                    <MonsterElement element={monster.element} />
-                    {monster.additionalElement && (
-                      <MonsterElement element={monster.additionalElement} />
-                    )}
-                  </div>
-                </div>
-                <div className="monster-card-weaknesses">
-                  <div className="flex flex-col gap-[10px]">
-                    <div className="monster-card-weaknesses-title font-sans-paragraph text-xs leading-4 font-medium text-black">
-                      Kelemahan
-                    </div>
-                    <div className="flex gap-[10px] flex-wrap">
-                      {monster.weaknesses.length > 0 ? (
-                        monster.weaknesses.map((weakness, i) => (
-                          <MonsterWeaknessElement key={i} element={weakness} />
-                        ))
-                      ) : (
-                        <div className="text-neutral-500 texpt-xs">
-                          Tidak ada kelemahan
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </Link>
-          );
-        })}
+    <div className="w-full flex flex-col gap-[40px]">
+      <div className="monster-cards grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-[20px]">
+        {pageData.map((monster) => (
+          <HomeMonsterCard
+            key={monster.slug}
+            monster={monster}
+            onSelect={handleCardClick}
+          />
+        ))}
       </div>
+      <HomePagination
+        page={currentPage}
+        totalPages={totalPages}
+        onChange={setPage}
+      />
       <div className="md:hidden view-more-wrapper flex justify-center">
         <Link
           href="/degalog"
-          className="view-more-btn px-[16px] md:px-[18px] py-[10px] rounded-[6px] bg-red-500 text-white font-sans-paragraph font-medium text-xs md:text-[14px] leading-4 md:leading-5 hover:bg-red-700 active:scale-95 transition-all duration-300">
+          className="view-more-btn px-[16px] py-[10px] rounded-[8px] bg-red-500 text-white font-sans-paragraph font-semibold text-sm leading-5 hover:bg-red-600 active:scale-95 transition-all duration-300">
           Lihat Selengkapnya
         </Link>
       </div>

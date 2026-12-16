@@ -83,47 +83,47 @@ const ELEMENT_STYLES: Record<
 > = {
   fire: {
     filled: "bg-fireElementLabel-bgColorSolid text-fireElement-color",
-    outlined: "border-fireElement-color text-fireElement-color",
+    outlined: "border-fireElement-color/30 bg-fireElementLabel-bgColorSolid text-fireElement-color",
     Icon: FireIcon,
   },
   water: {
     filled: "bg-waterElementLabel-bgColorSolid text-waterElement-color",
-    outlined: "border-waterElement-color text-waterElement-color",
+    outlined: "border-waterElement-color/30 bg-waterElementLabel-bgColorSolid text-waterElement-color",
     Icon: DropIcon,
   },
   ground: {
     filled: "bg-groundElementLabel-bgColorSolid text-groundElement-color",
-    outlined: "border-groundElement-color text-groundElement-color",
+    outlined: "border-groundElement-color/30 bg-groundElementLabel-bgColorSolid text-groundElement-color",
     Icon: MountainsIcon,
   },
   lightning: {
     filled: "bg-lightningElementLabel-bgColorSolid text-lightningElement-color",
-    outlined: "border-lightningElement-color text-lightningElement-color",
+    outlined: "border-lightningElement-color/30 bg-lightningElementLabel-bgColorSolid text-lightningElement-color",
     Icon: LightningIcon,
   },
   colorless: {
     filled: "bg-colorlessElementLabel-bgColorSolid text-colorlessElement-color",
-    outlined: "border-colorlessElement-color text-colorlessElement-color",
+    outlined: "border-colorlessElement-color/30 bg-colorlessElementLabel-bgColorSolid text-colorlessElement-color",
     Icon: CircleDashedIcon,
   },
   grass: {
     filled: "bg-grassElementLabel-bgColorSolid text-grassElement-color",
-    outlined: "border-grassElement-color text-grassElement-color",
+    outlined: "border-grassElement-color/30 bg-grassElementLabel-bgColorSolid text-grassElement-color",
     Icon: LeafIcon,
   },
   darkness: {
     filled: "bg-darknessElementLabel-bgColorSolid text-darknessElement-color",
-    outlined: "border-darknessElement-color text-darknessElement-color",
+    outlined: "border-darknessElement-color/30 bg-darknessElementLabel-bgColorSolid text-darknessElement-color",
     Icon: MoonStarsIcon,
   },
   steel: {
     filled: "bg-steelElementLabel-bgColorSolid text-steelElement-color",
-    outlined: "border-steelElement-color text-steelElement-color",
+    outlined: "border-steelElement-color/30 bg-steelElementLabel-bgColorSolid text-steelElement-color",
     Icon: GearSixIcon,
   },
   psychic: {
     filled: "bg-psychicElementLabel-bgColorSolid text-psychicElement-color",
-    outlined: "border-psychicElement-color text-psychicElement-color",
+    outlined: "border-psychicElement-color/30 bg-psychicElementLabel-bgColorSolid text-psychicElement-color",
     Icon: EyeIcon,
   },
 };
@@ -133,12 +133,14 @@ type ElementBadgeProps = Omit<React.ComponentProps<"span">, "children"> & {
   badgeStyle?: BadgeStyle;
   /** `left` shows icon + label, `only` shows just the icon. */
   icon?: "left" | "only";
+  size?: "md" | "lg";
 };
 
 function ElementBadge({
   element,
   badgeStyle = "filled",
   icon = "left",
+  size = "md",
   className,
   ...props
 }: ElementBadgeProps) {
@@ -150,8 +152,14 @@ function ElementBadge({
       data-slot="element-badge"
       className={cn(
         "inline-flex items-center justify-center gap-1 rounded-2xl border border-transparent font-label text-sm leading-5 uppercase",
-        icon === "only" ? "p-1" : "py-[2px] pr-2 pl-2.5",
-        badgeStyle === "filled" ? filled : cn("bg-transparent", outlined),
+        icon === "only"
+          ? size === "lg"
+            ? "p-2"
+            : "p-1"
+          : size === "lg"
+            ? "py-1 pr-2.5 pl-3"
+            : "py-[2px] pr-2 pl-2.5",
+        badgeStyle === "filled" ? filled : outlined,
         className,
       )}
       {...(icon === "only" ? { "aria-label": label, role: "img" } : {})}

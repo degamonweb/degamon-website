@@ -106,7 +106,7 @@ export default function FilterDropdown({
         className={`btn flex items-center gap-[5px] md:gap-[10px] px-[10px] md:px-[20px] py-[10px] rounded-[8px] transition-colors duration-200 border border-transparent
           bg-red-500 text-white cursor-pointer hover:bg-red-600 active:scale-95`}>
         {icon}
-        <span className="hidden md:inline font-sans-paragraph font-semibold">
+        <span className="hidden md:inline font-sans-paragraph font-medium text-[18px] leading-7">
           {selectedLabel}
         </span>
         <span className="flex items-center gap-[2.5px] md:gap-[5px] text-sm md:text-base">

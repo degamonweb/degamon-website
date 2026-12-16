@@ -5,8 +5,9 @@ import {
   DiamondsFourIcon,
   HeartBreakIcon,
   CompassRoseIcon,
-  ArrowRightIcon,
+  CaretRightIcon,
 } from "@phosphor-icons/react";
+import { DegamonButton } from "../ui/degamon-button";
 import FilterDropdown from "./filter-dropdown";
 import Link from "next/link";
 import { elements as Element } from "@/generated/prisma/client";
@@ -67,22 +68,29 @@ export default function ChoseYourMonster(props: ChoseYourMonsterProps) {
   };
 
   return (
-    <div className="chose-your-monster flex flex-col gap-[20px] md:gap-[40px] p-[20px] md:p-[30px] bg-white rounded-[12px] border border-neutral-300">
+    <div className="chose-your-monster flex flex-col gap-[20px] md:gap-[40px] p-[20px] md:p-[30px] bg-[#f8f9fa] rounded-[12px] border border-neutral-300">
       <div className="flex justify-between items-center">
         <div className="flex items-center gap-[10px]">
           <div className="bg-red-500 text-white rounded-[4px] hidden md:flex items-center justify-center w-[30px] h-[30px]">
             <CompassRoseIcon width={18} height={18} weight="fill" />
           </div>
           <h2 className="font-sans-paragraph text-[18px] lg:text-[20px] font-semibold leading-7 text-red-500">
-            Pilih monster andalanmu!
+            Temukan monster yang belum kamu ketahui!
           </h2>
         </div>
-        <Link
-          href="/degalog"
-          className="hidden md:flex md:items-center md:gap-2 font-sans-paragraph text-sm font-semibold text-red-500 cursor-pointer hover:underline active:text-red-700 transition-colors duration-300 group">
-          <span>Lihat selengkapnya</span>
-          <ArrowRightIcon className="w-4 h-4 transition-all duration-300 group-hover:translate-x-1.5" />
-        </Link>
+        <DegamonButton
+          asChild
+          hierarchy="link-color"
+          size="sm"
+          className="hidden md:inline-flex border-transparent bg-transparent shadow-none hover:border-transparent hover:bg-red-50 group">
+          <Link href="/degalog">
+            Lihat Selengkapnya
+            <CaretRightIcon
+              size={20}
+              className="transition-transform duration-300 group-hover:translate-x-1"
+            />
+          </Link>
+        </DegamonButton>
       </div>
 
       <div className="flex justify-between items-center gap-[10px] flex-wrap relative z-10">
