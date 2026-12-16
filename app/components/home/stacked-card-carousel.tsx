@@ -17,7 +17,7 @@ import { ElementBadge, type ElementKey } from "../ui/degamon-badge";
 import HoloCard from "./holo-card";
 import NoMonsterFound from "./no-monster-found";
 
-const DURATION = 0.75;
+const DURATION = 0.9;
 const EASE = "power3.inOut";
 const VISIBLE = 2; // cards shown on each side of the active one
 const RENDERED = VISIBLE + 1; // one extra (hidden) so cards fade in/out
@@ -184,7 +184,7 @@ export default function StackedCardCarousel({
   useLayoutEffect(() => {
     if (showDetail || n === 0) return;
     const reduce = prefersReducedMotion();
-    const targets: gsap.core.Tween[] = [];
+    const targets: gsap.core.Animation[] = [];
     locked.current = true;
     uniqueIdx.forEach((i) => {
       const el = cardEls.current.get(list[i].id.toString());
@@ -200,29 +200,33 @@ export default function StackedCardCarousel({
         return;
       }
       const { zIndex, ...motion } = pose;
-      gsap.set(el, { zIndex });
       if (prevD === 0 && d !== 0) {
-        // The card that just left the front swings out to its side, then tucks behind the stack.
+        // The card that just left the front stays on top while it swings out to its side,
+        // and only drops behind the stack once it has cleared the incoming card.
         const sign = Math.sign(d);
+        gsap.set(el, { zIndex: 11 });
+        const tl = gsap.timeline();
+        tl.to(el, {
+          x: sign * spread * 6,
+          z: -80,
+          rotationY: -sign * 38,
+          scale: 0.96,
+          duration: DURATION * 0.5,
+          ease: "power2.out",
+        })
+          .set(el, { zIndex })
+          .to(el, { ...motion, duration: DURATION * 0.5, ease: "power2.inOut" });
+        targets.push(tl);
+      } else {
+        gsap.set(el, { zIndex });
         targets.push(
           gsap.to(el, {
-            keyframes: [
-              {
-                x: sign * spread * 3.4,
-                z: -140,
-                rotationY: -sign * 16,
-                scale: 0.96,
-                duration: DURATION * 0.45,
-                ease: "power2.out",
-              },
-              { ...motion, duration: DURATION * 0.55, ease: "power2.inOut" },
-            ],
+            ...motion,
+            duration: DURATION * 0.9,
+            delay: DURATION * 0.1,
+            ease: EASE,
             overwrite: true,
           }),
-        );
-      } else {
-        targets.push(
-          gsap.to(el, { ...motion, duration: DURATION, ease: EASE, overwrite: true }),
         );
       }
     });
