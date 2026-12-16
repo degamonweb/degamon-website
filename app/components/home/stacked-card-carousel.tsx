@@ -1,0 +1,339 @@
+"use client";
+
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  ArrowUpRightIcon,
+  CaretLeftIcon,
+  CaretRightIcon,
+} from "@phosphor-icons/react";
+
+import { MonsterRarity, MonsterWithDetails } from "@/app/types";
+import { hiddenMonsterNames } from "@/lib/degamonData";
+import { DegamonButton } from "../ui/degamon-button";
+import { ElementBadge, type ElementKey } from "../ui/degamon-badge";
+import HoloCard from "./holo-card";
+import NoMonsterFound from "./no-monster-found";
+
+const DURATION = 0.8;
+const EASE = "power4.out"; // ~ cubic-bezier(0.22, 1, 0.36, 1)
+const VISIBLE = 2; // cards shown on each side of the active one
+const RENDERED = VISIBLE + 1; // one extra (hidden) so cards fade in/out
+const TOTAL_RELEASE = 20;
+
+type Pose = {
+  x: number;
+  z: number;
+  scale: number;
+  rotationY: number;
+  opacity: number;
+  zIndex: number;
+};
+
+/** Pose of a card at signed distance `d` from the active card. */
+function poseFor(d: number, spread: number): Pose {
+  const a = Math.min(Math.abs(d), RENDERED);
+  const sign = Math.sign(d);
+  return {
+    x: sign * spread * a,
+    z: -a * 90,
+    scale: 1 - 0.12 * a,
+    rotationY: -sign * 22 * a,
+    opacity: a > VISIBLE ? 0 : 1 - 0.12 * a,
+    zIndex: 10 - a,
+  };
+}
+
+function circularOffset(i: number, current: number, n: number) {
+  let d = (((i - current) % n) + n) % n;
+  if (d > n / 2) d -= n;
+  return d;
+}
+
+function sortMonsters(monsters: MonsterWithDetails[]) {
+  const hidden: MonsterWithDetails[] = [];
+  const visible = monsters.filter((m) => {
+    if (!hiddenMonsterNames.includes(m.name)) return true;
+    hidden.push(m);
+    return false;
+  });
+  return [
+    ...hidden,
+    ...visible.toSorted((a, b) => parseInt(a.number) - parseInt(b.number)),
+  ];
+}
+
+function prefersReducedMotion() {
+  return (
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
+function DecorativeButton({
+  direction,
+  onClick,
+  disabled,
+  side,
+}: {
+  side: string;
+  direction: "prev" | "next";
+  onClick: () => void;
+  disabled?: boolean;
+}) {
+  const Icon = direction === "prev" ? CaretLeftIcon : CaretRightIcon;
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      aria-label={direction === "prev" ? "Kartu sebelumnya" : "Kartu berikutnya"}
+      className={`absolute ${side} sm:left-auto sm:right-auto top-1/2 z-20 -translate-y-1/2 sm:static sm:translate-y-0 size-10 shrink-0 cursor-pointer rounded-[6px] bg-red-500 text-white flex items-center justify-center drop-shadow-[0_0_5px_#0000004d] transition-colors hover:bg-red-600 active:scale-95 disabled:cursor-default`}>
+      <Icon size={20} weight="bold" />
+    </button>
+  );
+}
+
+function DetailCard({ monster }: { monster: MonsterWithDetails }) {
+  const releaseNo = `${monster.number.padStart(2, "0")}/${TOTAL_RELEASE}`;
+  return (
+    <div className="detail-card w-full bg-[#f8f9fa] border border-neutral-200 rounded-[18px] p-[24px] flex flex-col md:flex-row items-center gap-[24px] md:gap-[50px] shadow-[0_1px_3px_#0000001a,0_1px_2px_#0000000f]">
+      <div className="shrink-0 w-[220px] md:w-[289px]">
+        <HoloCard
+          src={monster.cardImage ?? ""}
+          rarity={monster.rarity as MonsterRarity}
+          width={289}
+          height={400}
+          alt={monster.name}
+          sizes="289px"
+          className="w-full h-auto rounded-[8px] shadow-[0_0_20px_#1a1a1a33]"
+        />
+      </div>
+      <div className="flex flex-col justify-center gap-[32px] min-w-0 flex-1 w-full">
+        <div className="flex flex-col gap-[16px]">
+          <h3 className="font-sans-paragraph font-bold text-[30px] leading-[38px] text-black">
+            {monster.name}
+          </h3>
+          <div className="flex flex-col gap-[6px] font-sans-paragraph text-base leading-6 text-black">
+            <p className="font-bold">Deskripsi Singkat</p>
+            <p>{monster.description || "-"}</p>
+          </div>
+          <div className="flex gap-[10px]">
+            <div className="flex-1 flex flex-col gap-[6px]">
+              <p className="font-sans-paragraph font-bold text-base leading-6 text-black">
+                Elemen
+              </p>
+              <div className="flex flex-wrap gap-[6px]">
+                <ElementBadge element={monster.element.name as ElementKey} />
+                {monster.additionalElement && (
+                  <ElementBadge
+                    element={monster.additionalElement.name as ElementKey}
+                  />
+                )}
+              </div>
+            </div>
+            <div className="flex-1 flex flex-col gap-[6px] font-sans-paragraph text-base leading-6 text-black">
+              <p className="font-bold">Wilayah</p>
+              <p>{monster.region || "-"}</p>
+            </div>
+          </div>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-[10px] font-label text-xs leading-4 uppercase text-black">
+          <p>Kreator: {monster.creator.name}</p>
+          <p>Illustrator: {monster.illustrator.name}</p>
+          <p>Nomor Rilis: {releaseNo}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function StackedCardCarousel({
+  monsters,
+}: {
+  monsters: MonsterWithDetails[];
+}) {
+  const list = useRef(sortMonsters(monsters)).current;
+  const n = list.length;
+  const [current, setCurrent] = useState(0);
+  const [showDetail, setShowDetail] = useState(false);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const cardEls = useRef(new Map<string, HTMLDivElement>());
+  const prevCurrent = useRef(0);
+  const locked = useRef(false);
+  const drag = useRef<{ x: number; moved: boolean } | null>(null);
+  const [spread, setSpread] = useState(55);
+
+  // Smaller offsets on narrow screens so the stack stays inside the viewport.
+  useEffect(() => {
+    const update = () =>
+      setSpread(window.innerWidth < 640 ? 34 : window.innerWidth < 1024 ? 45 : 55);
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
+
+  const offsets = Array.from({ length: RENDERED * 2 + 1 }, (_, k) => k - RENDERED);
+  const visible = n === 0 ? [] : offsets.map((d) => (((current + d) % n) + n) % n);
+  // dedupe when n is small
+  const uniqueIdx = Array.from(new Set(visible));
+
+  // Animate every rendered card to its pose whenever the active index changes.
+  useLayoutEffect(() => {
+    if (showDetail || n === 0) return;
+    const reduce = prefersReducedMotion();
+    const targets: gsap.core.Tween[] = [];
+    locked.current = true;
+    uniqueIdx.forEach((i) => {
+      const el = cardEls.current.get(list[i].id.toString());
+      if (!el) return;
+      const d = circularOffset(i, current, n);
+      const pose = poseFor(d, spread);
+      const prevD = circularOffset(i, prevCurrent.current, n);
+      const wrapped = Math.abs(d - prevD) > 1;
+      const isNew = !el.dataset.ready;
+      if (isNew || wrapped || reduce) {
+        gsap.set(el, pose);
+        el.dataset.ready = "1";
+        return;
+      }
+      targets.push(
+        gsap.to(el, { ...pose, duration: DURATION, ease: EASE, overwrite: true }),
+      );
+    });
+    prevCurrent.current = current;
+    if (targets.length === 0) {
+      locked.current = false;
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      locked.current = false;
+    }, DURATION * 1000);
+    return () => {
+      window.clearTimeout(timer);
+      locked.current = false;
+      targets.forEach((t) => t.kill());
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [current, showDetail, spread, n]);
+
+  const go = useCallback(
+    (delta: number) => {
+      if (n === 0 || locked.current) return;
+      locked.current = true; // released when the transition finishes
+      setCurrent((c) => (((c + delta) % n) + n) % n);
+    },
+    [n],
+  );
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "ArrowLeft") go(-1);
+    if (e.key === "ArrowRight") go(1);
+  };
+
+  const onPointerDown = (e: React.PointerEvent) => {
+    drag.current = { x: e.clientX, moved: false };
+  };
+  const onPointerUp = (e: React.PointerEvent) => {
+    const start = drag.current;
+    drag.current = null;
+    if (!start) return;
+    const dx = e.clientX - start.x;
+    if (Math.abs(dx) > 40) {
+      start.moved = true;
+      go(dx < 0 ? 1 : -1);
+    }
+  };
+
+  if (n === 0) return <NoMonsterFound />;
+
+  const monster = list[current];
+
+  if (showDetail) {
+    return (
+      <div className="flex flex-col items-center gap-[32px] w-full px-0 md:px-[60px]">
+        <DetailCard key={monster.id.toString()} monster={monster} />
+        <div className="flex flex-wrap justify-center gap-[16px]">
+          <DegamonButton size="md" leadingIcon={<ArrowLeftIcon size={20} />} onClick={() => setCurrent((c) => (c - 1 + n) % n)}>
+            Kartu Sebelumnya
+          </DegamonButton>
+          <DegamonButton size="md" onClick={() => setShowDetail(false)}>
+            Sembunyikan Detail
+          </DegamonButton>
+          <DegamonButton size="md" trailingIcon={<ArrowRightIcon size={20} />} onClick={() => setCurrent((c) => (c + 1) % n)}>
+            Kartu Berikutnya
+          </DegamonButton>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className="stacked-card-carousel flex flex-col items-center gap-[24px] w-full py-[20px] outline-none"
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Kartu monster Degamon"
+      tabIndex={0}
+      onKeyDown={handleKeyDown}>
+      <div className="relative flex items-center justify-center gap-[20px] md:gap-[50px] w-full">
+        <DecorativeButton side="left-0" direction="prev" onClick={() => go(-1)} />
+        <div
+          ref={stageRef}
+          className="relative h-[440px] w-[289px] sm:w-[420px] md:w-[520px] touch-pan-y select-none"
+          style={{ perspective: 1200, transformStyle: "preserve-3d" }}
+          onPointerDown={onPointerDown}
+          onPointerUp={onPointerUp}
+          onPointerCancel={() => (drag.current = null)}>
+          {uniqueIdx.map((i) => {
+            const m = list[i];
+            const d = circularOffset(i, current, n);
+            const isActive = d === 0;
+            return (
+              <div
+                key={m.id.toString()}
+                ref={(el) => {
+                  const key = m.id.toString();
+                  if (el) cardEls.current.set(key, el);
+                  else cardEls.current.delete(key);
+                }}
+                className="absolute top-1/2 left-1/2 w-[289px] -ml-[144.5px] -mt-[200px] will-change-transform"
+                style={{ opacity: 0, pointerEvents: Math.abs(d) > VISIBLE ? "none" : "auto" }}
+                aria-hidden={!isActive}
+                onClick={() => !isActive && go(d)}>
+                <HoloCard
+                  src={m.cardImage ?? ""}
+                  rarity={m.rarity as MonsterRarity}
+                  width={289}
+                  height={400}
+                  alt={m.name}
+                  sizes="289px"
+                  priority={isActive}
+                  disabledBehaviour={!isActive}
+                  className="w-full h-auto rounded-[8px] shadow-[0_0_20px_#1a1a1a33]"
+                />
+              </div>
+            );
+          })}
+        </div>
+        <DecorativeButton side="right-0" direction="next" onClick={() => go(1)} />
+      </div>
+      <div className="flex flex-col items-center gap-[10px]">
+        <DegamonButton
+          size="md"
+          trailingIcon={<ArrowUpRightIcon size={20} />}
+          onClick={() => setShowDetail(true)}>
+          Lihat Detail Kartunya
+        </DegamonButton>
+        <p className="font-sans-paragraph text-xs leading-[18px] text-neutral-500">
+          Geser untuk mengganti kartu
+        </p>
+      </div>
+      <p className="sr-only" aria-live="polite">
+        {monster.name}, kartu {current + 1} dari {n}
+      </p>
+    </div>
+  );
+}
