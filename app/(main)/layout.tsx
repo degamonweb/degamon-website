@@ -1,10 +1,3 @@
-import BackgroundGlows from "../components/background-glows";
-
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="main-layout relative">
-      <BackgroundGlows />
-      {children}
-    </div>
-  );
+  return <div className="main-layout relative">{children}</div>;
 }

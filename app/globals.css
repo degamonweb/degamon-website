@@ -631,40 +631,6 @@
     white-space: nowrap;
     border-width: 0;
   }
-  /* .hero-section {
-    background-image: radial-gradient(
-        circle at 0% 0%,
-        rgba(238, 122, 131, 0.2) 10%,
-        rgba(248, 249, 250, 0.03) 35%
-      ),
-      radial-gradient(
-        circle at 100% 40%,
-        rgba(238, 122, 131, 0.2) 5%,
-        rgba(248, 249, 250, 0.03) 20%
-      );
-  }
-
-  .overview-section {
-    background-image: radial-gradient(
-        circle at 0% 50%,
-        rgba(123, 174, 255, 0.3) 10%,
-        rgba(248, 249, 250, 0.03) 30%
-      ),
-      radial-gradient(
-        circle at 20% 70%,
-        rgba(235, 97, 107, 0.3) 10%,
-        rgba(248, 249, 250, 0.03) 30%
-      );
-  }
-
-  .choose-monster-section {
-    background-image: radial-gradient(
-      circle at 0% 50%,
-      rgba(164, 199, 255, 0.3) 10%,
-      rgba(248, 249, 250, 0.03) 50%
-    );
-  } */
-
   .image-cover {
     object-fit: cover;
   }
@@ -673,10 +639,9 @@
     object-position: center;
   }
 
-  /* Optimized main layout background - removed complex multi-layer gradients */
+  /* Home page background: flat surface-primary, the glow gradients were removed. */
   .main-layout {
-    /* background-color: var(--color-white); */
-    /* Background is now handled by components/ui/background-glows.tsx */
+    background-color: #f8f9fa;
   }
 
   .degalog-layout {
