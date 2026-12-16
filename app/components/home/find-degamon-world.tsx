@@ -7,8 +7,8 @@ export default function FindDegamonWorld() {
       {/* Teks berjalan */}
       <RunningText
         bgColor="blue"
-        text="Temukan Dunia Degamon: Koleksi, Bertarung, Menang! Login untuk
-                  Memulai."
+        pixel
+        text="Beberapa Fitur yang Akan Hadir"
         textRepeatCount={5}
       />
 
