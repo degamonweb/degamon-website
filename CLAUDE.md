@@ -3,3 +3,5 @@
 - Run `npx tsx scripts/migrate-weaknesses.ts` only once, and only after the Prisma migration has succeeded.
 - Import Phosphor icons with names ending in `Icon`, such as `StarIcon`, not `Star`.
 - Keep existing className values unchanged and only add new class values alongside them.
+  - Exception: when redesigning the home page (`/`, components in `app/components/home/` plus the home navbar, footer and layout background) to match the Figma file "User Interface Degamon" (Landing Page) and "Component Degamon", existing className values in those components MAY be changed or replaced. The exception covers only the home redesign. Every other page keeps the rule above.
+  - Home redesign scope: font changes (Jersey 10 headline) apply to the home page only, and the "glow" gradient background is removed only from the page background.

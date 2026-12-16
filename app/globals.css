@@ -99,6 +99,9 @@
   --font-mono: var(--font-vt323);
   --font-sans-paragraph: var(--font-open-sans);
   --font-serif-paragraph: var(--font-merriweather);
+  /* Home redesign */
+  --font-pixel-headline: var(--font-jersey-10);
+  --font-label: var(--font-vt323);
 
   /* Font Sizes */
   --text-xs: 12px;
