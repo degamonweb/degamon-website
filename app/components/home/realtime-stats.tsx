@@ -2,58 +2,49 @@
 
 import useCountVisitors from "@/hooks/useCountVisitors";
 
-// type RealtimeStatsProps = {
-//   totalVisitors: number;
-// };
+// Pengikut belum punya sumber data; nilai ini mengikuti desain Figma.
+const FOLLOWERS_COUNT = 241;
+const ILLUSTRATORS_COUNT = 6;
+const MONSTERS_COUNT = 20;
+
+function StatItem({ value, label }: { value: string; label: string }) {
+  return (
+    <div className="stats-item flex flex-col items-center justify-center text-center">
+      <div className="font-pixel-headline text-[36px] md:text-[48px] leading-[44px] md:leading-[60px] tracking-[-0.02em] text-red-500">
+        {value}
+      </div>
+      <div className="font-label text-sm leading-5 uppercase text-neutral-500">
+        {label}
+      </div>
+    </div>
+  );
+}
+
+function Divider() {
+  return (
+    <div className="hidden md:block vertical-bar w-px h-[51px] bg-neutral-200" />
+  );
+}
 
 export default function RealtimeStats() {
   const totalVisitors = useCountVisitors();
-  console.log("totalVisitors", totalVisitors);
   const totalVisitorsStr =
     totalVisitors <= 50
       ? "50+"
       : totalVisitors > 500
         ? "500+"
         : `${totalVisitors}`;
-  console.log("totalVisitorsStr", totalVisitorsStr);
+
   return (
-    <div className="realtime-stats-section max-w-[1536px] mx-auto flex justify-center py-[40px]">
-      <div className="data-overview grid md:flex grid-cols-2 md:grid-cols-none md:items-center gap-[26px] md:gap-[40px] lg:gap-[50px]">
-        <div className="stats-item flex flex-col col-span-2 md:col-span-1 items-center gap-[2px]">
-          <div className="font-sans-headline font-bold text-[36px] md:text-[42px] lg:text-5xl leading-8 md:leading-9 text-center text-red-500">
-            {totalVisitorsStr}
-          </div>
-          <div className="font-sans-paragraph font-normal text-xs lg:text-sm leading-4 lg:leading-5 text-center text-neutral-500">
-            Pengunjung
-          </div>
-        </div>
-        <div className="hidden md:block vertical-bar w-[1px] h-[50px] rounded-full bg-neutral-200"></div>
-        <div className="stats-item flex flex-col items-center gap-[2px]">
-          <div className="font-sans-headline font-bold text-[36px] md:text-[42px] lg:text-5xl leading-9 text-center text-red-500">
-            6
-          </div>
-          <div className="font-sans-paragraph font-normal text-xs lg:text-sm leading-4 lg:leading-5 text-center text-neutral-500">
-            Ilustrator
-          </div>
-        </div>
-        <div className="hidden md:block vertical-bar w-[1px] h-[50px] rounded-full bg-neutral-200"></div>
-        <div className="stats-item flex flex-col items-center gap-[2px]">
-          <div className="font-sans-headline font-bold text-[36px] md:text-[42px] lg:text-5xl leading-9 text-center text-red-500">
-            20
-          </div>
-          <div className="font-sans-paragraph font-normal text-xs lg:text-sm leading-4 lg:leading-5 text-center text-neutral-500">
-            Monster
-          </div>
-        </div>
-        <div className="hidden _md:block vertical-bar w-[1px] h-[50px] rounded-full bg-neutral-200"></div>
-        <div className="stats-item hidden _flex flex-col items-center gap-[2px]">
-          <div className="font-sans-headline font-bold text-[36px] md:text-[42px] lg:text-5xl leading-9 text-center text-red-500">
-            0
-          </div>
-          <div className="font-sans-paragraph font-normal text-xs lg:text-sm leading-4 lg:leading-5 text-center text-neutral-500">
-            Koleksi
-          </div>
-        </div>
+    <div className="realtime-stats-section max-w-[1536px] mx-auto flex justify-center py-[12px] md:py-[24px]">
+      <div className="data-overview grid grid-cols-2 gap-x-[30px] gap-y-[20px] md:flex md:items-center md:gap-[50px]">
+        <StatItem value={totalVisitorsStr} label="Pengunjung" />
+        <Divider />
+        <StatItem value={`${ILLUSTRATORS_COUNT}`} label="Illustrator" />
+        <Divider />
+        <StatItem value={`${MONSTERS_COUNT}`} label="Monster" />
+        <Divider />
+        <StatItem value={`${FOLLOWERS_COUNT}`} label="Pengikut" />
       </div>
     </div>
   );

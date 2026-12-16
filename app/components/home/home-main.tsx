@@ -38,7 +38,7 @@ export default function HomeMain({
     <main className="home-main-container">
       <section
         ref={heroRef}
-        className="hero-section px-[20px] md:px-[40px] py-[40px] pb-0">
+        className="hero-section pb-0">
         <Hero />
       </section>
       <section

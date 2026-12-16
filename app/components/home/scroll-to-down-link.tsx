@@ -9,8 +9,8 @@ export default function ScrollToDownLink() {
   return (
     <button
       onClick={() => smoothScroll("#choose-monster")}
-      className="scroll-cta flex flex-col items-center gap-[8px] md:gap-[10px] group active:scale-95 transition-all duration-300 cursor-pointer">
-      <span className="font-sans-paragraph font-semibold text-xs md:text-sm leading-4 md:leading-5 text-center text-white">
+      className="scroll-cta flex flex-col items-center gap-[6px] group active:scale-95 transition-all duration-300 cursor-pointer">
+      <span className="font-sans-paragraph font-bold text-xs leading-[18px] text-center text-white">
         Gulir ke Bawah
       </span>
       <CaretDoubleDownIcon
