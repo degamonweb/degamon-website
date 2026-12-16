@@ -96,11 +96,50 @@ function DecorativeButton({
   );
 }
 
-function DetailCard({ monster }: { monster: MonsterWithDetails }) {
+function DetailCard({
+  monster,
+  dir,
+  rootRef,
+}: {
+  monster: MonsterWithDetails;
+  /** 0 = opened from the stack, 1 = came from the next card, -1 = from the previous card. */
+  dir: number;
+  rootRef: React.RefObject<HTMLDivElement | null>;
+}) {
   const releaseNo = `${monster.number.padStart(2, "0")}/${TOTAL_RELEASE}`;
+  const imgRef = useRef<HTMLDivElement>(null);
+  const textRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    if (prefersReducedMotion()) return;
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      tl.from(imgRef.current, {
+        x: dir * 90,
+        y: dir === 0 ? 30 : 0,
+        rotationY: dir === 0 ? -28 : -dir * 28,
+        scale: dir === 0 ? 0.8 : 0.92,
+        opacity: 0,
+        transformPerspective: 1000,
+        duration: 0.7,
+      });
+      if (textRef.current) {
+        tl.from(
+          textRef.current.children,
+          { y: 24, opacity: 0, duration: 0.5, stagger: 0.1 },
+          "-=0.45",
+        );
+      }
+    }, rootRef);
+    return () => ctx.revert();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   return (
-    <div className="detail-card w-full bg-[#f8f9fa] border border-neutral-200 rounded-[18px] p-[24px] flex flex-col md:flex-row items-center gap-[24px] md:gap-[50px] shadow-[0_1px_3px_#0000001a,0_1px_2px_#0000000f]">
-      <div className="shrink-0 w-[220px] md:w-[289px]">
+    <div
+      ref={rootRef}
+      className="detail-card w-full bg-[#f8f9fa] border border-neutral-200 rounded-[18px] p-[24px] flex flex-col md:flex-row items-center gap-[24px] md:gap-[50px] shadow-[0_1px_3px_#0000001a,0_1px_2px_#0000000f]">
+      <div ref={imgRef} className="shrink-0 w-[220px] md:w-[289px]">
         <HoloCard
           src={monster.cardImage ?? ""}
           rarity={monster.rarity as MonsterRarity}
@@ -111,7 +150,9 @@ function DetailCard({ monster }: { monster: MonsterWithDetails }) {
           className="w-full h-auto rounded-[8px] shadow-[0_0_20px_#1a1a1a33]"
         />
       </div>
-      <div className="flex flex-col justify-center gap-[32px] min-w-0 flex-1 w-full">
+      <div
+        ref={textRef}
+        className="flex flex-col justify-center gap-[32px] min-w-0 flex-1 w-full">
         <div className="flex flex-col gap-[16px]">
           <h3 className="font-sans-paragraph font-bold text-[30px] leading-[38px] text-black">
             {monster.name}
@@ -164,6 +205,9 @@ export default function StackedCardCarousel({
   const prevCurrent = useRef(0);
   const locked = useRef(false);
   const drag = useRef<{ x: number; moved: boolean } | null>(null);
+  const detailRef = useRef<HTMLDivElement>(null);
+  const detailDir = useRef(0);
+  const wasDetail = useRef(false);
   const [spread, setSpread] = useState(55);
 
   // Smaller offsets on narrow screens so the stack stays inside the viewport.
@@ -274,6 +318,72 @@ export default function StackedCardCarousel({
     }
   };
 
+  // The stack eases back in when leaving the detail view.
+  useLayoutEffect(() => {
+    if (showDetail) {
+      wasDetail.current = true;
+      return;
+    }
+    if (!wasDetail.current || !stageRef.current || prefersReducedMotion()) return;
+    wasDetail.current = false;
+    const tween = gsap.from(stageRef.current, {
+      opacity: 0,
+      scale: 0.88,
+      y: 24,
+      duration: 0.6,
+      ease: "power3.out",
+    });
+    return () => {
+      tween.kill();
+    };
+  }, [showDetail]);
+
+  const openDetail = () => {
+    if (locked.current) return;
+    detailDir.current = 0;
+    setShowDetail(true);
+  };
+
+  const stepDetail = (delta: number) => {
+    if (locked.current) return;
+    locked.current = true;
+    const apply = () => {
+      detailDir.current = delta;
+      setCurrent((c) => (((c + delta) % n) + n) % n);
+      window.setTimeout(() => {
+        locked.current = false;
+      }, 900);
+    };
+    if (!detailRef.current || prefersReducedMotion()) return apply();
+    gsap.to(detailRef.current, {
+      x: -delta * 80,
+      opacity: 0,
+      duration: 0.3,
+      ease: "power2.in",
+      onComplete: apply,
+    });
+  };
+
+  const closeDetail = () => {
+    if (locked.current) return;
+    locked.current = true;
+    const apply = () => {
+      setShowDetail(false);
+      window.setTimeout(() => {
+        locked.current = false;
+      }, 700);
+    };
+    if (!detailRef.current || prefersReducedMotion()) return apply();
+    gsap.to(detailRef.current, {
+      y: 30,
+      scale: 0.96,
+      opacity: 0,
+      duration: 0.35,
+      ease: "power2.in",
+      onComplete: apply,
+    });
+  };
+
   if (n === 0) return <NoMonsterFound />;
 
   const monster = list[current];
@@ -281,15 +391,20 @@ export default function StackedCardCarousel({
   if (showDetail) {
     return (
       <div className="flex flex-col items-center gap-[32px] w-full px-0 md:px-[60px]">
-        <DetailCard key={monster.id.toString()} monster={monster} />
+        <DetailCard
+          key={monster.id.toString()}
+          monster={monster}
+          dir={detailDir.current}
+          rootRef={detailRef}
+        />
         <div className="flex flex-wrap justify-center gap-[16px]">
-          <DegamonButton size="md" leadingIcon={<ArrowLeftIcon size={20} />} onClick={() => setCurrent((c) => (c - 1 + n) % n)}>
+          <DegamonButton size="md" leadingIcon={<ArrowLeftIcon size={20} />} onClick={() => stepDetail(-1)}>
             Kartu Sebelumnya
           </DegamonButton>
-          <DegamonButton size="md" onClick={() => setShowDetail(false)}>
+          <DegamonButton size="md" onClick={closeDetail}>
             Sembunyikan Detail
           </DegamonButton>
-          <DegamonButton size="md" trailingIcon={<ArrowRightIcon size={20} />} onClick={() => setCurrent((c) => (c + 1) % n)}>
+          <DegamonButton size="md" trailingIcon={<ArrowRightIcon size={20} />} onClick={() => stepDetail(1)}>
             Kartu Berikutnya
           </DegamonButton>
         </div>
@@ -351,7 +466,7 @@ export default function StackedCardCarousel({
         <DegamonButton
           size="md"
           trailingIcon={<ArrowUpRightIcon size={20} />}
-          onClick={() => setShowDetail(true)}>
+          onClick={openDetail}>
           Lihat Detail Kartunya
         </DegamonButton>
         <p className="font-sans-paragraph text-xs leading-[18px] text-neutral-500">

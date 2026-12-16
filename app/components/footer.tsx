@@ -29,7 +29,12 @@ const linkTitleClass =
   "link-title font-sans-paragraph font-medium text-base leading-6 text-white";
 const dividerClass = "vertical-bar w-[1px] h-[11.5px] rounded-full bg-neutral-700";
 
+const START_YEAR = 2025;
+
 export default function Footer() {
+  const currentYear = new Date().getFullYear();
+  const copyrightYears =
+    currentYear > START_YEAR ? `${START_YEAR}\u2013${currentYear}` : `${START_YEAR}`;
   return (
     <footer className="footer px-[20px] md:px-[40px] pt-[30px] pb-[20px] md:pb-[40px]">
       <div
@@ -91,13 +96,13 @@ export default function Footer() {
         <div className="footer-bottom-section relative flex flex-col-reverse gap-[10px] md:gap-0 md:flex-row md:justify-between md:items-end px-[20px] md:px-[40px] py-[20px]">
           <div className="copyright-section flex md:block flex-wrap md:max-w-[220px] lg:max-w-none font-sans-paragraph font-medium text-xs leading-4 text-neutral-500 text-center md:text-left">
             <div className="hidden md:block">
-              &copy; 2025 Degamon by Desain Grafis Universitas Negeri Surabaya.
+              &copy; {copyrightYears} Degamon by Desain Grafis Universitas Negeri Surabaya.
             </div>
             <div className="hidden md:block">
               Seluruh hak cipta dilindungi undang-undang.
             </div>
             <div className="md:hidden">
-              &copy; 2025 Degamon by Desain Grafis Universitas Negeri Surabaya.
+              &copy; {copyrightYears} Degamon by Desain Grafis Universitas Negeri Surabaya.
               Seluruh hak cipta dilindungi undang-undang.
             </div>
           </div>
