@@ -25,23 +25,32 @@ const TOTAL_RELEASE = 20;
 
 type Pose = {
   x: number;
+  y: number;
   z: number;
   scale: number;
-  rotationY: number;
+  rotation: number;
   opacity: number;
   zIndex: number;
 };
 
 /** Pose of a card at signed distance `d` from the active card. */
+// Values measured from the Figma "Card Slider" frame (card 289x400): the cards behind
+// peek out ~30px from the front card, are smaller, tilted 4deg and sit slightly lower.
+const STACK_X = [0, 38, 66, 90];
+const STACK_Y = [0, 15, 20, 24];
+const STACK_SCALE = [1, 0.875, 0.75, 0.65];
+const STACK_BASE_SPREAD = 38;
+
 function poseFor(d: number, spread: number): Pose {
   const a = Math.min(Math.abs(d), RENDERED);
   const sign = Math.sign(d);
   return {
-    x: sign * spread * a,
-    z: -a * 60,
-    scale: 1 - 0.05 * a,
-    rotationY: -sign * 8 * a,
-    opacity: a > VISIBLE ? 0 : 1 - 0.1 * a,
+    x: sign * STACK_X[a] * (spread / STACK_BASE_SPREAD),
+    y: STACK_Y[a],
+    z: 0,
+    scale: STACK_SCALE[a],
+    rotation: sign * 4 * Math.min(a, 1),
+    opacity: a > VISIBLE ? 0 : 1,
     zIndex: 10 - a,
   };
 }
@@ -252,20 +261,23 @@ export default function StackedCardCarousel({
         const tl = gsap.timeline();
         tl.to(el, {
           x: sign * spread * 6,
+          y: 0,
           z: -80,
+          rotation: 0,
           rotationY: -sign * 38,
           scale: 0.96,
           duration: DURATION * 0.5,
           ease: "power2.out",
         })
           .set(el, { zIndex })
-          .to(el, { ...motion, duration: DURATION * 0.5, ease: "power2.inOut" });
+          .to(el, { ...motion, rotationY: 0, duration: DURATION * 0.5, ease: "power2.inOut" });
         targets.push(tl);
       } else {
         gsap.set(el, { zIndex });
         targets.push(
           gsap.to(el, {
             ...motion,
+            rotationY: 0,
             duration: DURATION * 0.9,
             delay: DURATION * 0.1,
             ease: EASE,
@@ -304,18 +316,29 @@ export default function StackedCardCarousel({
     if (e.key === "ArrowRight") go(1);
   };
 
+  // Swipe / drag anywhere on the card area to change card. Listeners live on window so the
+  // gesture still ends correctly when the pointer leaves the stage.
   const onPointerDown = (e: React.PointerEvent) => {
-    drag.current = { x: e.clientX, moved: false };
-  };
-  const onPointerUp = (e: React.PointerEvent) => {
-    const start = drag.current;
-    drag.current = null;
-    if (!start) return;
-    const dx = e.clientX - start.x;
-    if (Math.abs(dx) > 40) {
-      start.moved = true;
-      go(dx < 0 ? 1 : -1);
-    }
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    const state = { x: e.clientX, moved: false };
+    drag.current = state;
+    const onMove = (ev: PointerEvent) => {
+      if (Math.abs(ev.clientX - state.x) > 8) state.moved = true;
+    };
+    const finish = (ev: PointerEvent) => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", finish);
+      window.removeEventListener("pointercancel", finish);
+      const dx = ev.clientX - state.x;
+      if (ev.type === "pointerup" && Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+      // keep `moved` readable for the click that follows pointerup
+      window.setTimeout(() => {
+        if (drag.current === state) drag.current = null;
+      }, 0);
+    };
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", finish);
+    window.addEventListener("pointercancel", finish);
   };
 
   // The stack eases back in when leaving the detail view.
@@ -420,15 +443,15 @@ export default function StackedCardCarousel({
       aria-label="Kartu monster Degamon"
       tabIndex={0}
       onKeyDown={handleKeyDown}>
-      <div className="relative flex items-center justify-center gap-[20px] md:gap-[50px] w-full">
+      <div
+        className="relative flex items-center justify-center gap-[50px] w-full touch-pan-y select-none cursor-grab active:cursor-grabbing"
+        onPointerDown={onPointerDown}
+        onDragStart={(e) => e.preventDefault()}>
         <DecorativeButton side="left-0" direction="prev" onClick={() => go(-1)} />
         <div
           ref={stageRef}
-          className="relative h-[440px] w-[289px] sm:w-[420px] md:w-[520px] touch-pan-y select-none"
-          style={{ perspective: 1200, transformStyle: "preserve-3d" }}
-          onPointerDown={onPointerDown}
-          onPointerUp={onPointerUp}
-          onPointerCancel={() => (drag.current = null)}>
+          className="relative h-[440px] w-[289px] shrink-0"
+          style={{ perspective: 1200, transformStyle: "preserve-3d" }}>
           {uniqueIdx.map((i) => {
             const m = list[i];
             const d = circularOffset(i, current, n);
@@ -444,7 +467,7 @@ export default function StackedCardCarousel({
                 className="absolute top-1/2 left-1/2 w-[289px] -ml-[144.5px] -mt-[200px] will-change-transform"
                 style={{ opacity: 0, pointerEvents: Math.abs(d) > VISIBLE ? "none" : "auto" }}
                 aria-hidden={!isActive}
-                onClick={() => !isActive && go(d)}>
+                onClick={() => !isActive && !drag.current?.moved && go(d)}>
                 <HoloCard
                   src={m.cardImage ?? ""}
                   rarity={m.rarity as MonsterRarity}
