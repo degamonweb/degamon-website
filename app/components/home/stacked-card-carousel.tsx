@@ -156,7 +156,8 @@ function DetailCard({
           height={400}
           alt={monster.name}
           sizes="289px"
-          className="w-full h-auto rounded-[8px] shadow-[0_0_20px_#1a1a1a33]"
+          className="w-full h-auto"
+          contentClassName="rounded-[8px] shadow-[0_0_20px_#1a1a1a33]"
         />
       </div>
       <div
@@ -443,10 +444,7 @@ export default function StackedCardCarousel({
       aria-label="Kartu monster Degamon"
       tabIndex={0}
       onKeyDown={handleKeyDown}>
-      <div
-        className="relative flex items-center justify-center gap-[50px] w-full touch-pan-y select-none cursor-grab active:cursor-grabbing"
-        onPointerDown={onPointerDown}
-        onDragStart={(e) => e.preventDefault()}>
+      <div className="relative flex items-center justify-center gap-[50px] w-full">
         <DecorativeButton side="left-0" direction="prev" onClick={() => go(-1)} />
         <div
           ref={stageRef}
@@ -464,9 +462,11 @@ export default function StackedCardCarousel({
                   if (el) cardEls.current.set(key, el);
                   else cardEls.current.delete(key);
                 }}
-                className="absolute top-1/2 left-1/2 w-[289px] -ml-[144.5px] -mt-[200px] will-change-transform"
+                className="absolute top-1/2 left-1/2 w-[289px] -ml-[144.5px] -mt-[200px] will-change-transform touch-pan-y select-none cursor-grab active:cursor-grabbing"
                 style={{ opacity: 0, pointerEvents: Math.abs(d) > VISIBLE ? "none" : "auto" }}
                 aria-hidden={!isActive}
+                onPointerDown={onPointerDown}
+                onDragStart={(e) => e.preventDefault()}
                 onClick={() => !isActive && !drag.current?.moved && go(d)}>
                 <HoloCard
                   src={m.cardImage ?? ""}
@@ -477,7 +477,8 @@ export default function StackedCardCarousel({
                   sizes="289px"
                   priority={isActive}
                   disabledBehaviour={!isActive}
-                  className="w-full h-auto rounded-[8px] shadow-[0_0_20px_#1a1a1a33]"
+                  className="w-full h-auto"
+                  contentClassName="rounded-[8px] shadow-[0_0_20px_#1a1a1a33]"
                 />
               </div>
             );

@@ -13,6 +13,8 @@ interface HoloCardProps {
   alt?: string;
   disabledBehaviour?: boolean;
   className?: string;
+  /** Applied to the tilting element, so shadows/rounding move together with the card. */
+  contentClassName?: string;
   priority?: boolean;
   sizes?: string;
 }
@@ -25,6 +27,7 @@ export default function HoloCard({
   alt = "",
   disabledBehaviour = false,
   className,
+  contentClassName,
   priority = true,
   sizes,
 }: HoloCardProps) {
@@ -119,7 +122,10 @@ export default function HoloCard({
       onMouseLeave={handleMouseLeave}>
       <div
         ref={contentRef}
-        className="relative w-full h-full overflow-hidden transition-all duration-100 ease-out shadow-xl"
+        className={cn(
+          "relative w-full h-full overflow-hidden transition-all duration-100 ease-out shadow-xl",
+          contentClassName,
+        )}
         style={{
           transformStyle: "preserve-3d",
         }}>
