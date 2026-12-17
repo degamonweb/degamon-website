@@ -14,16 +14,19 @@ import HeroBg from "./hero-bg";
 export default function Hero() {
   return (
     <>
-      <div className="top-section w-full relative">
-        <div className="home-section relative w-full flex flex-col gap-[30px] lg:gap-[10px] md:min-h-[652px] justify-between z-10">
+      <div
+        data-variant="default"
+        className="top-section group/hero w-full relative">
+        <div className="home-section relative w-full flex flex-col gap-[30px] lg:gap-[10px] pt-[16px] md:pt-[40px] md:min-h-[692px] justify-between z-10">
           <HeroBg />
-          <div className="absolute flex justify-center items-center w-full h-[40px]">
+          {/* Logo: hanya tampil di variant berbingkai (di dalam lekukan atas) */}
+          <div className="hero-logo pointer-events-none absolute top-[16px] md:top-[40px] flex justify-center items-center w-full h-[40px] invisible opacity-0 -translate-y-2 transition-[opacity,transform,visibility] duration-500 motion-reduce:transition-none group-data-[variant=scrolled]/hero:visible group-data-[variant=scrolled]/hero:opacity-100 group-data-[variant=scrolled]/hero:translate-y-0">
             <div className="relative w-[52px] md:w-[74px] lg:w-[90px] h-[24px] md:h-[34px] lg:h-[41px]">
               <Image
-                src="/assets/degamon-logo.webp"
+                src="/assets/home/hero-logo.svg"
                 alt="Logo Degamon"
                 fill
-                sizes="(max-width: 767px) 52px, (max-width: 1023px) 74px, 90px"
+                unoptimized
               />
             </div>
           </div>
@@ -52,7 +55,7 @@ export default function Hero() {
               <HomeCTALinks />
             </div>
           </div>
-          <div className="scroll-cta-section flex justify-center px-[10px] pt-[20px] pb-[40px]">
+          <div className="scroll-cta-section flex justify-center px-[10px] pt-[20px] pb-[40px] invisible opacity-0 translate-y-2 transition-[opacity,transform,visibility] duration-500 motion-reduce:transition-none group-data-[variant=scrolled]/hero:visible group-data-[variant=scrolled]/hero:opacity-100 group-data-[variant=scrolled]/hero:translate-y-0">
             <ScrollToDownLink />
           </div>
         </div>
