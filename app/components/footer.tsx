@@ -55,9 +55,7 @@ export default function Footer() {
             <div className="direct-link-wrapper flex flex-col gap-[10px]">
               <div className={linkTitleClass}>Jelajah</div>
               <div className={linkListClass}>
-                <Link href="#" className={linkClass}>
-                  Tentang Degamon
-                </Link>
+                <SoonItem label="Tentang Degamon" />
                 <Link
                   href="https://whatsapp.com/channel/0029Vb6A7hFH5JLvy6mJ5a3w"
                   target="_blank"

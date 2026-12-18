@@ -1,5 +1,6 @@
 "use client";
 
+import { useId } from "react";
 import { elements } from "@/generated/prisma/browser";
 import {
   CircleDashedIcon,
@@ -110,18 +111,70 @@ const elementOrder: ElementName[] = [
   "colorless",
 ];
 
-// Full class names so Tailwind can see them.
-const boxStyles: Record<ElementName, { tag: string; fold: string }> = {
-  fire: { tag: "bg-fireElement-color", fold: "bg-[#9a2f14]" },
-  lightning: { tag: "bg-lightningElement-color", fold: "bg-[#b78600]" },
-  water: { tag: "bg-waterElement-color", fold: "bg-[#0f5aa6]" },
-  ground: { tag: "bg-groundElement-color", fold: "bg-[#432d26]" },
-  darkness: { tag: "bg-darknessElement-color", fold: "bg-[#2c0c54]" },
-  steel: { tag: "bg-steelElement-color", fold: "bg-[#3b4d55]" },
-  grass: { tag: "bg-grassElement-color", fold: "bg-[#276029]" },
-  psychic: { tag: "bg-psychicElement-color", fold: "bg-[#6c2c77]" },
-  colorless: { tag: "bg-colorlessElement-color", fold: "bg-[#4a4a4a]" },
+// Full class names so Tailwind can see them. `fold` is the mid colour of the
+// ribbon's folded tail gradient (Figma: tag colour -> darker -> near black).
+const boxStyles: Record<ElementName, { text: string; fold: string }> = {
+  fire: { text: "text-fireElement-color", fold: "#b53518" },
+  lightning: { text: "text-lightningElement-color", fold: "#b78600" },
+  water: { text: "text-waterElement-color", fold: "#0f5aa6" },
+  ground: { text: "text-groundElement-color", fold: "#432d26" },
+  darkness: { text: "text-darknessElement-color", fold: "#2c0c54" },
+  steel: { text: "text-steelElement-color", fold: "#3b4d55" },
+  grass: { text: "text-grassElement-color", fold: "#276029" },
+  psychic: { text: "text-psychicElement-color", fold: "#6c2c77" },
+  colorless: { text: "text-colorlessElement-color", fold: "#4a4a4a" },
 };
+
+/** Ribbon label shape from Figma: rounded tag with a folded, shaded tail. */
+function RibbonLabel({
+  style,
+  children,
+}: {
+  style: { text: string; fold: string };
+  children: React.ReactNode;
+}) {
+  const gradientId = `ribbon-fold-${useId()}`;
+  return (
+    <span
+      className={`ribbon-label absolute left-[-9px] top-[13px] flex h-[45px] min-w-[93px] ${style.text}`}>
+      <svg
+        aria-hidden="true"
+        width="16"
+        height="45"
+        viewBox="0 0 16 45"
+        fill="none"
+        className="absolute left-0 top-0 block overflow-visible">
+        <defs>
+          <linearGradient
+            id={gradientId}
+            x1="9"
+            y1="28.5"
+            x2="12.2744"
+            y2="35.7765"
+            gradientUnits="userSpaceOnUse">
+            <stop stopColor="currentColor" />
+            <stop offset="0.5" stopColor={style.fold} />
+            <stop offset="1" stopColor="#1d0701" />
+          </linearGradient>
+          <clipPath id={`${gradientId}-clip`}>
+            <path d="M7.74373 4.32714C8.488 1.76357 10.8364 0 13.5058 0H16V31H15C11.6863 31 9 33.6863 9 37V45L1.47604 33.2961C0.538256 31.8373 0.27752 30.0441 0.761035 28.3787L7.74373 4.32714Z" />
+          </clipPath>
+        </defs>
+        <g clipPath={`url(#${gradientId}-clip)`}>
+          <rect width="16" height="45" fill="currentColor" />
+          <path d="M0 31H15.5L9 45L0 31Z" fill={`url(#${gradientId})`} />
+        </g>
+      </svg>
+      <span
+        aria-hidden="true"
+        className="absolute left-[15px] right-0 top-0 h-[31px] rounded-r-[6px] bg-current"
+      />
+      <span className="relative flex h-[24px] items-center gap-[4px] self-start pl-[29px] pr-[10px] mt-[3px] font-label text-base leading-6 uppercase text-[#f8f9fa]">
+        {children}
+      </span>
+    </span>
+  );
+}
 
 export default function WorldsElements({ elements }: { elements: elements[] }) {
   return (
@@ -137,18 +190,10 @@ export default function WorldsElements({ elements }: { elements: elements[] }) {
           <div
             key={name}
             className="worlds-element-card relative flex flex-col gap-[10px] rounded-[12px] bg-[#f8f9fa] px-[20px] pt-[60px] pb-[20px] shadow-[0_1px_3px_#0000001a,0_1px_2px_#0000000f]">
-            {/* Ribbon label */}
-            <span
-              aria-hidden="true"
-              className={`absolute left-[-9px] top-[40px] h-[10px] w-[9px] ${style.fold} [clip-path:polygon(0_0,100%_0,100%_100%)]`}
-              style={{ top: 40 }}
-            />
-            <span
-              className={`absolute left-[-9px] top-[16px] flex h-[24px] items-center gap-[4px] rounded-[4px] pl-[29px] pr-[10px] pt-[0px] font-label text-base leading-6 uppercase text-white ${style.tag}`}
-              style={{ paddingLeft: 29 }}>
+            <RibbonLabel style={style}>
               <Icon size={16} weight="fill" className="shrink-0" />
               {meta.name}
-            </span>
+            </RibbonLabel>
             <p className="font-sans-paragraph text-sm leading-5 text-neutral-500">
               {description}
             </p>

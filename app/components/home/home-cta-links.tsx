@@ -4,7 +4,7 @@ import { sendClickCTAEvent } from "@/lib/ga";
 import { ArrowUpRightIcon, BellSimpleIcon } from "@phosphor-icons/react";
 import Link from "next/link";
 import React from "react";
-import { DegamonButton } from "../ui/degamon-button";
+import { DegamonButton, DegamonSplitContent } from "../ui/degamon-button";
 
 export default function HomeCTALinks() {
   const handleGetInfo = () => {
@@ -34,11 +34,13 @@ export default function HomeCTALinks() {
         asChild
         hierarchy="primary"
         size="xl"
+        split
         glow
         className="degapedia-cta active:scale-95">
         <Link href="/degalog" onClick={handleExploreMonster}>
-          Lihat Semua Monster
-          <ArrowUpRightIcon size={20} />
+          <DegamonSplitContent size="xl" icon={<ArrowUpRightIcon size={20} />}>
+            Lihat Semua Monster
+          </DegamonSplitContent>
         </Link>
       </DegamonButton>
     </>

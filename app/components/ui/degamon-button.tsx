@@ -20,6 +20,14 @@ const degamonButtonVariants = cva(
         "link-color":
           "border-red-50 bg-red-50 text-red-500 hover:border-red-100 hover:text-red-600 disabled:border-neutral-100 disabled:bg-neutral-100 disabled:text-neutral-300 aria-disabled:border-neutral-100 aria-disabled:bg-neutral-100 aria-disabled:text-neutral-300",
       },
+      /**
+       * Figma "Trailing" hover: the trailing icon detaches into its own attached segment.
+       * Pair with <DegamonSplitContent>; the segments draw the background and border.
+       */
+      split: {
+        true: "group/btn items-stretch gap-0 shadow-none drop-shadow-[0_1px_2px_rgba(0,0,0,0.05)] border-transparent bg-transparent hover:border-transparent hover:bg-transparent disabled:bg-transparent aria-disabled:bg-transparent",
+        false: "",
+      },
       size: {
         sm: "px-3.5 py-[7px] text-sm leading-[20px]",
         md: "px-4 py-[9px] text-sm leading-[20px]",
@@ -36,6 +44,15 @@ const degamonButtonVariants = cva(
       },
     },
     compoundVariants: [
+      { split: true, className: "p-0" },
+      // Drop-shadow follows the real shape, so the notch between the segments stays clean.
+      {
+        split: true,
+        glow: true,
+        // Figma: drop-shadow 0 0 9px + base shadow 0 0 18px 2px, both #e63946.
+        className:
+          "shadow-none [filter:drop-shadow(0_0_9px_#e63946)_drop-shadow(0_0_18px_#e63946)]",
+      },
       { iconOnly: true, size: "sm", className: "p-[7px]" },
       { iconOnly: true, size: "md", className: "p-[9px]" },
       { iconOnly: true, size: "lg", className: "p-[13px]" },
@@ -46,9 +63,57 @@ const degamonButtonVariants = cva(
       size: "md",
       iconOnly: false,
       glow: false,
+      split: false,
     },
   },
 );
+
+const splitSizes = {
+  sm: { label: "py-[7px] pl-3.5", icon: "py-[7px]", iconHover: "group-hover/btn:px-2" },
+  md: { label: "py-[9px] pl-4", icon: "py-[9px]", iconHover: "group-hover/btn:px-2.5" },
+  lg: { label: "py-[11px] pl-[18px]", icon: "py-[11px]", iconHover: "group-hover/btn:px-3" },
+  xl: { label: "py-[13px] pl-5", icon: "py-[13px]", iconHover: "group-hover/btn:px-3.5" },
+} as const;
+
+const splitSegment =
+  "flex items-center border border-red-500 bg-red-500 transition-[padding,border-radius,border-color,background-color] duration-200 group-hover/btn:border-red-600 group-hover/btn:bg-red-600 motion-reduce:transition-none";
+
+/**
+ * Content for `<DegamonButton split>`: looks like one pill, and on hover the trailing icon
+ * separates into its own rounded segment (Figma Buttons/Button > Hover > Primary > Trailing).
+ */
+function DegamonSplitContent({
+  size = "xl",
+  icon,
+  children,
+}: {
+  size?: "sm" | "md" | "lg" | "xl";
+  icon: React.ReactNode;
+  children: React.ReactNode;
+}) {
+  const s = splitSizes[size];
+  return (
+    <>
+      <span
+        className={cn(
+          splitSegment,
+          s.label,
+          "rounded-l-lg border-r-0 pr-2 group-hover/btn:rounded-lg group-hover/btn:border-r group-hover/btn:pr-5",
+        )}>
+        {children}
+      </span>
+      <span
+        className={cn(
+          splitSegment,
+          "rounded-r-lg border-l-0 pr-5 pl-0 group-hover/btn:rounded-lg group-hover/btn:border-l",
+          s.icon,
+          s.iconHover,
+        )}>
+        {icon}
+      </span>
+    </>
+  );
+}
 
 type DegamonButtonProps = React.ComponentProps<"button"> &
   Omit<VariantProps<typeof degamonButtonVariants>, "iconOnly"> & {
@@ -66,6 +131,7 @@ function DegamonButton({
   hierarchy,
   size,
   glow,
+  split,
   iconOnly = false,
   asChild = false,
   leadingIcon,
@@ -74,7 +140,7 @@ function DegamonButton({
   ...props
 }: DegamonButtonProps) {
   const classes = cn(
-    degamonButtonVariants({ hierarchy, size, glow, iconOnly }),
+    degamonButtonVariants({ hierarchy, size, glow, split, iconOnly }),
     className,
   );
 
@@ -95,4 +161,4 @@ function DegamonButton({
   );
 }
 
-export { DegamonButton, degamonButtonVariants };
+export { DegamonButton, DegamonSplitContent, degamonButtonVariants };
