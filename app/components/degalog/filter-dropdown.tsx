@@ -174,7 +174,7 @@ export default function FilterDropdown({
             <div className="w-full h-[1px] bg-red-100 mb-5 mt-2" />
 
             {/* List Option Grid */}
-            <div className="grid grid-cols-2 gap-3 overflow-y-auto pr-1 pb-4">
+            <div data-lenis-prevent className="grid grid-cols-2 gap-3 overflow-y-auto overscroll-contain pr-1 pb-4">
               {options.map((option, idx) => {
                 const isChecked = tempSelected.includes(option);
                 return (
@@ -242,7 +242,7 @@ export default function FilterDropdown({
           </div>
 
           {/* List Item */}
-          <div className="flex flex-col p-2 max-h-[300px] overflow-y-auto">
+          <div data-lenis-prevent className="flex flex-col p-2 max-h-[300px] overflow-y-auto overscroll-contain">
             {options.map((option, idx) => {
               const isChecked = tempSelected.includes(option);
               return (
