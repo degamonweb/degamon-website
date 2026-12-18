@@ -5,11 +5,19 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLenis } from "@/lib/lenis";
+import type Lenis from "lenis";
 
 gsap.registerPlugin(ScrollTrigger);
 
 /** Scroll distance (px) after which the hero switches to the framed variant. */
 const SCROLLED_THRESHOLD = 8;
+
+/** Matches the frame's CSS transition (duration-500) plus a small buffer (ms). */
+const TRANSITION_LOCK_MS = 560;
+
+/** Keys that scroll the page; "down" ones start the transition from the top. */
+const DOWN_KEYS = new Set(["ArrowDown", "PageDown", " ", "End"]);
+const UP_KEYS = new Set(["ArrowUp", "PageUp", "Home"]);
 
 /**
  * Hero background with the two Figma variants ("Component Degamon" > heroSection):
@@ -25,20 +33,100 @@ export default function HeroBg() {
   const imageRef = useRef<HTMLDivElement>(null);
 
   // Keep ScrollTrigger in sync with Lenis smooth scrolling.
-  useLenis(() => ScrollTrigger.update());
+  const lenis = useLenis(() => ScrollTrigger.update());
+  const lenisRef = useRef<Lenis | undefined>(lenis);
+  useEffect(() => {
+    lenisRef.current = lenis;
+  }, [lenis]);
 
-  // Variant switch: framed as soon as the user scrolls, default again at the top.
+  // Variant switch with a scroll lock: scrolling down from the top first plays
+  // the whole transition (page held in place, input discarded), only then does
+  // the page start moving. Reaching the top again plays it back the same way.
   useEffect(() => {
     const root = frameRef.current?.closest<HTMLElement>(".top-section");
     if (!root) return;
 
-    const sync = () => {
-      const next = window.scrollY > SCROLLED_THRESHOLD ? "scrolled" : "default";
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let locked = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let touchY = 0;
+
+    const setVariant = (next: "default" | "scrolled") => {
       if (root.dataset.variant !== next) root.dataset.variant = next;
     };
-    sync();
-    window.addEventListener("scroll", sync, { passive: true });
-    return () => window.removeEventListener("scroll", sync);
+
+    const lock = (next: "default" | "scrolled") => {
+      setVariant(next);
+      if (reduceMotion.matches) return;
+      locked = true;
+      lenisRef.current?.stop();
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        locked = false;
+        lenisRef.current?.start();
+      }, TRANSITION_LOCK_MS);
+    };
+
+    const atTop = () => window.scrollY <= 1;
+    const isDefault = () => root.dataset.variant !== "scrolled";
+
+    // Returns true when the input was consumed (caller prevents default).
+    const gate = (down: boolean, up: boolean) => {
+      if (locked) return true;
+      if (down && atTop() && isDefault()) {
+        lock("scrolled");
+        return true;
+      }
+      if (up && atTop() && !isDefault()) {
+        lock("default");
+        return true;
+      }
+      return false;
+    };
+
+    const onWheel = (e: WheelEvent) => {
+      if (e.ctrlKey) return; // pinch-zoom
+      if (gate(e.deltaY > 0, e.deltaY < 0)) e.preventDefault();
+    };
+    const onTouchStart = (e: TouchEvent) => {
+      touchY = e.touches[0]?.clientY ?? 0;
+    };
+    const onTouchMove = (e: TouchEvent) => {
+      const y = e.touches[0]?.clientY ?? touchY;
+      const dy = touchY - y; // > 0: finger moving up = scrolling down
+      if (gate(dy > 4, dy < -4) && e.cancelable) e.preventDefault();
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+      const t = e.target as HTMLElement | null;
+      if (t?.closest("input, textarea, select, [contenteditable=true]")) return;
+      const down = DOWN_KEYS.has(e.key) && !(e.key === " " && e.shiftKey);
+      const up = UP_KEYS.has(e.key) || (e.key === " " && e.shiftKey);
+      if ((down || up) && gate(down, up)) e.preventDefault();
+    };
+
+    // Fallback for programmatic scrolling (anchors, restored position, "to top").
+    const onScroll = () => {
+      if (locked) return;
+      if (window.scrollY > SCROLLED_THRESHOLD) setVariant("scrolled");
+      else if (atTop() && !isDefault()) lock("default");
+    };
+
+    setVariant(window.scrollY > SCROLLED_THRESHOLD ? "scrolled" : "default");
+    window.addEventListener("wheel", onWheel, { passive: false, capture: true });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: false, capture: true });
+    window.addEventListener("keydown", onKeyDown, { capture: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      clearTimeout(timer);
+      if (locked) lenisRef.current?.start();
+      window.removeEventListener("wheel", onWheel, { capture: true });
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove, { capture: true });
+      window.removeEventListener("keydown", onKeyDown, { capture: true });
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   // Parallax: the image moves slower than the content.
