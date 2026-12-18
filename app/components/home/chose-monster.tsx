@@ -87,7 +87,7 @@ export default function ChoseMonster({
         text="Yuk, Temukan Monster di DegaLog!"
       />
 
-      <div className="content-section px-[20px] md:px-[40px] pt-[10px] md:pt-0">
+      <div className="content-section px-[16px] md:px-[32px] pt-[10px] md:pt-0">
         <div className="content-subsection max-w-[1536px] mx-auto flex flex-col gap-[32px] md:gap-[40px]">
           <ChoseYourMonster {...choseYourMonsterProps} />
           {filteredDegamonData.length > 0 ? (

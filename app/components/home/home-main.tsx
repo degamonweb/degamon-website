@@ -44,7 +44,7 @@ export default function HomeMain({
       <section
         ref={overviewRef}
         id="overview"
-        className="overview-section px-[20px] md:px-[40px]">
+        className="overview-section px-[16px] md:px-[32px]">
         <h2 className="sr-only">Jelajahi Dunia Degamon</h2>
         <Overview monsters={monsters} elements={elements} />
       </section>
