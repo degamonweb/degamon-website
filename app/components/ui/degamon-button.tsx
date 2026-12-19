@@ -34,6 +34,8 @@ const degamonButtonVariants = cva(
         lg: "px-[18px] py-[11px] text-base leading-[24px]",
         xl: "px-5 py-[13px] text-base leading-[24px]",
         // Home hero CTAs: Figma md/sm (px-14, py-13, 14px text); grows to `xl` from lg.
+        // Home monster card slider/detail: Figma 14px text, px-14 py-13 at every width.
+        card: "px-3.5 py-[13px] text-sm leading-[20px]",
         hero: "px-3.5 py-[13px] text-sm leading-[20px] lg:px-5 lg:text-base lg:leading-[24px]",
       },
       iconOnly: {
@@ -60,6 +62,7 @@ const degamonButtonVariants = cva(
       { iconOnly: true, size: "lg", className: "p-[13px]" },
       { iconOnly: true, size: "xl", className: "p-[15px]" },
       { iconOnly: true, size: "hero", className: "p-[15px]" },
+      { iconOnly: true, size: "card", className: "p-[8px]" },
     ],
     defaultVariants: {
       hierarchy: "primary",

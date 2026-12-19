@@ -36,22 +36,22 @@ export default function Footer() {
   const copyrightYears =
     currentYear > START_YEAR ? `${START_YEAR}\u2013${currentYear}` : `${START_YEAR}`;
   return (
-    <footer className="footer px-[20px] md:px-[40px] pt-[30px] pb-[20px] md:pb-[40px]">
+    <footer className="footer px-[14px] md:px-[40px] pt-[30px] pb-[20px] md:pb-[40px]">
       <div
-        className="footer-contents-wrapper max-w-[1536px] mx-auto relative flex flex-col gap-0 md:pt-[52px] bg-[url(/assets/bg-footer-mobile.webp)] md:bg-[url(/assets/home/footer-shape-bg.svg)] bg-no-repeat"
+        className="footer-contents-wrapper max-w-[1536px] mx-auto relative flex flex-col gap-0 pt-[38px] md:pt-[52px] bg-[url(/assets/home/footer-shape-bg-mobile.svg)] md:bg-[url(/assets/home/footer-shape-bg-tablet.svg)] lg:bg-[url(/assets/home/footer-shape-bg.svg)] bg-no-repeat"
         style={{ backgroundSize: "100% 100%" }}>
         <div
           aria-hidden
           className="footer-logo-watermark pointer-events-none absolute left-[20.45%] top-[64px] hidden md:block w-[56.58%] aspect-[678.896/318.753] bg-[url(/assets/home/footer-logo.svg)] bg-no-repeat mix-blend-soft-light"
           style={{ backgroundSize: "100% 100%" }}
         />
-        <div className="footer-text-contents-wrapper relative lg:min-h-[331px] flex flex-col lg:flex-row justify-between gap-[30px] md:gap-[40px] lg:gap-[50px] px-[20px] md:px-[40px] py-[40px]">
-          <div className="tagline-title font-sans-paragraph font-bold text-4xl lg:text-5xl leading-10 lg:leading-[48px] text-[#f8f9fa] text-center lg:text-left">
+        <div className="footer-text-contents-wrapper relative lg:min-h-[331px] flex flex-col md:flex-row md:justify-start lg:justify-between gap-[60px] md:gap-[clamp(24px,4vw,50px)] lg:gap-[50px] px-[20px] md:px-[clamp(24px,4.2vw,40px)] py-[40px]">
+          <div className="tagline-title font-sans-paragraph font-bold text-4xl md:text-[clamp(28px,3.75vw,36px)] md:leading-[clamp(32px,4.2vw,40px)] lg:text-5xl leading-10 lg:leading-[48px] text-[#f8f9fa] text-center md:text-left md:whitespace-nowrap">
             <div>Temukan.</div>
             <div>Kumpulkan.</div>
             <div>Kuasai.</div>
           </div>
-          <div className="direct-link-section grid grid-cols-1 md:flex md:flex-row gap-[18px] md:gap-[40px] lg:gap-[50px] md:justify-center lg:justify-end text-center md:text-left">
+          <div className="direct-link-section grid grid-cols-1 gap-[20px] md:flex md:flex-1 md:flex-wrap md:items-start md:gap-x-[clamp(20px,3vw,40px)] md:gap-y-[20px] lg:flex-none lg:flex-nowrap lg:gap-[50px] lg:justify-end text-center md:text-left">
             <div className="direct-link-wrapper flex flex-col gap-[10px]">
               <div className={linkTitleClass}>Jelajah</div>
               <div className={linkListClass}>
@@ -91,8 +91,8 @@ export default function Footer() {
             </div>
           </div>
         </div>
-        <div className="footer-bottom-section relative flex flex-col-reverse gap-[10px] md:gap-0 md:flex-row md:justify-between md:items-end px-[20px] md:px-[40px] py-[20px]">
-          <div className="copyright-section flex md:block flex-wrap md:max-w-[220px] lg:max-w-none font-sans-paragraph font-medium text-xs leading-4 text-neutral-500 text-center md:text-left">
+        <div className="footer-bottom-section relative flex flex-col-reverse gap-[10px] md:gap-0 md:flex-row md:justify-between md:items-end px-[20px] md:px-[40px] pt-[20px] pb-[60px] md:py-[20px]">
+          <div className="copyright-section flex md:block flex-wrap md:max-w-[296px] lg:max-w-none font-sans-paragraph font-medium text-xs leading-4 text-neutral-500 text-center md:text-left">
             <div className="hidden md:block">
               &copy; {copyrightYears} Degamon by Desain Grafis Universitas Negeri Surabaya.
             </div>
@@ -132,7 +132,7 @@ export default function Footer() {
             </Link>
           </div>
         </div>
-        <div className="on-top-btn-wrapper static md:absolute md:bottom-0 md:-translate-y-0.5 flex justify-center w-full md:h-0 mt-[15px] md:mt-0">
+        <div className="on-top-btn-wrapper absolute bottom-0 -translate-y-0.5 flex justify-center w-full h-0">
           <ScrollToTop />
         </div>
       </div>

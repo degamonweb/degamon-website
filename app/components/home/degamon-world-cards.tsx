@@ -2,6 +2,8 @@
 
 import {
   ArchiveIcon,
+  ArrowDownIcon,
+  ArrowUpIcon,
   BookOpenTextIcon,
   CalendarStarIcon,
   CompassRoseIcon,
@@ -14,6 +16,7 @@ import {
 import type { DegamonWorldCardType } from "@/app/types";
 import useWindowSize from "@/hooks/useWindowSize";
 import { useState } from "react";
+import { DegamonButton } from "../ui/degamon-button";
 
 const cards: DegamonWorldCardType[] = [
   {
@@ -81,8 +84,8 @@ export default function DegamonWorldCards() {
   };
 
   return (
-    <section className="degamon-world-cards flex flex-col gap-[30px]">
-      <div className="degamon-world-cards-grid-wrapper grid grid-cols-1 md:grid-cols-3 gap-[24px] md:gap-[40px]">
+    <section className="degamon-world-cards flex flex-col gap-[24px] md:gap-[30px]">
+      <div className="degamon-world-cards-grid-wrapper grid grid-cols-1 md:grid-cols-3 gap-[20px] md:gap-[40px]">
         {width &&
           cards.map((card, i) => {
             const Icon = card.icon;
@@ -94,8 +97,8 @@ export default function DegamonWorldCards() {
             return (
               <div
                 key={card.title}
-                className={`degamon-world-card relative ${displayClassName} items-center p-[24px] lg:p-[30px] rounded-[12px] bg-[#f8f9fa] border border-neutral-300`}>
-                <div className="flex min-w-0 flex-1 items-center gap-[20px]">
+                className={`degamon-world-card relative ${displayClassName} items-center h-[90px] px-[30px] md:px-[clamp(20px,3.2vw,30px)] rounded-[12px] bg-[#f8f9fa] border border-neutral-300`}>
+                <div className="flex min-w-0 flex-1 items-center gap-[20px] md:gap-[clamp(12px,1.6vw,20px)]">
                   <div
                     className={`degamon-world-card-icon size-[30px] shrink-0 flex justify-center items-center rounded-[4px] ${bg}`}>
                     <Icon
@@ -119,11 +122,20 @@ export default function DegamonWorldCards() {
           })}
       </div>
       <div className="md:hidden view-more-wrapper flex justify-center">
-        <button
+        <DegamonButton
+          type="button"
           onClick={handleSeeMore}
-          className="view-more-btn px-[16px] md:px-[18px] py-[10px] rounded-[8px] bg-red-500 text-white font-sans-paragraph font-semibold text-sm leading-5 hover:bg-red-600 active:scale-95 transition-all duration-300">
-          {isSeeAll ? "Lihat Lebih Sedikit" : "Lihat Selengkapnya"}
-        </button>
+          hierarchy="primary"
+          size="card"
+          trailingIcon={
+            isSeeAll ? (
+              <ArrowUpIcon size={20} />
+            ) : (
+              <ArrowDownIcon size={20} />
+            )
+          }>
+          {isSeeAll ? "Lihat Lebih Sedikit" : "Penasaran? Lihat yang lain"}
+        </DegamonButton>
       </div>
     </section>
   );

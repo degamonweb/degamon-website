@@ -40,13 +40,16 @@ const STACK_X = [0, 38, 66, 90];
 const STACK_Y = [0, 15, 20, 24];
 const STACK_SCALE = [1, 0.875, 0.75, 0.65];
 const STACK_BASE_SPREAD = 38;
+// Figma sm: stack is 198x274 (card 0.685x of 289x400); peeks measured at ~20/33px.
+const COMPACT_SPREAD = 32;
+const COMPACT_Y_SCALE = 274 / 400;
 
-function poseFor(d: number, spread: number): Pose {
+function poseFor(d: number, spread: number, yScale: number): Pose {
   const a = Math.min(Math.abs(d), RENDERED);
   const sign = Math.sign(d);
   return {
     x: sign * STACK_X[a] * (spread / STACK_BASE_SPREAD),
-    y: STACK_Y[a],
+    y: STACK_Y[a] * yScale,
     z: 0,
     scale: STACK_SCALE[a],
     rotation: sign * 4 * Math.min(a, 1),
@@ -99,7 +102,7 @@ function DecorativeButton({
       onClick={onClick}
       disabled={disabled}
       aria-label={direction === "prev" ? "Kartu sebelumnya" : "Kartu berikutnya"}
-      className={`absolute ${side} sm:left-auto sm:right-auto top-1/2 z-20 -translate-y-1/2 sm:static sm:translate-y-0 size-10 shrink-0 cursor-pointer rounded-[6px] bg-red-500 text-white flex items-center justify-center drop-shadow-[0_0_5px_#0000004d] transition-colors hover:bg-red-600 active:scale-95 disabled:cursor-default`}>
+      className={`absolute ${side} top-1/2 z-20 -translate-y-1/2 md:static md:translate-y-0 size-10 shrink-0 cursor-pointer rounded-[6px] bg-red-500 text-white flex items-center justify-center drop-shadow-[0_0_5px_#0000004d] transition-colors hover:bg-red-600 active:scale-95 disabled:cursor-default`}>
       <Icon size={20} weight="bold" />
     </button>
   );
@@ -147,8 +150,8 @@ function DetailCard({
   return (
     <div
       ref={rootRef}
-      className="detail-card w-full bg-[#f8f9fa] border border-neutral-200 rounded-[18px] p-[24px] flex flex-col md:flex-row items-center gap-[24px] md:gap-[50px] shadow-[0_1px_3px_#0000001a,0_1px_2px_#0000000f]">
-      <div ref={imgRef} className="shrink-0 w-[220px] md:w-[289px]">
+      className="detail-card w-full max-w-[300px] md:max-w-none bg-[#f8f9fa] border border-neutral-200 rounded-[18px] p-[24px] flex flex-col md:flex-row items-center gap-[32px] md:gap-[clamp(32px,5.2vw,50px)] shadow-[0_1px_3px_#0000001a,0_1px_2px_#0000000f]">
+      <div ref={imgRef} className="shrink-0 w-full md:w-[clamp(230px,30vw,289px)]">
         <HoloCard
           src={monster.cardImage ?? ""}
           rarity={monster.rarity as MonsterRarity}
@@ -191,7 +194,7 @@ function DetailCard({
             </div>
           </div>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-[10px] font-label text-xs leading-4 uppercase text-black">
+        <div className="flex flex-wrap md:grid md:grid-cols-3 gap-[10px] font-label text-xs leading-4 uppercase text-black whitespace-nowrap md:whitespace-normal">
           <p>Kreator: {monster.creator.name}</p>
           <p>Illustrator: {monster.illustrator.name}</p>
           <p>Nomor Rilis: {releaseNo}</p>
@@ -218,16 +221,17 @@ export default function StackedCardCarousel({
   const detailRef = useRef<HTMLDivElement>(null);
   const detailDir = useRef(0);
   const wasDetail = useRef(false);
-  const [spread, setSpread] = useState(55);
+  const [compact, setCompact] = useState(false);
 
-  // Smaller offsets on narrow screens so the stack stays inside the viewport.
+  // Figma sm (<768px) uses a smaller 198x274 stack with tighter offsets.
   useEffect(() => {
-    const update = () =>
-      setSpread(window.innerWidth < 640 ? 22 : window.innerWidth < 1024 ? 30 : 38);
+    const update = () => setCompact(window.innerWidth < 768);
     update();
     window.addEventListener("resize", update);
     return () => window.removeEventListener("resize", update);
   }, []);
+  const spread = compact ? COMPACT_SPREAD : STACK_BASE_SPREAD;
+  const yScale = compact ? COMPACT_Y_SCALE : 1;
 
   const offsets = Array.from({ length: RENDERED * 2 + 1 }, (_, k) => k - RENDERED);
   const visible = n === 0 ? [] : offsets.map((d) => (((current + d) % n) + n) % n);
@@ -244,7 +248,7 @@ export default function StackedCardCarousel({
       const el = cardEls.current.get(list[i].id.toString());
       if (!el) return;
       const d = circularOffset(i, current, n);
-      const pose = poseFor(d, spread);
+      const pose = poseFor(d, spread, yScale);
       const prevD = circularOffset(i, prevCurrent.current, n);
       const wrapped = Math.abs(d - prevD) > 1;
       const isNew = !el.dataset.ready;
@@ -301,7 +305,7 @@ export default function StackedCardCarousel({
       targets.forEach((t) => t.kill());
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [current, showDetail, spread, n]);
+  }, [current, showDetail, spread, yScale, n]);
 
   const go = useCallback(
     (delta: number) => {
@@ -414,23 +418,48 @@ export default function StackedCardCarousel({
 
   if (showDetail) {
     return (
-      <div className="flex flex-col items-center gap-[32px] w-full px-0 md:px-[60px]">
+      <div className="flex flex-col items-center gap-[32px] w-full py-[20px]">
         <DetailCard
           key={monster.id.toString()}
           monster={monster}
           dir={detailDir.current}
           rootRef={detailRef}
         />
-        <div className="flex flex-wrap justify-center gap-[16px]">
-          <DegamonButton size="md" leadingIcon={<ArrowLeftIcon size={20} />} onClick={() => stepDetail(-1)}>
+        <div className="flex flex-wrap items-stretch justify-center gap-[12px] min-[400px]:gap-[16px]">
+          {/* sm: icon-only prev/next; md+: labelled (Figma) */}
+          <DegamonButton
+            size="card"
+            iconOnly
+            aria-label="Kartu Sebelumnya"
+            className="md:hidden"
+            leadingIcon={<ArrowLeftIcon size={20} />}
+            onClick={() => stepDetail(-1)}
+          />
+          <DegamonButton
+            size="card"
+            className="hidden md:inline-flex"
+            leadingIcon={<ArrowLeftIcon size={20} />}
+            onClick={() => stepDetail(-1)}>
             Kartu Sebelumnya
           </DegamonButton>
-          <DegamonButton size="md" onClick={closeDetail}>
+          <DegamonButton size="card" onClick={closeDetail}>
             Sembunyikan Detail
           </DegamonButton>
-          <DegamonButton size="md" trailingIcon={<ArrowRightIcon size={20} />} onClick={() => stepDetail(1)}>
+          <DegamonButton
+            size="card"
+            className="hidden md:inline-flex"
+            trailingIcon={<ArrowRightIcon size={20} />}
+            onClick={() => stepDetail(1)}>
             Kartu Berikutnya
           </DegamonButton>
+          <DegamonButton
+            size="card"
+            iconOnly
+            aria-label="Kartu Berikutnya"
+            className="md:hidden"
+            leadingIcon={<ArrowRightIcon size={20} />}
+            onClick={() => stepDetail(1)}
+          />
         </div>
       </div>
     );
@@ -444,11 +473,11 @@ export default function StackedCardCarousel({
       aria-label="Kartu monster Degamon"
       tabIndex={0}
       onKeyDown={handleKeyDown}>
-      <div className="relative flex items-center justify-center gap-[50px] w-full">
-        <DecorativeButton side="left-0" direction="prev" onClick={() => go(-1)} />
+      <div className="relative flex items-center justify-center md:gap-[50px] w-[227px] md:w-full">
+        <DecorativeButton side="-left-[40px] md:left-auto" direction="prev" onClick={() => go(-1)} />
         <div
           ref={stageRef}
-          className="relative h-[440px] w-[289px] shrink-0"
+          className="relative h-[274px] w-[198px] md:h-[440px] md:w-[289px] shrink-0"
           style={{ perspective: 1200, transformStyle: "preserve-3d" }}>
           {uniqueIdx.map((i) => {
             const m = list[i];
@@ -462,7 +491,7 @@ export default function StackedCardCarousel({
                   if (el) cardEls.current.set(key, el);
                   else cardEls.current.delete(key);
                 }}
-                className="absolute top-1/2 left-1/2 w-[289px] -ml-[144.5px] -mt-[200px] will-change-transform touch-pan-y select-none cursor-grab active:cursor-grabbing"
+                className="absolute top-1/2 left-1/2 w-[198px] -ml-[99px] -mt-[137px] md:w-[289px] md:-ml-[144.5px] md:-mt-[200px] will-change-transform touch-pan-y select-none cursor-grab active:cursor-grabbing"
                 style={{ opacity: 0, pointerEvents: Math.abs(d) > VISIBLE ? "none" : "auto" }}
                 aria-hidden={!isActive}
                 onPointerDown={onPointerDown}
@@ -484,11 +513,11 @@ export default function StackedCardCarousel({
             );
           })}
         </div>
-        <DecorativeButton side="right-0" direction="next" onClick={() => go(1)} />
+        <DecorativeButton side="-right-[40px] md:right-auto" direction="next" onClick={() => go(1)} />
       </div>
       <div className="flex flex-col items-center gap-[10px]">
         <DegamonButton
-          size="md"
+          size="card"
           trailingIcon={<ArrowUpRightIcon size={20} />}
           onClick={openDetail}>
           Lihat Detail Kartunya

@@ -75,7 +75,7 @@ export default function ChoseYourMonster(props: ChoseYourMonsterProps) {
             <CompassRoseIcon width={18} height={18} weight="fill" />
           </div>
           <h2 className="font-sans-paragraph text-[18px] lg:text-[20px] font-semibold leading-7 text-red-500">
-            Temukan monster yang belum kamu ketahui!
+            Pilih monster andalanmu!
           </h2>
         </div>
         <DegamonButton
