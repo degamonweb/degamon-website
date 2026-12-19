@@ -78,7 +78,7 @@ export default function OverviewShell({
   const body =
     "bg-[#f8f9fa] border-x-2 border-neutral-300 mx-0";
   return (
-    <div className="overview-shell w-full max-w-[1204px] mx-auto drop-shadow-[0_0_1px_rgba(0,0,0,0.12)]">
+    <div className="overview-shell w-full max-w-[1204px] mx-auto">
       <Cap />
       <div className={body}>{top}</div>
       <Divider />

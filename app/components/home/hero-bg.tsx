@@ -221,7 +221,7 @@ export default function HeroBg() {
           {/* Same artwork on every size (Figma: sm is a centered crop of it). */}
           <div
             ref={imageRef}
-            className="absolute inset-x-0 -top-[15%] bottom-0 md:-top-[15px] md:-bottom-[15%]"
+            className="absolute inset-x-0 -top-[15%] bottom-0 will-change-transform md:-top-[15px] md:-bottom-[15%]"
           >
             <Image
               src="/assets/home/bg-hero-desktop-new.webp"
@@ -232,7 +232,7 @@ export default function HeroBg() {
               className="object-cover object-center"
             />
           </div>
-          <div className="absolute inset-0 bg-[#0000004d] mix-blend-hard-light" />
+          <div className="absolute inset-0 bg-[#0000004d]" />
           <div className="absolute inset-0 shadow-[inset_0_0_32px_#00000066]" />
         </div>
 

@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { StarFourIcon } from "@phosphor-icons/react/dist/ssr";
 
 /** Horizontal shift (px) per px of page scroll. */
-const SCROLL_SPEED = 0.8;
+const SCROLL_SPEED = 0.25;
 
 export default function RunningText({
   bgColor,
