@@ -15,6 +15,56 @@ const SCROLLED_THRESHOLD = 8;
 /** Matches the frame's CSS transition (duration-500) plus a small buffer (ms). */
 const TRANSITION_LOCK_MS = 560;
 
+/**
+ * Notch geometry per size, taken from the Figma shape ("shapeBg") of each
+ * heroSection variant. `width` is the on-screen px width (the viewBox is cropped
+ * to the notch, so nothing is scaled); the extra 1px row overlaps the frame edge.
+ */
+const NOTCH_SETS = [
+  {
+    id: "sm",
+    visible: "md:hidden",
+    top: {
+      viewBox: "128.838 -1 130.324 52.0508",
+      width: 130.324,
+      d: "M128.838 -1H259.162V0C254.144 0 249.656 3.12188 247.911 7.82626L234.779 43.2245C233.034 47.9289 228.546 51.0508 223.529 51.0508H164.471C159.454 51.0508 154.966 47.9289 153.221 43.2245L140.089 7.82626C138.344 3.12188 133.856 0 128.838 0Z",
+    },
+    corner: {
+      viewBox: "0 895.242 74.4857 56.758",
+      width: 74.4857,
+      d: "M0 895.242C0 901.87 5.37258 907.242 12 907.242H38.1949C42.7884 907.242 46.9789 909.864 48.9872 913.996L63.6934 944.247C65.7018 948.378 69.8922 951 74.4857 951V952H0Z",
+    },
+  },
+  {
+    id: "md",
+    visible: "hidden md:block lg:hidden",
+    top: {
+      viewBox: "401.183 -1 157.634 41.2607",
+      width: 157.634,
+      d: "M401.183 -1H558.817V0C554.59 0 550.674 2.22436 548.509 5.85554L531.491 34.4052C529.326 38.0364 525.41 40.2607 521.183 40.2607H438.817C434.59 40.2607 430.674 38.0364 428.509 34.4052L411.491 5.85553C409.326 2.22435 405.41 0 401.183 0Z",
+    },
+    corner: {
+      viewBox: "0 472.739 126.051 53.261",
+      width: 126.051,
+      d: "M0 472.739C0 479.367 5.37258 484.739 12 484.739H84.175C87.9806 484.739 91.5605 486.544 93.8233 489.604L116.402 520.135C118.665 523.195 122.245 525 126.051 525V526H0Z",
+    },
+  },
+  {
+    id: "lg",
+    visible: "hidden lg:block",
+    top: {
+      viewBox: "505 -1 206 51",
+      width: 206,
+      d: "M505 -1H711V0H705.948C701.758 0 697.871 2.18554 695.695 5.76579L672.305 44.2342C670.129 47.8145 666.242 50 662.052 50H553.948C549.758 50 545.871 47.8145 543.695 44.2342L520.305 5.76578C518.129 2.18554 514.242 0 510.052 0H505Z",
+    },
+    corner: {
+      viewBox: "0 590 159 63",
+      width: 159,
+      d: "M0 590C0 596.627 5.37258 602 12 602H108.307C112.072 602 115.619 603.768 117.887 606.774L148.399 647.226C150.667 650.232 154.214 652 157.98 652H159V653H0Z",
+    },
+  },
+] as const;
+
 /** Keys that scroll the page; "down" ones start the transition from the top. */
 const DOWN_KEYS = new Set(["ArrowDown", "PageDown", " ", "End"]);
 const UP_KEYS = new Set(["ArrowUp", "PageUp", "Home"]);
@@ -106,10 +156,17 @@ export default function HeroBg() {
     };
 
     // Fallback for programmatic scrolling (anchors, restored position, "to top").
+    // Going back to variant 1 requires actually moving *up* into the top zone:
+    // a downward scroll that starts with fractional frames (0.3px, 0.7px, ...)
+    // from smooth scrolling must not be mistaken for "reached the top".
+    let lastY = window.scrollY;
     const onScroll = () => {
+      const y = window.scrollY;
+      const movingUp = y < lastY;
+      lastY = y;
       if (locked) return;
-      if (window.scrollY > SCROLLED_THRESHOLD) setVariant("scrolled");
-      else if (atTop() && !isDefault()) lock("default");
+      if (y > SCROLLED_THRESHOLD) setVariant("scrolled");
+      else if (movingUp && atTop() && !isDefault()) lock("default");
     };
 
     setVariant(window.scrollY > SCROLLED_THRESHOLD ? "scrolled" : "default");
@@ -137,7 +194,7 @@ export default function HeroBg() {
 
     const mm = gsap.matchMedia();
     mm.add(
-      "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
+      "(prefers-reduced-motion: no-preference)",
       () => {
         gsap.to(image, {
           yPercent: 12,
@@ -161,60 +218,51 @@ export default function HeroBg() {
         className="hero-frame absolute inset-0 transition-[inset] duration-500 ease-out motion-reduce:transition-none group-data-[variant=scrolled]/hero:top-[16px] group-data-[variant=scrolled]/hero:inset-x-[16px] md:group-data-[variant=scrolled]/hero:top-[40px] md:group-data-[variant=scrolled]/hero:inset-x-[32px]"
       >
         <div className="hero-frame-clip absolute inset-0 overflow-hidden rounded-none transition-[border-radius] duration-500 ease-out motion-reduce:transition-none group-data-[variant=scrolled]/hero:rounded-[12px]">
-          {/* Mobile */}
-          <Image
-            src="/assets/home/bg-hero-transparent-mobile.webp"
-            alt=""
-            fill
-            priority
-            className="md:hidden"
-          />
-          {/* Desktop */}
+          {/* Same artwork on every size (Figma: sm is a centered crop of it). */}
           <div
             ref={imageRef}
-            className="absolute -top-[15px] -bottom-[15%] inset-x-0 hidden md:block"
+            className="absolute inset-x-0 -top-[15%] bottom-0 md:-top-[15px] md:-bottom-[15%]"
           >
             <Image
               src="/assets/home/bg-hero-desktop-new.webp"
               alt=""
               fill
               priority
-              sizes="(min-width: 768px) 100vw, 0px"
-              className="object-cover"
+              sizes="(min-width: 768px) 100vw, 1600px"
+              className="object-cover object-center"
             />
           </div>
-          <div className="absolute inset-0 hidden md:block bg-[#0000004d] mix-blend-hard-light" />
-          <div className="absolute inset-0 hidden md:block shadow-[inset_0_0_32px_#00000066]" />
+          <div className="absolute inset-0 bg-[#0000004d] mix-blend-hard-light" />
+          <div className="absolute inset-0 shadow-[inset_0_0_32px_#00000066]" />
         </div>
 
-        {/* Notches (page-colored cut-outs from the Figma shape), visible only in the framed variant. */}
-        <svg
-          viewBox="505 -1 206 51"
-          className="hero-notch-top pointer-events-none absolute left-1/2 -top-px -translate-x-1/2 h-auto w-[119px] md:w-[169px] lg:w-[206px] opacity-0 transition-opacity duration-500 motion-reduce:transition-none group-data-[variant=scrolled]/hero:opacity-100"
-        >
-          <path
-            d="M505 -1H711V0H705.948C701.758 0 697.871 2.18554 695.695 5.76579L672.305 44.2342C670.129 47.8145 666.242 50 662.052 50H553.948C549.758 50 545.871 47.8145 543.695 44.2342L520.305 5.76578C518.129 2.18554 514.242 0 510.052 0H505Z"
-            fill="#f8f9fa"
-          />
-        </svg>
-        <svg
-          viewBox="0 590 159 63"
-          className="hero-notch-bottom-left pointer-events-none absolute left-0 -bottom-px h-auto w-[92px] md:w-[131px] lg:w-[159px] opacity-0 transition-opacity duration-500 motion-reduce:transition-none group-data-[variant=scrolled]/hero:opacity-100"
-        >
-          <path
-            d="M0 590C0 596.627 5.37258 602 12 602H108.307C112.072 602 115.619 603.768 117.887 606.774L148.399 647.226C150.667 650.232 154.214 652 157.98 652H159V653H0Z"
-            fill="#f8f9fa"
-          />
-        </svg>
-        <svg
-          viewBox="0 590 159 63"
-          className="hero-notch-bottom-right pointer-events-none absolute right-0 -bottom-px h-auto w-[92px] md:w-[131px] lg:w-[159px] -scale-x-100 opacity-0 transition-opacity duration-500 motion-reduce:transition-none group-data-[variant=scrolled]/hero:opacity-100"
-        >
-          <path
-            d="M0 590C0 596.627 5.37258 602 12 602H108.307C112.072 602 115.619 603.768 117.887 606.774L148.399 647.226C150.667 650.232 154.214 652 157.98 652H159V653H0Z"
-            fill="#f8f9fa"
-          />
-        </svg>
+        {/* Notches (page-colored cut-outs from the Figma shape), visible only in the framed variant.
+            One set per size: sm (<768), md (768-1023), lg (>=1024). */}
+        {NOTCH_SETS.map((set) => (
+          <div key={set.id} className={set.visible}>
+            <svg
+              viewBox={set.top.viewBox}
+              style={{ width: set.top.width }}
+              className="hero-notch-top pointer-events-none overflow-visible absolute left-1/2 -top-px -translate-x-1/2 h-auto opacity-0 transition-opacity duration-500 motion-reduce:transition-none group-data-[variant=scrolled]/hero:opacity-100"
+            >
+              <path d={set.top.d} fill="#f8f9fa" stroke="#f8f9fa" strokeWidth={1} />
+            </svg>
+            <svg
+              viewBox={set.corner.viewBox}
+              style={{ width: set.corner.width }}
+              className="hero-notch-bottom-left pointer-events-none overflow-visible absolute left-0 -bottom-px h-auto opacity-0 transition-opacity duration-500 motion-reduce:transition-none group-data-[variant=scrolled]/hero:opacity-100"
+            >
+              <path d={set.corner.d} fill="#f8f9fa" stroke="#f8f9fa" strokeWidth={1} />
+            </svg>
+            <svg
+              viewBox={set.corner.viewBox}
+              style={{ width: set.corner.width }}
+              className="hero-notch-bottom-right pointer-events-none overflow-visible absolute right-0 -bottom-px h-auto -scale-x-100 opacity-0 transition-opacity duration-500 motion-reduce:transition-none group-data-[variant=scrolled]/hero:opacity-100"
+            >
+              <path d={set.corner.d} fill="#f8f9fa" stroke="#f8f9fa" strokeWidth={1} />
+            </svg>
+          </div>
+        ))}
       </div>
     </div>
   );

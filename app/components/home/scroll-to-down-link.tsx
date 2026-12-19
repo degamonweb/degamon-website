@@ -16,7 +16,7 @@ export default function ScrollToDownLink() {
       <CaretDoubleDownIcon
         format="stroke"
         weight="light"
-        className="text-white shrink-0 w-[16px] md:w-[20px] h-[16px] md:h-[20px] transition-transform duration-300 group-hover:translate-y-1"
+        className="text-white shrink-0 w-[20px] h-[20px] transition-transform duration-300 group-hover:translate-y-1"
       />
     </button>
   );

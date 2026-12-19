@@ -20,7 +20,7 @@ export default function HomeCTALinks() {
       <DegamonButton
         asChild
         hierarchy="secondary-color"
-        size="xl"
+        size="hero"
         className="information-cta active:scale-95">
         <Link
           href="https://www.instagram.com/degamonofficial.id"
@@ -33,12 +33,12 @@ export default function HomeCTALinks() {
       <DegamonButton
         asChild
         hierarchy="primary"
-        size="xl"
+        size="hero"
         split
         glow
         className="degapedia-cta active:scale-95">
         <Link href="/degalog" onClick={handleExploreMonster}>
-          <DegamonSplitContent size="xl" icon={<ArrowUpRightIcon size={20} />}>
+          <DegamonSplitContent size="hero" icon={<ArrowUpRightIcon size={20} />}>
             Lihat Semua Monster
           </DegamonSplitContent>
         </Link>

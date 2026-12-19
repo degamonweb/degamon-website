@@ -33,6 +33,8 @@ const degamonButtonVariants = cva(
         md: "px-4 py-[9px] text-sm leading-[20px]",
         lg: "px-[18px] py-[11px] text-base leading-[24px]",
         xl: "px-5 py-[13px] text-base leading-[24px]",
+        // Home hero CTAs: Figma md/sm (px-14, py-13, 14px text); grows to `xl` from lg.
+        hero: "px-3.5 py-[13px] text-sm leading-[20px] lg:px-5 lg:text-base lg:leading-[24px]",
       },
       iconOnly: {
         true: "",
@@ -57,6 +59,7 @@ const degamonButtonVariants = cva(
       { iconOnly: true, size: "md", className: "p-[9px]" },
       { iconOnly: true, size: "lg", className: "p-[13px]" },
       { iconOnly: true, size: "xl", className: "p-[15px]" },
+      { iconOnly: true, size: "hero", className: "p-[15px]" },
     ],
     defaultVariants: {
       hierarchy: "primary",
@@ -69,10 +72,15 @@ const degamonButtonVariants = cva(
 );
 
 const splitSizes = {
-  sm: { label: "py-[7px] pl-3.5", icon: "py-[7px]", iconHover: "group-hover/btn:px-2" },
-  md: { label: "py-[9px] pl-4", icon: "py-[9px]", iconHover: "group-hover/btn:px-2.5" },
-  lg: { label: "py-[11px] pl-[18px]", icon: "py-[11px]", iconHover: "group-hover/btn:px-3" },
-  xl: { label: "py-[13px] pl-5", icon: "py-[13px]", iconHover: "group-hover/btn:px-3.5" },
+  sm: { label: "py-[7px] pl-3.5", icon: "py-[7px] pr-5", iconHover: "group-hover/btn:px-2" },
+  md: { label: "py-[9px] pl-4", icon: "py-[9px] pr-5", iconHover: "group-hover/btn:px-2.5" },
+  lg: { label: "py-[11px] pl-[18px]", icon: "py-[11px] pr-5", iconHover: "group-hover/btn:px-3" },
+  xl: { label: "py-[13px] pl-5", icon: "py-[13px] pr-5", iconHover: "group-hover/btn:px-3.5" },
+  hero: {
+    label: "py-[13px] pl-3.5 lg:pl-5",
+    icon: "py-[13px] pr-3.5 lg:pr-5",
+    iconHover: "group-hover/btn:px-3.5",
+  },
 } as const;
 
 const splitSegment =
@@ -87,7 +95,7 @@ function DegamonSplitContent({
   icon,
   children,
 }: {
-  size?: "sm" | "md" | "lg" | "xl";
+  size?: "sm" | "md" | "lg" | "xl" | "hero";
   icon: React.ReactNode;
   children: React.ReactNode;
 }) {
@@ -105,7 +113,7 @@ function DegamonSplitContent({
       <span
         className={cn(
           splitSegment,
-          "rounded-r-lg border-l-0 pr-5 pl-0 group-hover/btn:rounded-lg group-hover/btn:border-l",
+          "rounded-r-lg border-l-0 pl-0 group-hover/btn:rounded-lg group-hover/btn:border-l",
           s.icon,
           s.iconHover,
         )}>
