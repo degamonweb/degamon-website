@@ -61,15 +61,41 @@ function SlicedShape({
   );
 }
 
+/**
+ * The cap's slanted ends sit directly under the hero's bottom corner notches:
+ * each end slice is as wide as the hero corner svg (74 / 126 / 159px per size,
+ * see NOTCH_SETS in hero-bg.tsx) and only the long flat top between them stretches.
+ */
+const CAP_END = 159;
+
 function Cap({ flip }: { flip?: boolean }) {
-  return (
-    <SlicedShape
-      height={64}
-      side={108}
-      className={cn("h-[40px] md:h-[64px]", flip && "-scale-y-100")}>
+  const paths = (
+    <>
       <path d={capFill} fill={FILL} />
       <path d={capStroke} fill="none" stroke={STROKE} strokeWidth="2" />
-    </SlicedShape>
+    </>
+  );
+  const end = "block h-full shrink-0 w-[74px] md:w-[126px] lg:w-[159px]";
+  return (
+    <div
+      aria-hidden="true"
+      className={cn("flex w-full h-[40px] md:h-[64px]", flip && "-scale-y-100")}>
+      <svg viewBox={`0 0 ${CAP_END} 64`} preserveAspectRatio="none" className={end}>
+        {paths}
+      </svg>
+      <svg
+        viewBox={`${CAP_END} 0 ${SHAPE_W - 2 * CAP_END} 64`}
+        preserveAspectRatio="none"
+        className="block h-full min-w-0 flex-1">
+        {paths}
+      </svg>
+      <svg
+        viewBox={`${SHAPE_W - CAP_END} 0 ${CAP_END} 64`}
+        preserveAspectRatio="none"
+        className={end}>
+        {paths}
+      </svg>
+    </div>
   );
 }
 
