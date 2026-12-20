@@ -18,7 +18,16 @@ export default function AnalyticsLoader() {
 
   useEffect(() => {
     if (!isAllowed) return;
-    import("@/app/amplitude").then(({ initAmplitude }) => initAmplitude());
+    // Amplitude (autocapture + session replay) berat; mulai saat browser idle
+    // agar tidak bersaing dengan interaksi pertama pengunjung.
+    const start = () =>
+      import("@/app/amplitude").then(({ initAmplitude }) => initAmplitude());
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(start, { timeout: 4000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = window.setTimeout(start, 2000);
+    return () => window.clearTimeout(id);
   }, [isAllowed]);
 
   if (!isAllowed) return null;
@@ -28,7 +37,7 @@ export default function AnalyticsLoader() {
       <Script
         id="contentsquare-tag"
         src="https://t.contentsquare.net/uxa/71d57a9a577c0.js"
-        strategy="afterInteractive"
+        strategy="lazyOnload"
       />
       <Suspense fallback={null}>
         <ContentsquareTracker />

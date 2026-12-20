@@ -4,10 +4,8 @@ import {
   baloo,
   baloo2,
   yesevaOne,
-  vt323,
   openSans,
   merriweather,
-  jersey10,
 } from "./fonts";
 import { BASE_URL } from "../lib/env";
 import { ReactLenis } from "@/lib/lenis";
@@ -75,10 +73,8 @@ export default function RootLayout({
     baloo.variable,
     baloo2.variable,
     yesevaOne.variable,
-    vt323.variable,
     openSans.variable,
     merriweather.variable,
-    jersey10.variable,
   ];
 
   return (

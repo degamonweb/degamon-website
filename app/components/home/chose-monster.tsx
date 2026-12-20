@@ -4,7 +4,7 @@ import { useState } from "react";
 import ChoseYourMonster, { SORT_OPTIONS } from "./chose-your-monster";
 import RunningText from "./running-text";
 import NoMonsterFound from "./no-monster-found";
-import { MonsterWithDetails } from "@/app/types";
+import { HomeMonster } from "@/app/types";
 import { elements as Element } from "@/generated/prisma/client";
 import dynamic from "next/dynamic";
 
@@ -16,7 +16,7 @@ const ChoseYourMonsterSwiper = dynamic(
 );
 
 interface ChoseMonsterProps {
-  monsters: MonsterWithDetails[];
+  monsters: HomeMonster[];
   elements: Element[];
 }
 

@@ -10,7 +10,7 @@ import {
   CaretRightIcon,
 } from "@phosphor-icons/react";
 
-import { MonsterRarity, MonsterWithDetails } from "@/app/types";
+import { MonsterRarity, HomeMonster } from "@/app/types";
 import { hiddenMonsterNames } from "@/lib/degamonData";
 import { DegamonButton } from "../ui/degamon-button";
 import { ElementBadge, type ElementKey } from "../ui/degamon-badge";
@@ -64,8 +64,8 @@ function circularOffset(i: number, current: number, n: number) {
   return d;
 }
 
-function sortMonsters(monsters: MonsterWithDetails[]) {
-  const hidden: MonsterWithDetails[] = [];
+function sortMonsters(monsters: HomeMonster[]) {
+  const hidden: HomeMonster[] = [];
   const visible = monsters.filter((m) => {
     if (!hiddenMonsterNames.includes(m.name)) return true;
     hidden.push(m);
@@ -113,7 +113,7 @@ function DetailCard({
   dir,
   rootRef,
 }: {
-  monster: MonsterWithDetails;
+  monster: HomeMonster;
   /** 0 = opened from the stack, 1 = came from the next card, -1 = from the previous card. */
   dir: number;
   rootRef: React.RefObject<HTMLDivElement | null>;
@@ -207,7 +207,7 @@ function DetailCard({
 export default function StackedCardCarousel({
   monsters,
 }: {
-  monsters: MonsterWithDetails[];
+  monsters: HomeMonster[];
 }) {
   const list = useRef(sortMonsters(monsters)).current;
   const n = list.length;

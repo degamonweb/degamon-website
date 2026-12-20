@@ -3,14 +3,14 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import Link from "next/link";
-import { MonsterWithDetails } from "@/app/types";
+import { HomeMonster } from "@/app/types";
 import { hiddenMonsterNames } from "@/lib/degamonData";
 import { sendSelectMonsterEvent } from "@/lib/ga";
 import HomeMonsterCard from "./home-monster-card";
 import HomePagination from "./home-pagination";
 
 interface ChoseYourMonsterSwiperProps {
-  data: MonsterWithDetails[];
+  data: HomeMonster[];
 }
 
 const SLIDER_COLUMNS = 4;
@@ -116,7 +116,7 @@ export default function ChoseYourMonsterSwiper(
     });
   };
 
-  const handleCardClick = (monster: MonsterWithDetails) => {
+  const handleCardClick = (monster: HomeMonster) => {
     sendSelectMonsterEvent({
       monster_number: monster.number,
       monster_name: monster.name,

@@ -5,8 +5,6 @@ export default function MonsterBgAbsolute({
 }: {
   monster: MonsterWithDetails;
 }) {
-  console.log(monster);
-
   if (!monster || !monster.image) {
     return null; // or a placeholder image
   }

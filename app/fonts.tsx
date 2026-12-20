@@ -1,16 +1,17 @@
 import {
   Baloo_2,
   Yeseva_One,
-  VT323,
   Open_Sans,
   Merriweather,
-  Jersey_10,
 } from "next/font/google";
 import localFont from "next/font/local";
 
 export const baloo = localFont({
-  src: "./fonts/baloo-regular.ttf",
+  src: "./fonts/baloo-regular-latin.woff2",
   variable: "--font-baloo",
+  display: "swap",
+  // Hanya dipakai banner cookie & halaman info; tidak perlu bersaing dengan aset hero.
+  preload: false,
 });
 
 export const baloo2 = Baloo_2({
@@ -24,15 +25,10 @@ export const yesevaOne = Yeseva_One({
   subsets: ["latin"],
 });
 
-export const vt323 = VT323({
-  weight: ["400"],
-  variable: "--font-vt323",
-  subsets: ["latin"],
-});
-
 export const openSans = Open_Sans({
   variable: "--font-open-sans",
   subsets: ["latin"],
+  display: "swap",
 });
 
 export const merriweather = Merriweather({
@@ -40,8 +36,4 @@ export const merriweather = Merriweather({
   subsets: ["latin"],
 });
 
-export const jersey10 = Jersey_10({
-  weight: ["400"],
-  variable: "--font-jersey-10",
-  subsets: ["latin"],
-});
+// Jersey 10 & VT323 (font pixel Beranda) di-inline lewat app/fonts/pixel-fonts.css.

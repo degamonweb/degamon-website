@@ -66,6 +66,20 @@ export type MonsterWithDetails = Prisma.monstersGetPayload<{
   };
 }>;
 
+/**
+ * Data monster untuk Beranda: sama seperti MonsterWithDetails, tetapi pencipta
+ * dan ilustrator hanya membawa nama (mengecilkan payload hidrasi halaman).
+ */
+export type HomeMonster = Prisma.monstersGetPayload<{
+  include: {
+    element: true;
+    additionalElement: true;
+    weaknesses: true;
+    creator: { select: { name: true } };
+    illustrator: { select: { name: true } };
+  };
+}>;
+
 export type MonsterRarity = "common" | "rare" | "limited";
 export type ViewHomeSection =
   | "hero"

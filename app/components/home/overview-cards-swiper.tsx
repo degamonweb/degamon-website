@@ -9,16 +9,16 @@ import "swiper/css/virtual";
 
 import HoloCard from "./holo-card";
 import NoMonsterFound from "./no-monster-found";
-import { MonsterRarity, MonsterWithDetails } from "@/app/types";
+import { MonsterRarity, HomeMonster } from "@/app/types";
 import { hiddenMonsterNames } from "@/lib/degamonData";
 
 export default function OverviewCardsSwiper({
   monsters,
 }: {
-  monsters: MonsterWithDetails[];
+  monsters: HomeMonster[];
 }) {
   const initialSlideIndex = 0;
-  const hiddenMonsters: MonsterWithDetails[] = [];
+  const hiddenMonsters: HomeMonster[] = [];
 
   const withoutHiddenMonsters = monsters.filter((monster) => {
     if (!hiddenMonsterNames.includes(monster.name)) {
@@ -32,7 +32,7 @@ export default function OverviewCardsSwiper({
     return parseInt(a.number) - parseInt(b.number);
   });
 
-  const sortedMonsters: MonsterWithDetails[] = [
+  const sortedMonsters: HomeMonster[] = [
     ...hiddenMonsters,
     ...sortedWithoutHiddenMonsters,
   ];

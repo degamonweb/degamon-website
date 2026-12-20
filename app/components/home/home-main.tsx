@@ -1,6 +1,6 @@
 "use client";
 
-import { MonsterWithDetails } from "@/app/types";
+import { HomeMonster } from "@/app/types";
 import { elements as Element } from "@/generated/prisma/client";
 import Hero from "./hero";
 import { useViewSection } from "@/hooks/useViewSection";
@@ -17,7 +17,7 @@ const Footer = dynamic(() => import("../footer"));
  * Mengelola referensi section dan mengkoordinasikan tata letak berbagai bagian di halaman beranda.
  *
  * @param {Object} props - Properti komponen.
- * @param {MonsterWithDetails[]} props.monsters - Daftar monster beserta detail lengkapnya.
+ * @param {HomeMonster[]} props.monsters - Daftar monster beserta detail lengkapnya.
  * @param {Element[]} props.elements - Daftar elemen monster yang tersedia.
  * @returns {JSX.Element} Render tata letak halaman beranda.
  */
@@ -25,7 +25,7 @@ export default function HomeMain({
   monsters,
   elements,
 }: {
-  monsters: MonsterWithDetails[];
+  monsters: HomeMonster[];
   elements: Element[];
 }) {
   const heroRef = useViewSection({ section: "hero" });

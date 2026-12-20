@@ -1,14 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { MonsterWithDetails } from "@/app/types";
+import { HomeMonster } from "@/app/types";
 import { ElementBadge, type ElementKey } from "../ui/degamon-badge";
 
 const NEW_WINDOW_DAYS = 30;
 
 /** "new" within 30 days of release, "coming-soon" before the release date. */
 export function getMonsterStatus(
-  monster: MonsterWithDetails,
+  monster: HomeMonster,
   now = Date.now(),
 ): "new" | "coming-soon" | null {
   if (!monster.releaseDate) return null;
@@ -23,8 +23,8 @@ export default function HomeMonsterCard({
   monster,
   onSelect,
 }: {
-  monster: MonsterWithDetails;
-  onSelect?: (monster: MonsterWithDetails) => void;
+  monster: HomeMonster;
+  onSelect?: (monster: HomeMonster) => void;
 }) {
   const status = getMonsterStatus(monster);
   return (

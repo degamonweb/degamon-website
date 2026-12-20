@@ -2,12 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLenis } from "@/lib/lenis";
 import type Lenis from "lenis";
-
-gsap.registerPlugin(ScrollTrigger);
 
 /** Scroll distance (px) after which the hero switches to the framed variant. */
 const SCROLLED_THRESHOLD = 8;
@@ -85,8 +81,7 @@ export default function HeroBg() {
   const frameRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
 
-  // Keep ScrollTrigger in sync with Lenis smooth scrolling.
-  const lenis = useLenis(() => ScrollTrigger.update());
+  const lenis = useLenis();
   const lenisRef = useRef<Lenis | undefined>(lenis);
   useEffect(() => {
     lenisRef.current = lenis;
@@ -257,23 +252,35 @@ export default function HeroBg() {
     const image = imageRef.current;
     if (!frame || !image) return;
 
-    const mm = gsap.matchMedia();
-    mm.add(
-      "(prefers-reduced-motion: no-preference)",
-      () => {
-        gsap.to(image, {
-          yPercent: 12,
-          ease: "none",
-          scrollTrigger: {
-            trigger: frame.closest(".top-section"),
-            start: "top top",
-            end: "bottom top",
-            scrub: true,
-          },
-        });
-      },
-    );
-    return () => mm.revert();
+    // Plain scroll listener instead of GSAP/ScrollTrigger: keeps the GSAP
+    // bundle out of the critical path. Same effect as the old scrubbed tween
+    // (yPercent 0 -> 12 from "top top" to "bottom top" of the hero).
+    const hero = frame.closest<HTMLElement>(".top-section");
+    if (!hero) return;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      if (reduceMotion.matches) {
+        image.style.transform = "";
+        return;
+      }
+      const rect = hero.getBoundingClientRect();
+      const progress = Math.min(1, Math.max(0, -rect.top / (rect.height || 1)));
+      image.style.transform = `translate3d(0, ${(progress * 12).toFixed(3)}%, 0)`;
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+      image.style.transform = "";
+    };
   }, []);
 
   return (
@@ -296,7 +303,10 @@ export default function HeroBg() {
                 alt=""
                 fill
                 priority
-                sizes="(min-width: 768px) 100vw, 1600px"
+                fetchPriority="high"
+                quality={70}
+                // Mobile: kotak gambar selebar 200% viewport (lihat .max-md:-inset-x-1/2).
+                sizes="(min-width: 768px) 100vw, 200vw"
                 className="object-cover object-center"
               />
             </div>

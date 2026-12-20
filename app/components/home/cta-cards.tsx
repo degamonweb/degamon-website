@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useLenis } from "@/lib/lenis";
 import Link from "next/link";
 import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { DegamonButton } from "../ui/degamon-button";
@@ -30,6 +31,9 @@ function usePinnedSlide() {
   const wrapRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [native, setNative] = useState(false);
+
+  // Keep ScrollTrigger in sync with Lenis smooth scrolling.
+  useLenis(() => ScrollTrigger.update());
 
   useEffect(() => {
     const wrap = wrapRef.current;

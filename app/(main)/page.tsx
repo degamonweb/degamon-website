@@ -17,8 +17,8 @@ export default async function Home() {
       element: true,
       additionalElement: true,
       weaknesses: true,
-      creator: true,
-      illustrator: true,
+      creator: { select: { name: true } },
+      illustrator: { select: { name: true } },
     },
   });
   const elements = await prisma.elements.findMany();

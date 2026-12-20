@@ -1,5 +1,5 @@
 import { PawPrintIcon, PuzzlePieceIcon } from "@phosphor-icons/react/dist/ssr";
-import { MonsterWithDetails } from "@/app/types";
+import { HomeMonster } from "@/app/types";
 import WorldsElements from "./worlds-elements";
 import { elements as Element } from "@/generated/prisma/client";
 import dynamic from "next/dynamic";
@@ -23,7 +23,7 @@ export default function Overview({
   monsters,
   elements,
 }: {
-  monsters: MonsterWithDetails[];
+  monsters: HomeMonster[];
   elements: Element[];
 }) {
   return (

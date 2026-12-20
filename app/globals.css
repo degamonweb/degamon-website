@@ -1,5 +1,27 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./fonts/pixel-fonts.css";
+
+/* Fallback font untuk font pixel Beranda. size-adjust/override diukur dari glyph
+   asli (Arial → Jersey 10 ≈ 0.668, Arial → VT323 ≈ 0.703) supaya baris teks,
+   tinggi hero, dan label statistik tidak bergeser saat font asli selesai dimuat. */
+@font-face {
+  font-family: "Jersey Pixel Fallback Custom";
+  src: local("Arial"), local("Helvetica"), local("Liberation Sans");
+  size-adjust: 66.8%;
+  ascent-override: 119.8%;
+  descent-override: 40.4%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "VT Pixel Fallback Custom";
+  src: local("Arial"), local("Helvetica"), local("Liberation Sans");
+  size-adjust: 70.3%;
+  ascent-override: 113.8%;
+  descent-override: 28.4%;
+  line-gap-override: 0%;
+}
 
 @theme inline {
   --color-background: var(--background);
@@ -96,12 +118,12 @@
   /* Font Families */
   --font-sans-headline: var(--font-baloo);
   --font-serif-headline: var(--font-yeseva-one);
-  --font-mono: var(--font-vt323);
+  --font-mono: "VT323", "VT Pixel Fallback Custom";
   --font-sans-paragraph: var(--font-open-sans);
   --font-serif-paragraph: var(--font-merriweather);
   /* Home redesign */
-  --font-pixel-headline: var(--font-jersey-10);
-  --font-label: var(--font-vt323);
+  --font-pixel-headline: "Jersey 10", "Jersey Pixel Fallback Custom";
+  --font-label: "VT323", "VT Pixel Fallback Custom";
 
   /* Font Sizes */
   --text-xs: 12px;
