@@ -15,6 +15,10 @@ const SCROLLED_THRESHOLD = 8;
 /** Matches the frame's CSS transition (duration-500) plus a small buffer (ms). */
 const TRANSITION_LOCK_MS = 560;
 
+/** Content fade-out / fade-in around the layout switch (sum = the 500ms frame transition). */
+const REFLOW_OUT_MS = 150;
+const REFLOW_IN_MS = 350;
+
 /**
  * Notch geometry per size, taken from the Figma shape ("shapeBg") of each
  * heroSection variant. `width` is the on-screen px width (the viewBox is cropped
@@ -101,29 +105,54 @@ export default function HeroBg() {
     let timer: ReturnType<typeof setTimeout> | undefined;
     let touchY = 0;
 
+    // `data-layout` drives the hero content's padding/gap. It normally follows
+    // the variant, but during a transition it is switched mid-way, while the
+    // content is faded out (see softenReflow).
+    const setLayout = (next: "default" | "scrolled") => {
+      if (root.dataset.layout !== next) root.dataset.layout = next;
+    };
     const setVariant = (next: "default" | "scrolled") => {
       if (root.dataset.variant !== next) root.dataset.variant = next;
+      if (!locked) setLayout(next);
     };
 
     // Padding/gap of the hero content change instantly (animating them would
-    // re-layout the whole page every frame). Hide the jump with a cheap
-    // opacity + transform tween, which runs on the compositor.
-    const softenReflow = () => {
-      if (!window.matchMedia("(max-width: 1023px)").matches) return;
-      root.querySelector<HTMLElement>(".content-section")?.animate(
-        [
-          { opacity: 0, transform: "translateY(12px)" },
-          { opacity: 1, transform: "translateY(0)" },
-        ],
-        { duration: 400, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
-      );
+    // re-layout the whole page every frame). Hide the jump instead: fade the
+    // content out, switch the layout while it is invisible, fade it back in.
+    // Only opacity/transform are animated, so it stays on the compositor.
+    let reflowTimer: ReturnType<typeof setTimeout> | undefined;
+    const softenReflow = (next: "default" | "scrolled") => {
+      const content = root.querySelector<HTMLElement>(".content-section");
+      if (!content || !window.matchMedia("(max-width: 1023px)").matches) {
+        setLayout(next);
+        return;
+      }
+      const fadeOut = content.animate([{ opacity: 1 }, { opacity: 0 }], {
+        duration: REFLOW_OUT_MS,
+        easing: "ease-in",
+        fill: "forwards",
+      });
+      reflowTimer = setTimeout(() => {
+        setLayout(next);
+        content.animate(
+          [
+            { opacity: 0, transform: "translateY(12px)" },
+            { opacity: 1, transform: "translateY(0)" },
+          ],
+          { duration: REFLOW_IN_MS, easing: "ease-out" },
+        );
+        fadeOut.cancel();
+      }, REFLOW_OUT_MS);
     };
 
     const lock = (next: "default" | "scrolled") => {
-      setVariant(next);
-      if (reduceMotion.matches) return;
-      softenReflow();
+      if (reduceMotion.matches) {
+        setVariant(next);
+        return;
+      }
       locked = true;
+      setVariant(next);
+      softenReflow(next);
       lenisRef.current?.stop();
       clearTimeout(timer);
       timer = setTimeout(() => {
@@ -192,6 +221,7 @@ export default function HeroBg() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       clearTimeout(timer);
+      clearTimeout(reflowTimer);
       if (locked) lenisRef.current?.start();
       window.removeEventListener("wheel", onWheel, { capture: true });
       window.removeEventListener("touchstart", onTouchStart);

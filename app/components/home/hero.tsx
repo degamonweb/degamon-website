@@ -16,8 +16,9 @@ export default function Hero() {
     <>
       <div
         data-variant="default"
+        data-layout="default"
         className="top-section group/hero w-full relative">
-        <div className="home-section relative w-full flex flex-col justify-between z-10 gap-0 md:gap-[30px] lg:gap-[10px] pt-[16px] md:pt-[40px] min-h-[calc(100svh-150px)] md:min-h-[545px] lg:min-h-[692px] max-md:group-data-[variant=scrolled]/hero:gap-[85px] max-lg:group-data-[variant=scrolled]/hero:px-[16px] md:max-lg:group-data-[variant=scrolled]/hero:px-[32px]">
+        <div className="home-section relative w-full flex flex-col justify-between z-10 gap-0 md:gap-[30px] lg:gap-[10px] pt-[16px] md:pt-[40px] min-h-[calc(100svh-150px)] md:min-h-[545px] lg:min-h-[692px] max-md:group-data-[layout=scrolled]/hero:gap-[85px] max-lg:group-data-[layout=scrolled]/hero:px-[16px] md:max-lg:group-data-[layout=scrolled]/hero:px-[32px]">
           <HeroBg />
           {/* Logo: hanya tampil di variant berbingkai (di dalam lekukan atas) */}
           <div className="hero-logo pointer-events-none absolute left-0 top-[16px] md:top-[40px] flex justify-center items-start lg:items-center w-full h-[40px] invisible opacity-0 -translate-y-2 transition-[opacity,transform,visibility] duration-500 motion-reduce:transition-none group-data-[variant=scrolled]/hero:visible group-data-[variant=scrolled]/hero:opacity-100 group-data-[variant=scrolled]/hero:translate-y-0">
