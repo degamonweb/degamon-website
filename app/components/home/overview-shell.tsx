@@ -13,16 +13,63 @@ const capFill =
   "M2 64C2 57.3726 7.37258 52 14 52H108.755C112.547 52 116.117 50.2073 118.381 47.1652L148.401 6.83482C150.666 3.79269 154.235 2 158.027 2H1045.97C1049.77 2 1053.33 3.79269 1055.6 6.83482L1085.62 47.1652C1087.88 50.2073 1091.45 52 1095.24 52H1190C1196.63 52 1202 57.3726 1202 64V64H2Z";
 const capStroke = capFill.replace("V64H2Z", "");
 
-function Cap({ flip }: { flip?: boolean }) {
-  return (
+/** Native width of the Figma shape; wider shells keep the notch at this size. */
+const SHAPE_W = 1204;
+
+/** Width (in shape units) of each rounded outer corner; it must never stretch. */
+const CORNER_W = 14;
+
+/**
+ * Draws one Figma edge shape as five horizontal slices: corner | flat edge |
+ * middle (notches) | flat edge | corner. Once the shell is wider than SHAPE_W
+ * only the flat edges grow, so corners and notches keep their native size.
+ * Below SHAPE_W all slices scale together, like a single stretched SVG.
+ */
+function SlicedShape({
+  height,
+  side,
+  className,
+  children,
+}: {
+  height: number;
+  /** Native width (in shape units) of each side (corner + flat edge). */
+  side: number;
+  className: string;
+  children: React.ReactNode;
+}) {
+  const scaled = (w: number) => `calc(${w / SHAPE_W} * min(100%, ${SHAPE_W}px))`;
+  const slice = (x: number, w: number, width?: string) => (
     <svg
       aria-hidden="true"
-      viewBox="0 0 1204 64"
+      viewBox={`${x} 0 ${w} ${height}`}
       preserveAspectRatio="none"
-      className={cn("block w-full h-[40px] md:h-[64px]", flip && "-scale-y-100")}>
+      className={cn("block h-full", !width && "min-w-0 flex-1")}
+      style={width ? { width, flex: "none" } : undefined}>
+      {children}
+    </svg>
+  );
+  const extra = "max(0px, (100% - 1204px) / 2)";
+  const flatW = `calc(${(side - CORNER_W) / SHAPE_W} * min(100%, ${SHAPE_W}px) + ${extra})`;
+  return (
+    <div className={cn("flex w-full", className)}>
+      {slice(0, CORNER_W, scaled(CORNER_W))}
+      {slice(CORNER_W, side - CORNER_W, flatW)}
+      {slice(side, SHAPE_W - 2 * side)}
+      {slice(SHAPE_W - side, side - CORNER_W, flatW)}
+      {slice(SHAPE_W - CORNER_W, CORNER_W, scaled(CORNER_W))}
+    </div>
+  );
+}
+
+function Cap({ flip }: { flip?: boolean }) {
+  return (
+    <SlicedShape
+      height={64}
+      side={108}
+      className={cn("h-[40px] md:h-[64px]", flip && "-scale-y-100")}>
       <path d={capFill} fill={FILL} />
       <path d={capStroke} fill="none" stroke={STROKE} strokeWidth="2" />
-    </svg>
+    </SlicedShape>
   );
 }
 
@@ -35,11 +82,7 @@ const hole =
 
 function Divider() {
   return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 1204 74"
-      preserveAspectRatio="none"
-      className="block w-full h-[40px] md:h-[74px]">
+    <SlicedShape height={74} side={300} className="h-[40px] md:h-[74px]">
       {/* white areas */}
       <path
         d="M2 0H1202C1202 6.63 1196.63 12 1190 12H14C7.37 12 2 6.63 2 0Z"
@@ -64,7 +107,7 @@ function Divider() {
         <path d={rightDiag} />
         <path d={hole} />
       </g>
-    </svg>
+    </SlicedShape>
   );
 }
 
@@ -78,7 +121,7 @@ export default function OverviewShell({
   const body =
     "bg-[#f8f9fa] border-x-2 border-neutral-300 mx-0";
   return (
-    <div className="overview-shell w-full max-w-[1204px] mx-auto">
+    <div className="overview-shell w-full">
       <Cap />
       <div className={body}>{top}</div>
       <Divider />

@@ -15,9 +15,8 @@ const SCROLLED_THRESHOLD = 8;
 /** Matches the frame's CSS transition (duration-500) plus a small buffer (ms). */
 const TRANSITION_LOCK_MS = 560;
 
-/** Content fade-out / fade-in around the layout switch (sum = the 500ms frame transition). */
-const REFLOW_OUT_MS = 150;
-const REFLOW_IN_MS = 350;
+/** Content fade-in after the layout switch (same as the 500ms frame transition). */
+const REFLOW_IN_MS = 500;
 
 /**
  * Notch geometry per size, taken from the Figma shape ("shapeBg") of each
@@ -117,32 +116,49 @@ export default function HeroBg() {
     };
 
     // Padding/gap of the hero content change instantly (animating them would
-    // re-layout the whole page every frame). Hide the jump instead: fade the
-    // content out, switch the layout while it is invisible, fade it back in.
-    // Only opacity/transform are animated, so it stays on the compositor.
-    let reflowTimer: ReturnType<typeof setTimeout> | undefined;
+    // re-layout the whole page every frame). Hide the jump with a fade-in, which
+    // only animates opacity/transform and so stays on the compositor.
     const softenReflow = (next: "default" | "scrolled") => {
-      const content = root.querySelector<HTMLElement>(".content-section");
-      if (!content || !window.matchMedia("(max-width: 1023px)").matches) {
-        setLayout(next);
+      setLayout(next);
+      if (!window.matchMedia("(max-width: 1023px)").matches) return;
+      root.querySelector<HTMLElement>(".content-section")?.animate(
+        [
+          { opacity: 0, transform: "translateY(12px)" },
+          { opacity: 1, transform: "translateY(0)" },
+        ],
+        { duration: REFLOW_IN_MS, easing: "ease-out" },
+      );
+    };
+
+    // Mobile only: the hero is taller in the framed variant (more gap, text
+    // wraps differently). Size the image for that taller state once and scale it
+    // down in the default variant, so switching variant never re-fits the image
+    // (which would make it jump). Measured with a synchronous layout toggle.
+    const mobileQuery = window.matchMedia("(max-width: 767px)");
+    const fitImage = () => {
+      if (locked) return;
+      const style = root.style;
+      const vars = ["--hero-img-top", "--hero-img-bottom", "--hero-img-h", "--hero-s0"];
+      const content = root.querySelector<HTMLElement>(".home-section");
+      if (!content || !mobileQuery.matches) {
+        vars.forEach((v) => style.removeProperty(v));
         return;
       }
-      const fadeOut = content.animate([{ opacity: 1 }, { opacity: 0 }], {
-        duration: REFLOW_OUT_MS,
-        easing: "ease-in",
-        fill: "forwards",
-      });
-      reflowTimer = setTimeout(() => {
-        setLayout(next);
-        content.animate(
-          [
-            { opacity: 0, transform: "translateY(12px)" },
-            { opacity: 1, transform: "translateY(0)" },
-          ],
-          { duration: REFLOW_IN_MS, easing: "ease-out" },
-        );
-        fadeOut.cancel();
-      }, REFLOW_OUT_MS);
+      const prev = root.dataset.layout ?? "default";
+      root.dataset.layout = "default";
+      const h0 = content.offsetHeight;
+      root.dataset.layout = "scrolled";
+      const h1 = Math.max(h0, content.offsetHeight);
+      root.dataset.layout = prev;
+      style.setProperty("--hero-img-top", `${-0.15 * h1}px`);
+      style.setProperty("--hero-img-bottom", "auto");
+      style.setProperty("--hero-img-h", `${1.15 * h1}px`);
+      style.setProperty("--hero-s0", String(h0 / h1));
+    };
+    let fitTimer: ReturnType<typeof setTimeout> | undefined;
+    const onResize = () => {
+      clearTimeout(fitTimer);
+      fitTimer = setTimeout(fitImage, 150);
     };
 
     const lock = (next: "default" | "scrolled") => {
@@ -214,6 +230,9 @@ export default function HeroBg() {
     };
 
     setVariant(window.scrollY > SCROLLED_THRESHOLD ? "scrolled" : "default");
+    fitImage();
+    document.fonts?.ready.then(fitImage);
+    window.addEventListener("resize", onResize);
     window.addEventListener("wheel", onWheel, { passive: false, capture: true });
     window.addEventListener("touchstart", onTouchStart, { passive: true });
     window.addEventListener("touchmove", onTouchMove, { passive: false, capture: true });
@@ -221,7 +240,8 @@ export default function HeroBg() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       clearTimeout(timer);
-      clearTimeout(reflowTimer);
+      clearTimeout(fitTimer);
+      window.removeEventListener("resize", onResize);
       if (locked) lenisRef.current?.start();
       window.removeEventListener("wheel", onWheel, { capture: true });
       window.removeEventListener("touchstart", onTouchStart);
@@ -263,20 +283,23 @@ export default function HeroBg() {
         className="hero-frame absolute inset-0"
       >
         {/* The frame never changes size: only the clip animates (no layout, no image rescale). */}
-        <div className="hero-frame-clip absolute inset-0 overflow-hidden [clip-path:inset(0px_0px_0px_0px_round_0px)] transition-[clip-path] duration-500 ease-out motion-reduce:transition-none group-data-[variant=scrolled]/hero:[clip-path:inset(16px_16px_0px_16px_round_12px)] md:group-data-[variant=scrolled]/hero:[clip-path:inset(40px_32px_0px_32px_round_12px)]">
+        <div className="hero-frame-clip absolute inset-0 overflow-hidden bg-[#0a1a0f] [clip-path:inset(0px_0px_0px_0px_round_0px)] transition-[clip-path] duration-500 ease-out motion-reduce:transition-none group-data-[variant=scrolled]/hero:[clip-path:inset(16px_16px_0px_16px_round_12px)] md:group-data-[variant=scrolled]/hero:[clip-path:inset(40px_32px_0px_32px_round_12px)]">
           {/* Same artwork on every size (Figma: sm is a centered crop of it). */}
           <div
             ref={imageRef}
-            className="absolute inset-x-0 -top-[15%] bottom-0 will-change-transform md:-top-[15px] md:-bottom-[15%]"
+            className="absolute inset-x-0 will-change-transform max-md:-inset-x-1/2 max-md:top-[var(--hero-img-top,-15%)] max-md:bottom-[var(--hero-img-bottom,0px)] max-md:h-[var(--hero-img-h,auto)] md:-top-[15px] md:-bottom-[15%]"
           >
-            <Image
-              src="/assets/home/bg-hero-desktop-new.webp"
-              alt=""
-              fill
-              priority
-              sizes="(min-width: 768px) 100vw, 1600px"
-              className="object-cover object-center"
-            />
+            {/* Mobile: fitted to the taller (framed) hero, scaled down from the top while in the default variant. */}
+            <div className="absolute inset-0 origin-[50%_13.0435%] max-md:scale-[var(--hero-s0,1)] max-md:group-data-[variant=scrolled]/hero:scale-100 max-md:transition-transform max-md:duration-500 max-md:ease-out motion-reduce:transition-none">
+              <Image
+                src="/assets/home/bg-hero-desktop-new.webp"
+                alt=""
+                fill
+                priority
+                sizes="(min-width: 768px) 100vw, 1600px"
+                className="object-cover object-center"
+              />
+            </div>
           </div>
           <div className="absolute inset-0 bg-[#0000004d]" />
           {/* Inner shadow: one fixed layer per variant, cross-faded with opacity. */}

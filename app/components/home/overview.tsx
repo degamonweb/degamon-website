@@ -27,7 +27,7 @@ export default function Overview({
   elements: Element[];
 }) {
   return (
-    <div className="overview-subsection max-w-[1536px] mx-auto relative">
+    <div className="overview-subsection relative">
       <OverviewShell
         top={
           <div className="overview-monster-section flex flex-col items-center gap-[40px] px-[clamp(16px,7.6vw,32px)] md:px-[clamp(24px,4.8vw,50px)] py-[10px] md:py-[20px]">
