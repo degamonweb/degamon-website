@@ -35,13 +35,18 @@ export default function HoloCard({
   const cardRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
 
-  const handleMouseMove = useCallback(
-    (e: React.MouseEvent<HTMLDivElement>) => {
-      if (!cardRef.current || !contentRef.current || disabledBehaviour) return;
+  // Waktu sentuhan terakhir: browser mobile menembakkan event mouse "tiruan"
+  // setelah tap; abaikan supaya tilt tidak menempel.
+  const lastTouchAt = useRef(0);
+  const pressed = useRef(false);
+
+  const applyTilt = useCallback(
+    (clientX: number, clientY: number, lift: boolean) => {
+      if (!cardRef.current || !contentRef.current) return;
 
       const rect = cardRef.current.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
+      const x = Math.min(rect.width, Math.max(0, clientX - rect.left));
+      const y = Math.min(rect.height, Math.max(0, clientY - rect.top));
 
       const centerX = rect.width / 2;
       const centerY = rect.height / 2;
@@ -50,8 +55,14 @@ export default function HoloCard({
       const rotateX = ((y - centerY) / centerY) * -15;
       const rotateY = ((x - centerX) / centerX) * 15;
 
-      // Direct DOM manipulation for transform
-      contentRef.current.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+      // Direct DOM manipulation for transform. Saat ditekan (sentuh) kartu
+      // sedikit "timbul": lebih besar, maju ke depan, dan bayangan menebal.
+      contentRef.current.style.transform = lift
+        ? `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(24px) scale3d(1.06, 1.06, 1.06)`
+        : `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+      contentRef.current.style.boxShadow = lift
+        ? "0 18px 36px rgba(26, 26, 26, 0.35)"
+        : "";
 
       // Update CSS variables for background positions
       const bgX = (x / rect.width) * 100;
@@ -60,19 +71,63 @@ export default function HoloCard({
       cardRef.current.style.setProperty("--bg-x", `${bgX}%`);
       cardRef.current.style.setProperty("--bg-y", `${bgY}%`);
     },
-    [disabledBehaviour],
+    [],
   );
 
-  const handleMouseLeave = useCallback(() => {
+  const handleMouseMove = useCallback(
+    (e: React.MouseEvent<HTMLDivElement>) => {
+      if (disabledBehaviour || Date.now() - lastTouchAt.current < 800) return;
+      applyTilt(e.clientX, e.clientY, false);
+    },
+    [disabledBehaviour, applyTilt],
+  );
+
+  const resetCard = useCallback(() => {
     if (contentRef.current) {
       contentRef.current.style.transform =
         "rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)";
+      contentRef.current.style.boxShadow = "";
     }
     if (cardRef.current) {
       cardRef.current.style.setProperty("--bg-x", "50%");
       cardRef.current.style.setProperty("--bg-y", "50%");
     }
   }, []);
+
+  const handleMouseLeave = useCallback(() => {
+    if (Date.now() - lastTouchAt.current < 800) return;
+    resetCard();
+  }, [resetCard]);
+
+  // Sentuhan / pena: tekan = kartu timbul, geser = kartu miring mengikuti jari.
+  const handlePointerDown = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>) => {
+      if (e.pointerType === "mouse" || disabledBehaviour) return;
+      lastTouchAt.current = Date.now();
+      pressed.current = true;
+      applyTilt(e.clientX, e.clientY, true);
+    },
+    [disabledBehaviour, applyTilt],
+  );
+
+  const handlePointerMove = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>) => {
+      if (e.pointerType === "mouse" || !pressed.current) return;
+      lastTouchAt.current = Date.now();
+      applyTilt(e.clientX, e.clientY, true);
+    },
+    [applyTilt],
+  );
+
+  const handlePointerEnd = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>) => {
+      if (e.pointerType === "mouse" || !pressed.current) return;
+      lastTouchAt.current = Date.now();
+      pressed.current = false;
+      resetCard();
+    },
+    [resetCard],
+  );
 
   // Determine effects based on rarity
   const isCommon = rarity === "common";
@@ -111,6 +166,8 @@ export default function HoloCard({
       className={cn(
         "relative z-10 transition-all duration-200 ease-out perspective-1000",
         "select-none [-webkit-touch-callout:none]",
+        // Jari di atas kartu tidak menggulir halaman (gesekan dipakai untuk tilt/swipe).
+        !disabledBehaviour && "touch-none",
         className,
       )}
       style={
@@ -122,6 +179,10 @@ export default function HoloCard({
       }
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={handlePointerEnd}
+      onPointerCancel={handlePointerEnd}
       // Cegah menu "Open image / Save image" (klik kanan & long-press).
       onContextMenu={(e) => e.preventDefault()}>
       <div
