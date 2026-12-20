@@ -36,36 +36,40 @@ export default function HomeMain({
 
   return (
     <main className="home-main-container">
-      <section
-        ref={heroRef}
-        className="hero-section pb-0">
+      <section ref={heroRef} className="hero-section pb-0">
         <Hero />
       </section>
       <section
         ref={overviewRef}
         id="overview"
-        className="overview-section px-[16px] md:px-[32px]">
+        className="overview-section px-[16px] md:px-[32px]"
+      >
         <h2 className="sr-only">Jelajahi Dunia Degamon</h2>
         <Overview monsters={monsters} elements={elements} />
       </section>
       <section
         ref={monsterListRef}
         id="choose-monster"
-        className="choose-monster-section pt-[50px] flex flex-col gap-[50px]">
+        className="choose-monster-section pt-[50px] flex flex-col gap-[50px]"
+      >
         <ChoseMonster monsters={monsters} elements={elements} />
       </section>
       {/* <PopularDegamon /> */}
       {/* <PopularIllustrators /> */}
       {/* <PopularCollections /> */}
-      <section
-        ref={worldRef}
-        className="find-degamon-world-section pt-[50px] flex flex-col gap-[50px]">
-        <FindDegamonWorld />
-      </section>
-      {/* <News /> */}
-      <section ref={ctaRef} className="cta-cards-section pt-[50px]">
-        <CTACards />
-      </section>
+      {/* Pinned together on mobile/tablet while the CTA cards slide sideways. */}
+      <div className="cta-pin-group">
+        <section
+          ref={worldRef}
+          className="find-degamon-world-section pt-[50px] flex flex-col gap-[50px]"
+        >
+          <FindDegamonWorld />
+        </section>
+        {/* <News /> */}
+        <section ref={ctaRef} className="cta-cards-section pt-[50px]">
+          <CTACards />
+        </section>
+      </div>
       <Footer />
     </main>
   );

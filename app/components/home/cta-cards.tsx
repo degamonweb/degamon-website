@@ -1,26 +1,32 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
 import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { DegamonButton } from "../ui/degamon-button";
 
+gsap.registerPlugin(ScrollTrigger);
+
 // The gray side boxes bleed past the page edge (clipped by the wrapper) so they read as cut off.
 const decorative =
-  "hidden md:block rounded-[16px] bg-gradient-to-b from-neutral-200/0 to-neutral-200";
-const bleedLeft = "md:-ml-[max(80px,calc((100vw-1536px)/2+80px))]";
-const bleedRight = "md:-mr-[max(80px,calc((100vw-1536px)/2+80px))]";
+  "hidden lg:block rounded-[16px] bg-gradient-to-b from-neutral-200/0 to-neutral-200";
+const bleedLeft = "lg:-ml-[max(80px,calc((100vw-1536px)/2+80px))]";
+const bleedRight = "lg:-mr-[max(80px,calc((100vw-1536px)/2+80px))]";
 const card =
-  "flex shrink-0 flex-col items-center justify-center gap-[20px] rounded-[16px] px-[12px] py-[20px] md:px-[12px] md:py-[20px] lg:p-[30px] md:shrink shadow-[0_10px_15px_-3px_#0000001a,0_4px_6px_-2px_#0000000d]";
+  "flex shrink-0 flex-col items-center justify-center gap-[20px] rounded-[16px] px-[12px] py-[20px] md:px-[12px] md:py-[20px] lg:p-[30px] lg:shrink shadow-[0_10px_15px_-3px_#0000001a,0_4px_6px_-2px_#0000000d]";
 
-const MOBILE_QUERY = "(max-width: 767px)";
+const SLIDE_QUERY = "(max-width: 1023px)";
 
 /**
- * Mobile: the card row is wider than the screen and slides sideways as the page
- * is scrolled (Figma: "Horizontal Content Scroll Triggered"). With reduced
- * motion it falls back to a native horizontal scroller. md+: static grid.
+ * Mobile + tablet (<1024px): the card row is wider than the screen. The section
+ * (together with the section above it) is pinned and the row slides left 1:1 with the vertical scroll (same pattern
+ * as slabpixel.com), stopping when the last card meets the right edge, then the
+ * pin is released. With reduced motion it is a native horizontal scroller.
+ * lg+: static grid.
  */
-function useScrollLinkedRow() {
+function usePinnedSlide() {
   const wrapRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [native, setNative] = useState(false);
@@ -29,47 +35,54 @@ function useScrollLinkedRow() {
     const wrap = wrapRef.current;
     const track = trackRef.current;
     if (!wrap || !track) return;
-    const mobile = window.matchMedia(MOBILE_QUERY);
+
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     setNative(reduce.matches);
-
-    let frame = 0;
-    const apply = () => {
-      frame = 0;
-      if (!mobile.matches || reduce.matches) {
-        track.style.transform = "";
-        return;
-      }
-      const maxShift = Math.max(
-        0,
-        track.scrollWidth + track.offsetLeft - wrap.clientWidth,
-      );
-      const vh = window.innerHeight;
-      const top = wrap.getBoundingClientRect().top;
-      // 0 once the row's top reaches 65% of the screen height, 1 when it is near
-      // the top of the screen (10%), so the slide only ends with the cards up high.
-      const start = vh * 0.65;
-      const end = vh * 0.1;
-      const p = Math.min(1, Math.max(0, (start - top) / (start - end)));
-      track.style.transform = `translate3d(${-p * maxShift}px,0,0)`;
-    };
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(apply);
-    };
-    const onReduce = () => {
-      setNative(reduce.matches);
-      schedule();
-    };
-
-    apply();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
+    const onReduce = () => setNative(reduce.matches);
     reduce.addEventListener("change", onReduce);
+
+    const getMaxShift = () =>
+      Math.max(0, track.scrollWidth + track.offsetLeft - wrap.clientWidth);
+
+    const mm = gsap.matchMedia();
+    mm.add(
+      { slide: `${SLIDE_QUERY} and (prefers-reduced-motion: no-preference)` },
+      (ctx) => {
+        if (!ctx.conditions?.slide) return;
+        // Pin the section above together with the cards, so it is not left behind.
+        const pin = wrap.closest<HTMLElement>(".cta-pin-group") ?? wrap;
+        gsap.to(track, {
+          x: () => -getMaxShift(),
+          ease: "none",
+          scrollTrigger: {
+            trigger: pin,
+            start: "bottom bottom",
+            end: () => `+=${getMaxShift()}`,
+            pin,
+            scrub: true,
+            invalidateOnRefresh: true,
+            anticipatePin: 1,
+          },
+        });
+      },
+    );
+
+    // Sections above load lazily and change the page height after mount, which
+    // makes the pin's start/end stale: re-measure (debounced) on any size change.
+    let timer = 0;
+    const refresh = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => ScrollTrigger.refresh(), 150);
+    };
+    const ro = new ResizeObserver(refresh);
+    ro.observe(document.body);
+    document.fonts?.ready.then(refresh);
+
     return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
+      window.clearTimeout(timer);
+      ro.disconnect();
       reduce.removeEventListener("change", onReduce);
+      mm.revert();
     };
   }, []);
 
@@ -77,32 +90,32 @@ function useScrollLinkedRow() {
 }
 
 export default function CTACards() {
-  const { wrapRef, trackRef, native } = useScrollLinkedRow();
+  const { wrapRef, trackRef, native } = usePinnedSlide();
   return (
     <div className="cta-cards-section-bleed w-full overflow-x-clip">
       <div
         ref={wrapRef}
-        className={`cta-cards-section-inner max-w-[1536px] mx-auto pl-[16px] md:px-0 py-[20px] ${
-          native ? "max-md:overflow-x-auto" : ""
+        className={`cta-cards-section-inner max-w-[1536px] mx-auto pl-[16px] md:pl-[32px] lg:px-0 py-[20px] ${
+          native ? "max-lg:overflow-x-auto" : ""
         }`}>
         <div
           ref={trackRef}
-          className="cta-cards-grid flex w-max gap-[20px] pr-[16px] will-change-transform md:grid md:w-auto md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_minmax(0,2fr)_minmax(0,1fr)] lg:grid-cols-4 md:pr-0 md:will-change-auto">
+          className="cta-cards-grid flex w-max gap-[20px] pr-[16px] will-change-transform lg:grid lg:w-auto lg:grid-cols-4 lg:pr-0 lg:will-change-auto">
           <div
-            className={`${decorative} ${bleedLeft} md:col-start-1 md:row-start-1 md:h-auto md:min-h-[216px]`}
+            className={`${decorative} ${bleedLeft} lg:col-start-1 lg:row-start-1 lg:h-auto lg:min-h-[216px]`}
           />
           <div
-            className={`${decorative} ${bleedLeft} md:col-start-1 md:row-start-2`}
+            className={`${decorative} ${bleedLeft} lg:col-start-1 lg:row-start-2`}
           />
           <div
-            className={`${decorative} ${bleedRight} md:col-start-4 md:row-start-1 md:h-auto md:min-h-[216px]`}
+            className={`${decorative} ${bleedRight} lg:col-start-4 lg:row-start-1 lg:h-auto lg:min-h-[216px]`}
           />
           <div
-            className={`${decorative} ${bleedRight} md:col-start-4 md:row-start-2`}
+            className={`${decorative} ${bleedRight} lg:col-start-4 lg:row-start-2`}
           />
 
           <div
-            className={`${card} bg-black order-3 w-[305px] h-[216px] md:order-none md:w-auto md:col-start-2 md:row-start-1 md:h-auto md:min-h-[216px]`}
+            className={`${card} bg-black order-3 w-[305px] h-[216px] lg:order-none lg:w-auto lg:col-start-2 lg:row-start-1 lg:h-auto lg:min-h-[216px]`}
           >
             <p className="cta-card-text w-full text-center font-sans-paragraph text-[24px] leading-8 font-bold text-[#f8f9fa]">
               Ikuti Perkembangan Website Degamon
@@ -119,7 +132,7 @@ export default function CTACards() {
           </div>
 
           <div
-            className={`${card} bg-blue-500 order-2 w-[305px] h-[216px] md:order-none md:w-auto md:col-start-3 md:row-start-1 md:h-auto md:min-h-[216px]`}
+            className={`${card} bg-blue-500 order-2 w-[305px] h-[216px] lg:order-none lg:w-auto lg:col-start-3 lg:row-start-1 lg:h-auto lg:min-h-[216px]`}
           >
             <p className="cta-card-text w-full text-center font-sans-paragraph text-[24px] leading-8 font-bold text-[#f8f9fa]">
               Desain Degamon unikmu, biarkan dunia membelinya!
@@ -135,7 +148,7 @@ export default function CTACards() {
           </div>
 
           <div
-            className={`${card} bg-red-500 order-1 w-[630px] self-stretch md:order-none md:w-auto md:col-span-2 md:col-start-2 md:row-start-2`}
+            className={`${card} bg-red-500 order-1 w-[630px] self-stretch lg:order-none lg:w-auto lg:col-span-2 lg:col-start-2 lg:row-start-2`}
           >
             <div className="cta-card-text-wrapper flex w-full flex-col items-center gap-[6px]">
               <p className="cta-card-text w-full text-center font-sans-paragraph text-[30px] leading-[38px] font-bold text-[#f8f9fa]">
