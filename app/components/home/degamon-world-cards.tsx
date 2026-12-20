@@ -15,7 +15,7 @@ import {
 } from "@phosphor-icons/react";
 import type { DegamonWorldCardType } from "@/app/types";
 import useWindowSize from "@/hooks/useWindowSize";
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { DegamonButton } from "../ui/degamon-button";
 
 const cards: DegamonWorldCardType[] = [
@@ -79,9 +79,40 @@ export default function DegamonWorldCards() {
   const { width } = useWindowSize();
   const [isSeeAll, setIsSeeAll] = useState(false);
 
+  const buttonWrapRef = useRef<HTMLDivElement>(null);
+  const anchorTop = useRef<number | null>(null);
+  const firstRender = useRef(true);
+
   const handleSeeMore = () => {
+    // Simpan posisi tombol di layar agar bisa dijaga setelah layout berubah.
+    anchorTop.current =
+      buttonWrapRef.current?.getBoundingClientRect().top ?? null;
     setIsSeeAll(!isSeeAll);
   };
+
+  // Setelah tinggi grup berubah (pin dihitung ulang), jaga tombol tetap di posisi layar semula.
+  useLayoutEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    const before = anchorTop.current;
+    anchorTop.current = null;
+    if (before === null) return;
+    let raf2 = 0;
+    const raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(() => {
+        const after = buttonWrapRef.current?.getBoundingClientRect().top;
+        if (after === undefined) return;
+        const diff = after - before;
+        if (Math.abs(diff) > 1) window.scrollBy(0, diff);
+      });
+    });
+    return () => {
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
+    };
+  }, [isSeeAll]);
 
   return (
     <section className="degamon-world-cards flex flex-col gap-[24px] md:gap-[30px]">
@@ -121,7 +152,7 @@ export default function DegamonWorldCards() {
             );
           })}
       </div>
-      <div className="md:hidden view-more-wrapper flex justify-center">
+      <div ref={buttonWrapRef} className="md:hidden view-more-wrapper flex justify-center">
         <DegamonButton
           type="button"
           onClick={handleSeeMore}

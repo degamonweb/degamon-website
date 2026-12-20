@@ -48,13 +48,15 @@ function usePinnedSlide() {
     const getMaxShift = () =>
       Math.max(0, track.scrollWidth + track.offsetLeft - wrap.clientWidth);
 
+    const group = wrap.closest<HTMLElement>(".cta-pin-group");
+
     const mm = gsap.matchMedia();
     mm.add(
       { slide: `${SLIDE_QUERY} and (prefers-reduced-motion: no-preference)` },
       (ctx) => {
         if (!ctx.conditions?.slide) return;
         // Pin the section above together with the cards, so it is not left behind.
-        const pin = wrap.closest<HTMLElement>(".cta-pin-group") ?? wrap;
+        const pin = group ?? wrap;
         gsap.to(track, {
           x: () => -getMaxShift(),
           ease: "none",
@@ -71,15 +73,20 @@ function usePinnedSlide() {
       },
     );
 
-    // Sections above load lazily and change the page height after mount, which
-    // makes the pin's start/end stale: re-measure (debounced) on any size change.
+    // Re-measure (debounced). Sections above load lazily and the pinned group can
+    // grow/shrink by itself (pin-spacer has a fixed height, so body never resizes).
     let timer = 0;
     const refresh = () => {
       window.clearTimeout(timer);
       timer = window.setTimeout(() => ScrollTrigger.refresh(), 150);
     };
+
     const ro = new ResizeObserver(refresh);
     ro.observe(document.body);
+    // Observe the group's children: the pinned group itself has a fixed inline height.
+    group?.childNodes.forEach((node) => {
+      if (node instanceof HTMLElement) ro.observe(node);
+    });
     document.fonts?.ready.then(refresh);
 
     return () => {
