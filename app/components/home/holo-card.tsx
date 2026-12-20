@@ -110,6 +110,7 @@ export default function HoloCard({
       ref={cardRef}
       className={cn(
         "relative z-10 transition-all duration-200 ease-out perspective-1000",
+        "select-none [-webkit-touch-callout:none]",
         className,
       )}
       style={
@@ -120,7 +121,9 @@ export default function HoloCard({
         } as React.CSSProperties
       }
       onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}>
+      onMouseLeave={handleMouseLeave}
+      // Cegah menu "Open image / Save image" (klik kanan & long-press).
+      onContextMenu={(e) => e.preventDefault()}>
       <div
         ref={contentRef}
         className={cn(
@@ -136,7 +139,8 @@ export default function HoloCard({
           height={height}
           alt={alt}
           sizes={sizes ?? `${width}px`}
-          className="w-full h-auto object-cover"
+          className="w-full h-auto object-cover pointer-events-none select-none [-webkit-touch-callout:none] [-webkit-user-drag:none]"
+          draggable={false}
           priority={priority}
         />
 

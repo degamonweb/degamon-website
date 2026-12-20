@@ -491,11 +491,12 @@ export default function StackedCardCarousel({
                   if (el) cardEls.current.set(key, el);
                   else cardEls.current.delete(key);
                 }}
-                className="absolute top-1/2 left-1/2 w-[198px] -ml-[99px] -mt-[137px] md:w-[289px] md:-ml-[144.5px] md:-mt-[200px] will-change-transform touch-pan-y select-none cursor-grab active:cursor-grabbing"
+                className="absolute top-1/2 left-1/2 w-[198px] -ml-[99px] -mt-[137px] md:w-[289px] md:-ml-[144.5px] md:-mt-[200px] will-change-transform touch-pan-y select-none [-webkit-touch-callout:none] cursor-grab active:cursor-grabbing"
                 style={{ opacity: 0, pointerEvents: Math.abs(d) > VISIBLE ? "none" : "auto" }}
                 aria-hidden={!isActive}
                 onPointerDown={onPointerDown}
                 onDragStart={(e) => e.preventDefault()}
+                onContextMenu={(e) => e.preventDefault()}
                 onClick={() => !isActive && !drag.current?.moved && go(d)}>
                 <HoloCard
                   src={m.cardImage ?? ""}
