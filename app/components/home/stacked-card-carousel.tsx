@@ -504,7 +504,6 @@ export default function StackedCardCarousel({
                   height={400}
                   alt={m.name}
                   sizes="289px"
-                  priority={isActive}
                   disabledBehaviour={!isActive}
                   className="w-full h-auto"
                   contentClassName="rounded-[8px] shadow-[0_0_20px_#1a1a1a33]"

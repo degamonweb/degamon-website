@@ -17,12 +17,18 @@ export const baloo = localFont({
 export const baloo2 = Baloo_2({
   variable: "--font-baloo2",
   subsets: ["latin"],
+  display: "swap",
+  // Tidak dipakai di Beranda: jangan di-preload agar tidak berebut bandwidth dengan gambar hero.
+  preload: false,
 });
 
 export const yesevaOne = Yeseva_One({
   weight: ["400"],
   variable: "--font-yeseva-one",
   subsets: ["latin"],
+  display: "swap",
+  // Tidak dipakai di Beranda: jangan di-preload agar tidak berebut bandwidth dengan gambar hero.
+  preload: false,
 });
 
 export const openSans = Open_Sans({
@@ -34,6 +40,9 @@ export const openSans = Open_Sans({
 export const merriweather = Merriweather({
   variable: "--font-merriweather",
   subsets: ["latin"],
+  display: "swap",
+  // Tidak dipakai di Beranda: jangan di-preload agar tidak berebut bandwidth dengan gambar hero.
+  preload: false,
 });
 
 // Jersey 10 & VT323 (font pixel Beranda) di-inline lewat app/fonts/pixel-fonts.css.

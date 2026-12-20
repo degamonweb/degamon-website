@@ -306,7 +306,7 @@ export default function HeroBg() {
                 fetchPriority="high"
                 quality={70}
                 // Mobile: kotak gambar selebar 200% viewport (lihat .max-md:-inset-x-1/2).
-                sizes="(min-width: 768px) 100vw, 200vw"
+                sizes="(min-width: 768px) 100vw, 160vw"
                 className="object-cover object-center"
               />
             </div>

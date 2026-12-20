@@ -28,7 +28,8 @@ export default function HoloCard({
   disabledBehaviour = false,
   className,
   contentClassName,
-  priority = true,
+  // Kartu berada di bawah hero; preload hanya berebut bandwidth dengan gambar LCP.
+  priority = false,
   sizes,
 }: HoloCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
