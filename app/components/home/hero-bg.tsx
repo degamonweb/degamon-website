@@ -105,9 +105,24 @@ export default function HeroBg() {
       if (root.dataset.variant !== next) root.dataset.variant = next;
     };
 
+    // Padding/gap of the hero content change instantly (animating them would
+    // re-layout the whole page every frame). Hide the jump with a cheap
+    // opacity + transform tween, which runs on the compositor.
+    const softenReflow = () => {
+      if (!window.matchMedia("(max-width: 1023px)").matches) return;
+      root.querySelector<HTMLElement>(".content-section")?.animate(
+        [
+          { opacity: 0, transform: "translateY(12px)" },
+          { opacity: 1, transform: "translateY(0)" },
+        ],
+        { duration: 400, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+      );
+    };
+
     const lock = (next: "default" | "scrolled") => {
       setVariant(next);
       if (reduceMotion.matches) return;
+      softenReflow();
       locked = true;
       lenisRef.current?.stop();
       clearTimeout(timer);
@@ -215,9 +230,10 @@ export default function HeroBg() {
     <div aria-hidden="true" className="hero-bg-container absolute inset-0 -z-1">
       <div
         ref={frameRef}
-        className="hero-frame absolute inset-0 transition-[inset] duration-500 ease-out motion-reduce:transition-none group-data-[variant=scrolled]/hero:top-[16px] group-data-[variant=scrolled]/hero:inset-x-[16px] md:group-data-[variant=scrolled]/hero:top-[40px] md:group-data-[variant=scrolled]/hero:inset-x-[32px]"
+        className="hero-frame absolute inset-0"
       >
-        <div className="hero-frame-clip absolute inset-0 overflow-hidden rounded-none transition-[border-radius] duration-500 ease-out motion-reduce:transition-none group-data-[variant=scrolled]/hero:rounded-[12px]">
+        {/* The frame never changes size: only the clip animates (no layout, no image rescale). */}
+        <div className="hero-frame-clip absolute inset-0 overflow-hidden [clip-path:inset(0px_0px_0px_0px_round_0px)] transition-[clip-path] duration-500 ease-out motion-reduce:transition-none group-data-[variant=scrolled]/hero:[clip-path:inset(16px_16px_0px_16px_round_12px)] md:group-data-[variant=scrolled]/hero:[clip-path:inset(40px_32px_0px_32px_round_12px)]">
           {/* Same artwork on every size (Figma: sm is a centered crop of it). */}
           <div
             ref={imageRef}
@@ -233,36 +249,40 @@ export default function HeroBg() {
             />
           </div>
           <div className="absolute inset-0 bg-[#0000004d]" />
-          <div className="absolute inset-0 shadow-[inset_0_0_32px_#00000066]" />
+          {/* Inner shadow: one fixed layer per variant, cross-faded with opacity. */}
+          <div className="absolute inset-0 shadow-[inset_0_0_32px_#00000066] transition-opacity duration-500 motion-reduce:transition-none group-data-[variant=scrolled]/hero:opacity-0" />
+          <div className="absolute bottom-0 inset-x-[16px] top-[16px] md:top-[40px] md:inset-x-[32px] rounded-[12px] shadow-[inset_0_0_32px_#00000066] opacity-0 transition-opacity duration-500 motion-reduce:transition-none group-data-[variant=scrolled]/hero:opacity-100" />
         </div>
 
         {/* Notches (page-colored cut-outs from the Figma shape), visible only in the framed variant.
             One set per size: sm (<768), md (768-1023), lg (>=1024). */}
+        <div className="absolute bottom-0 top-[16px] inset-x-[16px] md:top-[40px] md:inset-x-[32px] pointer-events-none">
         {NOTCH_SETS.map((set) => (
           <div key={set.id} className={set.visible}>
             <svg
               viewBox={set.top.viewBox}
               style={{ width: set.top.width }}
-              className="hero-notch-top pointer-events-none overflow-visible absolute left-1/2 -top-px -translate-x-1/2 h-auto opacity-0 transition-opacity duration-500 motion-reduce:transition-none group-data-[variant=scrolled]/hero:opacity-100"
+              className="hero-notch-top pointer-events-none overflow-visible absolute left-1/2 -top-px -translate-x-1/2 -translate-y-[16px] md:-translate-y-[40px] h-auto opacity-0 transition-[opacity,translate] duration-500 ease-out motion-reduce:transition-none group-data-[variant=scrolled]/hero:opacity-100 group-data-[variant=scrolled]/hero:translate-y-0"
             >
               <path d={set.top.d} fill="#f8f9fa" stroke="#f8f9fa" strokeWidth={1} />
             </svg>
             <svg
               viewBox={set.corner.viewBox}
               style={{ width: set.corner.width }}
-              className="hero-notch-bottom-left pointer-events-none overflow-visible absolute left-0 -bottom-px h-auto opacity-0 transition-opacity duration-500 motion-reduce:transition-none group-data-[variant=scrolled]/hero:opacity-100"
+              className="hero-notch-bottom-left pointer-events-none overflow-visible absolute left-0 -bottom-px h-auto -translate-x-[16px] md:-translate-x-[32px] opacity-0 transition-[opacity,translate] duration-500 ease-out motion-reduce:transition-none group-data-[variant=scrolled]/hero:opacity-100 group-data-[variant=scrolled]/hero:translate-x-0"
             >
               <path d={set.corner.d} fill="#f8f9fa" stroke="#f8f9fa" strokeWidth={1} />
             </svg>
             <svg
               viewBox={set.corner.viewBox}
               style={{ width: set.corner.width }}
-              className="hero-notch-bottom-right pointer-events-none overflow-visible absolute right-0 -bottom-px h-auto -scale-x-100 opacity-0 transition-opacity duration-500 motion-reduce:transition-none group-data-[variant=scrolled]/hero:opacity-100"
+              className="hero-notch-bottom-right pointer-events-none overflow-visible absolute right-0 -bottom-px h-auto -scale-x-100 translate-x-[16px] md:translate-x-[32px] opacity-0 transition-[opacity,translate] duration-500 ease-out motion-reduce:transition-none group-data-[variant=scrolled]/hero:opacity-100 group-data-[variant=scrolled]/hero:translate-x-0"
             >
               <path d={set.corner.d} fill="#f8f9fa" stroke="#f8f9fa" strokeWidth={1} />
             </svg>
           </div>
         ))}
+        </div>
       </div>
     </div>
   );
