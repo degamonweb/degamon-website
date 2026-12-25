@@ -15,7 +15,7 @@ import {
   reverseTranslateElementName,
   translateElementName,
 } from "@/lib/elementUtils";
-import { ELEMENT_LABELS, type ElementKey } from "../ui/degamon-badge";
+import { withElementLabels } from "../ui/degamon-badge";
 
 export const SORT_OPTIONS = [
   "A sampai Z",
@@ -40,12 +40,7 @@ type ChoseYourMonsterProps = {
 export default function ChoseYourMonster(props: ChoseYourMonsterProps) {
   // Beranda memakai nama elemen dari desain (Flame, Liquid, ...); nilai filter
   // tetap diterjemahkan ke nama di database.
-  const elements = props.elements.map((element) => ({
-    ...element,
-    indonesian_name:
-      ELEMENT_LABELS[element.name as ElementKey]?.toLowerCase() ??
-      element.indonesian_name,
-  }));
+  const elements = withElementLabels(props.elements);
   const elementLabels = elements.map((element) => element.indonesian_name);
 
   const indoFilterElements = props.filterElements

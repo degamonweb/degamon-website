@@ -13,6 +13,7 @@ import {
   reverseTranslateElementName,
   translateElementName,
 } from "@/lib/elementUtils";
+import { withElementLabels } from "../ui/degamon-badge";
 
 export const SORT_OPTIONS = [
   "A sampai Z",
@@ -36,19 +37,20 @@ type SearchProps = {
 };
 
 export default function Search(props: SearchProps) {
-  const indoElementNames = props.elements.map(
-    (element) => element.indonesian_name,
-  );
+  // Nama elemen mengikuti badge (Flame, Liquid, ...); nilai filter tetap
+  // diterjemahkan ke nama di database.
+  const elements = withElementLabels(props.elements);
+  const elementLabels = elements.map((element) => element.indonesian_name);
 
   const indoFilterElements = props.filterElements
     .map((elementName) =>
-      reverseTranslateElementName(elementName, props.elements),
+      reverseTranslateElementName(elementName, elements),
     )
     .filter((s) => s !== null);
 
   const indoFilterWeakness = props.filterWeakness
     .map((elementName) =>
-      reverseTranslateElementName(elementName, props.elements),
+      reverseTranslateElementName(elementName, elements),
     )
     .filter((s) => s !== null);
 
@@ -58,14 +60,14 @@ export default function Search(props: SearchProps) {
 
   const handleFilterElementsChange = (selected: string[]) => {
     const translated = selected
-      .map((item) => translateElementName(item.toLowerCase(), props.elements))
+      .map((item) => translateElementName(item.toLowerCase(), elements))
       .filter((item) => item !== null);
     props.setFilterElements(translated);
   };
 
   const handleFilterWeaknessChange = (selected: string[]) => {
     const translated = selected
-      .map((item) => translateElementName(item.toLowerCase(), props.elements))
+      .map((item) => translateElementName(item.toLowerCase(), elements))
       .filter((item) => item !== null);
     props.setFilterWeakness(translated);
   };
@@ -87,8 +89,8 @@ export default function Search(props: SearchProps) {
                 key={`degalog-filter-element-pc-${props.filterElements.join()}`}
                 label="Elemen"
                 filterType="element"
-                options={indoElementNames}
-                elements={props.elements}
+                options={elementLabels}
+                elements={elements}
                 icon={
                   <DiamondsFourIcon className="w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
                 }
@@ -120,8 +122,8 @@ export default function Search(props: SearchProps) {
                 key={`degalog-filter-weakness-pc-${props.filterWeakness.join()}`}
                 label="Kelemahan"
                 filterType="weakness"
-                options={indoElementNames}
-                elements={props.elements}
+                options={elementLabels}
+                elements={elements}
                 icon={
                   <HeartBreakIcon className="w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
                 }
@@ -173,8 +175,8 @@ export default function Search(props: SearchProps) {
             key={`degalog-filter-element-mobile-${props.filterElements.join()}`}
             label="Elemen"
             filterType="element"
-            options={indoElementNames}
-            elements={props.elements}
+            options={elementLabels}
+            elements={elements}
             icon={
               <DiamondsFourIcon className="hidden md:block w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
             }
@@ -206,8 +208,8 @@ export default function Search(props: SearchProps) {
             key={`degalog-filter-weakness-mobile-${props.filterWeakness.join()}`}
             label="Kelemahan"
             filterType="weakness"
-            options={indoElementNames}
-            elements={props.elements}
+            options={elementLabels}
+            elements={elements}
             icon={
               <HeartBreakIcon className="hidden md:block w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
             }

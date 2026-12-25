@@ -7,6 +7,10 @@ import {
   getAllMonstersWithDetails,
   getMonsterWithDetails,
 } from "@/app/lib/data";
+import {
+  ELEMENT_LABELS,
+  type ElementKey,
+} from "@/app/components/ui/degamon-badge";
 
 
 
@@ -81,10 +85,15 @@ export default async function Page({ params }: Props) {
     notFound();
   }
 
-  const tags = [monsterDetail.number, monsterDetail.element.indonesian_name];
+  const tags = [
+    monsterDetail.number,
+    ELEMENT_LABELS[monsterDetail.element.name as ElementKey],
+  ];
 
   if (monsterDetail.additionalElement) {
-    tags.push(monsterDetail.additionalElement.indonesian_name);
+    tags.push(
+      ELEMENT_LABELS[monsterDetail.additionalElement.name as ElementKey],
+    );
   }
 
   const jsonLd = {

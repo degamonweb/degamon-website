@@ -76,6 +76,18 @@ export const ELEMENT_LABELS: Record<ElementKey, string> = {
   psychic: "Mind",
 };
 
+/** Nama elemen (huruf kecil) diganti nama dari desain, untuk opsi filter. */
+function withElementLabels<
+  T extends { name: string; indonesian_name: string },
+>(elements: T[]): T[] {
+  return elements.map((element) => ({
+    ...element,
+    indonesian_name:
+      ELEMENT_LABELS[element.name as ElementKey]?.toLowerCase() ??
+      element.indonesian_name,
+  }));
+}
+
 // Tailwind needs full static class names, so each element is listed explicitly.
 const ELEMENT_STYLES: Record<
   ElementKey,
@@ -171,4 +183,4 @@ function ElementBadge({
   );
 }
 
-export { DegamonBadge, ElementBadge };
+export { DegamonBadge, ElementBadge, withElementLabels };

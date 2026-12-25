@@ -2,22 +2,20 @@ import type { MonsterWithDetails } from "@/app/types";
 import { getDefaultElementProps } from "@/lib/elementUtils";
 import { capitalize } from "@/lib/utils";
 import { MonsterElementName } from "@/types";
+import { ELEMENT_LABELS, type ElementKey } from "../../ui/degamon-badge";
 
 type MonsterDetailsProps = {
   monster: MonsterWithDetails;
 };
 
 export default function MonsterDetails({ monster }: MonsterDetailsProps) {
-  const elementsValue = [
-    monster.element.indonesian_name,
-    monster.additionalElement?.indonesian_name,
-  ]
-    .filter((v) => v !== undefined)
-    .map((v) => capitalize(v))
+  const elementsValue = [monster.element, monster.additionalElement]
+    .filter((element) => !!element)
+    .map((element) => ELEMENT_LABELS[element.name as ElementKey])
     .join(", ");
 
   const weaknessesValue = monster.weaknesses
-    .map((weakness) => capitalize(weakness.indonesian_name))
+    .map((weakness) => ELEMENT_LABELS[weakness.name as ElementKey])
     .join(", ");
 
   const fallbackValue = "(Tidak Diketahui)";

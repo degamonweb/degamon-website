@@ -5,23 +5,7 @@ import {
 } from "@/lib/elementUtils";
 import { MonsterElementName } from "@/types";
 import Image from "next/image";
-
-export function WorldsElementLabel({
-  icon,
-  bgColorClass,
-  borderColorClass,
-}: {
-  icon: React.ReactNode;
-  bgColorClass: string;
-  borderColorClass: string;
-}) {
-  return (
-    <div
-      className={`worlds-element-label w-fit flex items-center gap-[5px] p-[10px] rounded-[6px] ${bgColorClass} border ${borderColorClass}`}>
-      {icon}
-    </div>
-  );
-}
+import { ElementBadge, type ElementKey } from "../../ui/degamon-badge";
 
 export default function MonsterProfile({
   tags,
@@ -32,9 +16,6 @@ export default function MonsterProfile({
 }) {
   const mainElementTheme = getSolidElementProps(
     monster.element.name as MonsterElementName
-  );
-  const additionalElementTheme = getSolidElementProps(
-    monster.additionalElement?.name as MonsterElementName
   );
 
   const mainTheme = getDefaultElementProps(
@@ -49,27 +30,18 @@ export default function MonsterProfile({
     <div className="flex flex-col gap-[20px] mb-[40px] md:mb-[50px]">
       <div className="monster-profile-top flex items-center gap-[10px]">
         <div className="monster-avatar-container relative w-[100px] h-[100px]">
-          <div className="monster-labels-container absolute top-0 right-0 translate-x-3/4 -translate-y-1/2 z-10 flex gap-[4px] md:gap-[5px]">
-            {mainElementTheme && (
-              <WorldsElementLabel
-                icon={
-                  <mainElementTheme.icon
-                    className={`w-[14px] md:w-[16px] h-[14px] md:h-[16px] ${mainElementTheme.textColorClass}`}
-                  />
-                }
-                bgColorClass={mainElementTheme.bgColorClass}
-                borderColorClass={mainElementTheme.borderColorClass}
-              />
-            )}
-            {additionalElementTheme && (
-              <WorldsElementLabel
-                icon={
-                  <additionalElementTheme.icon
-                    className={`w-[14px] md:w-[16px] h-[14px] md:h-[16px] ${additionalElementTheme.textColorClass}`}
-                  />
-                }
-                bgColorClass={additionalElementTheme.bgColorClass}
-                borderColorClass={additionalElementTheme.borderColorClass}
+          <div className="monster-labels-container absolute top-0 right-0 translate-x-3/4 -translate-y-1/2 z-10 flex items-center">
+            <ElementBadge
+              size="lg"
+              icon="only"
+              element={monster.element.name as ElementKey}
+            />
+            {monster.additionalElement && (
+              <ElementBadge
+                size="lg"
+                icon="only"
+                className="-ml-1.5"
+                element={monster.additionalElement.name as ElementKey}
               />
             )}
           </div>

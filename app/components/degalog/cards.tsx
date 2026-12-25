@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { MonsterWithDetails } from "@/app/types";
-import { MonsterElement, MonsterWeaknessElement } from "../monster-element";
+import { ElementBadge, type ElementKey } from "../ui/degamon-badge";
 import { sendSelectMonsterEvent } from "@/lib/ga";
 
 // Data monster tiruan untuk demonstrasi
@@ -85,27 +85,23 @@ export default function Cards({ query, currentPage, data }: CardsProps) {
                 </div>
               </div>
               <div className="monster-card-details p-spacing-4 flex flex-col gap-[16px] flex-grow">
-                <div className="flex justify-between items-start">
-                  <div className="monster-name font-sans-paragraph text-[24px] leading-8 font-bold text-black">
+                {/* flex-wrap: badge turun ke bawah bila nama panjang tidak muat. */}
+                <div className="flex flex-wrap items-center gap-x-[10px] gap-y-[6px]">
+                  <div className="monster-name flex-1 font-sans-paragraph text-[24px] leading-8 font-bold text-black">
                     {monster.name}
                   </div>
-                  <div className="flex justify-end gap-[5px]">
-                    {/* <div className="complete-label-element w-6 h-6 rounded-[4px] flex items-center justify-center bg-grassElementLabel-bgColorTrasnparent/30 text-grassElement-color border border-grassElement-color">
-                          <LeafIcon width={16} height={16} />
-                        </div>
-                        <div className="complete-label-element w-6 h-6 rounded-[4px] flex items-center justify-center bg-lightningElementLabel-bgColorTrasnparent/30 text-lightningElement-color border border-lightningElement-color">
-                          <LightningIcon width={16} height={16} />
-                        </div> */}
-                    <MonsterElement
-                      // elementName={monster.element.name as MonsterElementName}
-                      element={monster.element}
+                  <div className="flex items-center justify-end">
+                    <ElementBadge
+                      size="lg"
+                      icon="only"
+                      element={monster.element.name as ElementKey}
                     />
                     {monster.additionalElement && (
-                      <MonsterElement
-                        // elementName={
-                        //   monster.additionalElement.name as MonsterElementName
-                        // }
-                        element={monster.additionalElement}
+                      <ElementBadge
+                        size="lg"
+                        icon="only"
+                        className="-ml-1.5"
+                        element={monster.additionalElement.name as ElementKey}
                       />
                     )}
                   </div>
@@ -115,12 +111,13 @@ export default function Cards({ query, currentPage, data }: CardsProps) {
                     <div className="monster-card-weaknesses-title font-sans-paragraph text-xs leading-4 font-medium text-black">
                       Kelemahan
                     </div>
-                    <div className="flex gap-[10px] flex-wrap">
-                      {monster.weaknesses.map((weakness, i) => (
-                        <MonsterWeaknessElement
-                          key={i}
-                          // elementName={weakness.name as MonsterElementName}
-                          element={weakness}
+                    <div className="flex flex-wrap items-center gap-[6px]">
+                      {monster.weaknesses.map((weakness) => (
+                        <ElementBadge
+                          key={weakness.id}
+                          size="lg"
+                          badgeStyle="outlined"
+                          element={weakness.name as ElementKey}
                         />
                       ))}
                     </div>
