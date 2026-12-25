@@ -666,23 +666,9 @@
     background-color: #f8f9fa;
   }
 
+  /* DegaLog and monster detail background: flat, same as the home page. */
   .degalog-layout {
-    background-image:
-      radial-gradient(
-        circle at 100px 200px,
-        rgba(238, 122, 131, 0.05) 200px,
-        rgba(248, 249, 250, 0.03) 700px
-      ),
-      radial-gradient(
-        circle at 100% 500px,
-        rgba(238, 122, 131, 0.05) 200px,
-        rgba(248, 249, 250, 0.03) 700px
-      ),
-      radial-gradient(
-        circle at 100px 800px,
-        rgba(238, 122, 131, 0.05) 200px,
-        rgba(248, 249, 250, 0.03) 700px
-      );
+    background-color: #f8f9fa;
   }
 
   /* Swiper slide */
