@@ -15,6 +15,7 @@ import {
   reverseTranslateElementName,
   translateElementName,
 } from "@/lib/elementUtils";
+import { ELEMENT_LABELS, type ElementKey } from "../ui/degamon-badge";
 
 export const SORT_OPTIONS = [
   "A sampai Z",
@@ -37,32 +38,38 @@ type ChoseYourMonsterProps = {
 };
 
 export default function ChoseYourMonster(props: ChoseYourMonsterProps) {
-  const indoElementNames = props.elements.map(
-    (element) => element.indonesian_name,
-  );
+  // Beranda memakai nama elemen dari desain (Flame, Liquid, ...); nilai filter
+  // tetap diterjemahkan ke nama di database.
+  const elements = props.elements.map((element) => ({
+    ...element,
+    indonesian_name:
+      ELEMENT_LABELS[element.name as ElementKey]?.toLowerCase() ??
+      element.indonesian_name,
+  }));
+  const elementLabels = elements.map((element) => element.indonesian_name);
 
   const indoFilterElements = props.filterElements
     .map((elementName) =>
-      reverseTranslateElementName(elementName, props.elements),
+      reverseTranslateElementName(elementName, elements),
     )
     .filter((s) => s !== null);
 
   const indoFilterWeakness = props.filterWeakness
     .map((elementName) =>
-      reverseTranslateElementName(elementName, props.elements),
+      reverseTranslateElementName(elementName, elements),
     )
     .filter((s) => s !== null);
 
   const handleFilterElementsChange = (selected: string[]) => {
     const translated = selected
-      .map((item) => translateElementName(item.toLowerCase(), props.elements))
+      .map((item) => translateElementName(item.toLowerCase(), elements))
       .filter((item) => item !== null);
     props.setFilterElements(translated);
   };
 
   const handleFilterWeaknessChange = (selected: string[]) => {
     const translated = selected
-      .map((item) => translateElementName(item.toLowerCase(), props.elements))
+      .map((item) => translateElementName(item.toLowerCase(), elements))
       .filter((item) => item !== null);
     props.setFilterWeakness(translated);
   };
@@ -99,8 +106,8 @@ export default function ChoseYourMonster(props: ChoseYourMonsterProps) {
             key={`home-filter-element-${props.filterElements.join()}`}
             label="Elemen"
             filterType="element"
-            options={indoElementNames}
-            elements={props.elements}
+            options={elementLabels}
+            elements={elements}
             icon={
               <DiamondsFourIcon className="w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
             }
@@ -124,8 +131,8 @@ export default function ChoseYourMonster(props: ChoseYourMonsterProps) {
             key={`home-filter-weakness-${props.filterWeakness.join()}`}
             label="Kelemahan"
             filterType="weakness"
-            options={indoElementNames}
-            elements={props.elements}
+            options={elementLabels}
+            elements={elements}
             icon={
               <HeartBreakIcon className="w-[20px] lg:w-[24px] h-[20px] lg:h-[24px]" />
             }

@@ -1,19 +1,18 @@
 "use client";
 
 import { useEffect, useId, useRef } from "react";
-import { elements } from "@/generated/prisma/browser";
 import {
-  CircleDashedIcon,
-  DropIcon,
-  EyeIcon,
-  FireIcon,
-  GearSixIcon,
-  LeafIcon,
-  LightningIcon,
-  MoonStarsIcon,
-  MountainsIcon,
-  type Icon,
-} from "@phosphor-icons/react";
+  AbyssElementIcon,
+  FlameElementIcon,
+  FlashElementIcon,
+  GeoElementIcon,
+  LiquidElementIcon,
+  MetalElementIcon,
+  MindElementIcon,
+  NatureElementIcon,
+  NeutralElementIcon,
+  type ElementIconProps,
+} from "../ui/element-icons";
 
 type ElementName =
   | "fire"
@@ -30,72 +29,73 @@ type WorldElement = {
   name: string;
   elementName: ElementName;
   description: string;
-  icon: Icon;
+  icon: (props: ElementIconProps) => React.JSX.Element;
 };
 
+// Teks & ikon mengikuti Figma (khusus Beranda; deskripsi di database tidak dipakai).
 const worldsElements: WorldElement[] = [
   {
-    name: "Api",
+    name: "Flame",
     elementName: "fire",
     description:
-      "Elemen yang mewakili semangat, keberanian, dan kekuatan yang meledak-ledak. Mereka yang memiliki elemen ini tak kenal takut menghadapi tantangan.",
-    icon: FireIcon,
+      "Mewakili semangat, keberanian, dan ledakan tenaga. Pas untuk Degamon yang agresif dan tak kenal gentar menghadapi tekanan.",
+    icon: FlameElementIcon,
   },
   {
-    name: "Tanah",
+    name: "Geo",
     elementName: "ground",
     description:
-      "Kokoh dan stabil. Elemen tanah menghadirkan kekuatan fisik luar biasa dan daya tahan terhadap berbagai tekanan.",
-    icon: MountainsIcon,
+      "Kokoh dan stabil seperti fondasi bumi. Elemen ini menghadirkan kekuatan fisik luar biasa serta daya tahan tinggi untuk menahan berbagai tekanan di arena.",
+    icon: GeoElementIcon,
   },
   {
-    name: "Air",
+    name: "Liquid",
     elementName: "water",
     description:
-      "Tenang namun kuat, elemen air melambangkan fleksibilitas dan ketahanan. Cocok untuk karakter yang luwes dan cerdik menghadapi rintangan.",
-    icon: DropIcon,
+      "Tenang di permukaan namun menyimpan tekanan kuat. Melambangkan fleksibilitas dan ketahanan—cocok untuk karakter luwes yang cerdik menembus celah.",
+    icon: LiquidElementIcon,
   },
   {
-    name: "Petir",
+    name: "Flash",
     elementName: "lightning",
     description:
-      "Cepat, gesit, dan tak terduga. Elemen listrik membawa energi luar biasa dan refleks tajam yang sulit ditandingi.",
-    icon: LightningIcon,
+      "Cepat, gesit, dan tak terduga. Elemen Flash membawa energi luar biasa dan refleks tajam yang sulit ditandingi.",
+    icon: FlashElementIcon,
   },
   {
-    name: "Netral",
+    name: "Neutral",
     elementName: "colorless",
     description:
-      "Unik dan tak terikat satu kekuatan. Elemen netral melambangkan potensi bebas, adaptif, dan kreatif dalam strategi.",
-    icon: CircleDashedIcon,
+      "Unik dan tak terikat satu kutub kekuatan. Melambangkan potensi bebas, adaptif, serta ruang kreativitas terluas dalam menyusun strategi.",
+    icon: NeutralElementIcon,
   },
   {
-    name: "Alam",
+    name: "Nature",
     elementName: "grass",
     description:
-      "Simbol pertumbuhan dan keseimbangan alam. Elemen daun erat dengan pemulihan, strategi, dan ketahanan jangka panjang.",
-    icon: LeafIcon,
+      "Simbol alam dan keseimbangan ekosistem Sindri. Erat dengan pemulihan, pengaturan ritme, serta ketahanan jangka panjang.",
+    icon: NatureElementIcon,
   },
   {
-    name: "Kegelapan",
+    name: "Abyss",
     elementName: "darkness",
     description:
-      "Misterius dan penuh rahasia. Elemen ini bermain dalam bayangan dan ilusi untuk mengecoh lawan dengan cerdas.",
-    icon: MoonStarsIcon,
+      "Misterius dan sarat rahasia dari kedalaman. Elemen ini bermain di bayangan dan ilusi untuk mengecoh lawan dengan strategi yang licin.",
+    icon: AbyssElementIcon,
   },
   {
     name: "Metal",
     elementName: "steel",
     description:
-      "Keras dan dingin, elemen baja memberikan perlindungan kuat dan serangan tajam penuh presisi.",
-    icon: GearSixIcon,
+      "Keras, dingin, dan terukur. Memberikan lapisan perlindungan solid sekaligus serangan tajam penuh presisi.",
+    icon: MetalElementIcon,
   },
   {
-    name: "Psikis",
+    name: "Mind",
     elementName: "psychic",
     description:
-      "Didorong oleh kekuatan pikiran dan perasaan. Elemen psikis unggul dalam serangan mental dan pengaruh terhadap musuh.",
-    icon: EyeIcon,
+      "Didorong oleh kekuatan pikiran dan perasaan yang terasah. Unggul dalam serangan mental, pembacaan gerak, serta memengaruhi konsentrasi lawan.",
+    icon: MindElementIcon,
   },
 ];
 
@@ -270,7 +270,7 @@ function useStackedCards() {
   return gridRef;
 }
 
-export default function WorldsElements({ elements }: { elements: elements[] }) {
+export default function WorldsElements() {
   const gridRef = useStackedCards();
   return (
     <div
@@ -281,9 +281,6 @@ export default function WorldsElements({ elements }: { elements: elements[] }) {
         const meta = worldsElements.find((w) => w.elementName === name)!;
         const Icon = meta.icon;
         const style = boxStyles[name];
-        const description =
-          elements.find((el) => el.name.toLowerCase() === name)?.description ||
-          meta.description;
         return (
           <div
             key={name}
@@ -296,11 +293,11 @@ export default function WorldsElements({ elements }: { elements: elements[] }) {
             className="worlds-element-card relative flex flex-col gap-[10px] origin-top max-lg:sticky max-lg:top-[calc(16px+var(--row)*60px)] [--row:var(--r1)] md:[--row:var(--r2)] rounded-[12px] bg-[#f8f9fa] px-[20px] pt-[60px] pb-[20px] shadow-[0_1px_3px_#0000001a,0_1px_2px_#0000000f]"
           >
             <RibbonLabel style={style}>
-              <Icon size={16} weight="fill" className="shrink-0" />
+              <Icon size={16} className="shrink-0" />
               {meta.name}
             </RibbonLabel>
             <p className="font-sans-paragraph text-sm leading-5 text-neutral-500">
-              {description}
+              {meta.description}
             </p>
           </div>
         );

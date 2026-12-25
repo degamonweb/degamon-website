@@ -22,6 +22,9 @@ const EASE = "power3.inOut";
 const VISIBLE = 2; // cards shown on each side of the active one
 const RENDERED = VISIBLE + 1; // one extra (hidden) so cards fade in/out
 const TOTAL_RELEASE = 20;
+// Saturasi kartu di belakang (Figma: lapisan 1 = 0%, 2 = -50%, 3 = -100%).
+// Kartu depan sengaja tanpa filter: filter meratakan efek 3D saat kartu ditekan.
+const LAYER_SATURATION = ["", "[filter:saturate(0.5)]", "[filter:saturate(0)]"];
 
 type Pose = {
   x: number;
@@ -75,6 +78,15 @@ function sortMonsters(monsters: HomeMonster[]) {
     ...hidden,
     ...visible.toSorted((a, b) => parseInt(a.number) - parseInt(b.number)),
   ];
+}
+
+/** Teks bantu di bawah tumpukan; `position` mulai dari 1. */
+function getSwipeHint(position: number, total: number) {
+  if (position >= total)
+    return "Kamu sudah menemukan semuanya! Mau lihat detail favoritmu?";
+  if (position === 1) return "Geser untuk temukan monster berikutnya";
+  if (position === total - 1) return "Tinggal satu lagi!";
+  return `Masih ada ${total - position} lagi yang bersembunyi`;
 }
 
 function prefersReducedMotion() {
@@ -491,7 +503,9 @@ export default function StackedCardCarousel({
                   if (el) cardEls.current.set(key, el);
                   else cardEls.current.delete(key);
                 }}
-                className="absolute top-1/2 left-1/2 w-[198px] -ml-[99px] -mt-[137px] md:w-[289px] md:-ml-[144.5px] md:-mt-[200px] will-change-transform touch-none select-none [-webkit-touch-callout:none] cursor-grab active:cursor-grabbing"
+                className={`absolute top-1/2 left-1/2 w-[198px] -ml-[99px] -mt-[137px] md:w-[289px] md:-ml-[144.5px] md:-mt-[200px] will-change-transform touch-none select-none [-webkit-touch-callout:none] cursor-grab active:cursor-grabbing transition-[filter] duration-700 motion-reduce:transition-none ${
+                  LAYER_SATURATION[Math.min(Math.abs(d), VISIBLE)]
+                }`}
                 style={{ opacity: 0, pointerEvents: Math.abs(d) > VISIBLE ? "none" : "auto" }}
                 aria-hidden={!isActive}
                 onPointerDown={onPointerDown}
@@ -516,14 +530,20 @@ export default function StackedCardCarousel({
         <DecorativeButton side="-right-[40px] md:right-auto" direction="next" onClick={() => go(1)} />
       </div>
       <div className="flex flex-col items-center gap-[10px]">
+        <span
+          aria-hidden="true"
+          className="card-counter mb-[6px] rounded-full bg-neutral-200 px-[6px] font-sans-paragraph text-xs leading-[18px] text-neutral-500">
+          <span className="text-red-500">{current + 1}</span>/{n}
+        </span>
         <DegamonButton
           size="card"
           trailingIcon={<ArrowUpRightIcon size={20} />}
           onClick={openDetail}>
-          Lihat Detail Kartunya
+          Intip Kartunya
         </DegamonButton>
-        <p className="font-sans-paragraph text-xs leading-[18px] text-neutral-500">
-          Geser untuk mengganti kartu
+        {/* Tinggi dipesan 2 baris agar layout di bawahnya tidak bergeser. */}
+        <p className="min-h-[36px] max-w-[280px] md:max-w-none text-center font-sans-paragraph text-xs leading-[18px] text-neutral-500">
+          {getSwipeHint(current + 1, n)}
         </p>
       </div>
       <p className="sr-only" aria-live="polite">

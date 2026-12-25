@@ -2,9 +2,9 @@
 
 import useCountVisitors from "@/hooks/useCountVisitors";
 
-// Pengikut belum punya sumber data; nilai ini mengikuti desain Figma.
-const FOLLOWERS_COUNT = 241;
-const ILLUSTRATORS_COUNT = 6;
+// Pengikut & pameran belum punya sumber data; nilai ini mengikuti desain Figma.
+const FOLLOWERS_COUNT = 248;
+const EXHIBITIONS_COUNT = "3x";
 const MONSTERS_COUNT = 20;
 
 function StatItem({ value, label }: { value: string; label: string }) {
@@ -37,10 +37,10 @@ export default function RealtimeStats() {
 
   return (
     <div className="realtime-stats-section max-w-[1536px] mx-auto flex justify-center px-[16px] py-[12px] lg:py-[24px]">
-      <div className="data-overview flex flex-wrap items-center justify-center gap-[24px] md:flex-nowrap md:gap-[50px]">
+      <div className="data-overview flex flex-wrap items-center justify-center gap-[clamp(10px,3.8vw,24px)] md:flex-nowrap md:gap-[50px]">
         <StatItem value={totalVisitorsStr} label="Pengunjung" />
         <Divider />
-        <StatItem value={`${ILLUSTRATORS_COUNT}`} label="Illustrator" />
+        <StatItem value={EXHIBITIONS_COUNT} label="Mengikuti Pameran" />
         <Divider />
         <StatItem value={`${MONSTERS_COUNT}`} label="Monster" />
         <Divider />

@@ -1,16 +1,16 @@
 import * as React from "react";
-import {
-  CircleDashedIcon,
-  DropIcon,
-  EyeIcon,
-  FireIcon,
-  GearSixIcon,
-  LeafIcon,
-  LightningIcon,
-  MoonStarsIcon,
-  MountainsIcon,
-} from "@phosphor-icons/react/dist/ssr";
 
+import {
+  AbyssElementIcon,
+  FlameElementIcon,
+  FlashElementIcon,
+  GeoElementIcon,
+  LiquidElementIcon,
+  MetalElementIcon,
+  MindElementIcon,
+  NatureElementIcon,
+  NeutralElementIcon,
+} from "./element-icons";
 import { cn } from "@/lib/utils";
 
 type BadgeSize = "sm" | "lg";
@@ -65,15 +65,15 @@ export type ElementKey =
   | "psychic";
 
 export const ELEMENT_LABELS: Record<ElementKey, string> = {
-  fire: "Api",
-  water: "Air",
-  ground: "Tanah",
-  lightning: "Petir",
-  colorless: "Netral",
-  grass: "Alam",
-  darkness: "Kegelapan",
+  fire: "Flame",
+  water: "Liquid",
+  ground: "Geo",
+  lightning: "Flash",
+  colorless: "Neutral",
+  grass: "Nature",
+  darkness: "Abyss",
   steel: "Metal",
-  psychic: "Psikis",
+  psychic: "Mind",
 };
 
 // Tailwind needs full static class names, so each element is listed explicitly.
@@ -84,47 +84,47 @@ const ELEMENT_STYLES: Record<
   fire: {
     filled: "bg-fireElementLabel-bgColorSolid text-fireElement-color",
     outlined: "border-fireElement-color/30 bg-fireElementLabel-bgColorSolid text-fireElement-color",
-    Icon: FireIcon,
+    Icon: FlameElementIcon,
   },
   water: {
     filled: "bg-waterElementLabel-bgColorSolid text-waterElement-color",
     outlined: "border-waterElement-color/30 bg-waterElementLabel-bgColorSolid text-waterElement-color",
-    Icon: DropIcon,
+    Icon: LiquidElementIcon,
   },
   ground: {
     filled: "bg-groundElementLabel-bgColorSolid text-groundElement-color",
     outlined: "border-groundElement-color/30 bg-groundElementLabel-bgColorSolid text-groundElement-color",
-    Icon: MountainsIcon,
+    Icon: GeoElementIcon,
   },
   lightning: {
     filled: "bg-lightningElementLabel-bgColorSolid text-lightningElement-color",
     outlined: "border-lightningElement-color/30 bg-lightningElementLabel-bgColorSolid text-lightningElement-color",
-    Icon: LightningIcon,
+    Icon: FlashElementIcon,
   },
   colorless: {
     filled: "bg-colorlessElementLabel-bgColorSolid text-colorlessElement-color",
     outlined: "border-colorlessElement-color/30 bg-colorlessElementLabel-bgColorSolid text-colorlessElement-color",
-    Icon: CircleDashedIcon,
+    Icon: NeutralElementIcon,
   },
   grass: {
     filled: "bg-grassElementLabel-bgColorSolid text-grassElement-color",
     outlined: "border-grassElement-color/30 bg-grassElementLabel-bgColorSolid text-grassElement-color",
-    Icon: LeafIcon,
+    Icon: NatureElementIcon,
   },
   darkness: {
     filled: "bg-darknessElementLabel-bgColorSolid text-darknessElement-color",
     outlined: "border-darknessElement-color/30 bg-darknessElementLabel-bgColorSolid text-darknessElement-color",
-    Icon: MoonStarsIcon,
+    Icon: AbyssElementIcon,
   },
   steel: {
     filled: "bg-steelElementLabel-bgColorSolid text-steelElement-color",
     outlined: "border-steelElement-color/30 bg-steelElementLabel-bgColorSolid text-steelElement-color",
-    Icon: GearSixIcon,
+    Icon: MetalElementIcon,
   },
   psychic: {
     filled: "bg-psychicElementLabel-bgColorSolid text-psychicElement-color",
     outlined: "border-psychicElement-color/30 bg-psychicElementLabel-bgColorSolid text-psychicElement-color",
-    Icon: EyeIcon,
+    Icon: MindElementIcon,
   },
 };
 

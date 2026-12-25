@@ -1,9 +1,14 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Image from "next/image";
+import { preload } from "react-dom";
 import { useLenis } from "@/lib/lenis";
 import type Lenis from "lenis";
+
+const HERO_DESKTOP = "/assets/home/bg-hero-dither.webp";
+// Potongan potret: di HP hanya bagian tengah gambar lebar yang terlihat.
+const HERO_MOBILE = "/assets/home/bg-hero-dither-mobile.webp";
+const DESKTOP_MEDIA = "(min-width: 768px)";
 
 /** Scroll distance (px) after which the hero switches to the framed variant. */
 const SCROLLED_THRESHOLD = 8;
@@ -78,6 +83,18 @@ const UP_KEYS = new Set(["ArrowUp", "PageUp", "Home"]);
  * Frame changes are CSS transitions (reversible, no scrub).
  */
 export default function HeroBg() {
+  // Gambar LCP: React menaruh preload-nya di awal <head>.
+  preload(HERO_MOBILE, {
+    as: "image",
+    fetchPriority: "high",
+    media: `not all and ${DESKTOP_MEDIA}`,
+  });
+  preload(HERO_DESKTOP, {
+    as: "image",
+    fetchPriority: "high",
+    media: DESKTOP_MEDIA,
+  });
+
   const frameRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
 
@@ -298,17 +315,20 @@ export default function HeroBg() {
           >
             {/* Mobile: fitted to the taller (framed) hero, scaled down from the top while in the default variant. */}
             <div className="absolute inset-0 origin-[50%_13.0435%] max-md:scale-[var(--hero-s0,1)] max-md:group-data-[variant=scrolled]/hero:scale-100 max-md:transition-transform max-md:duration-500 max-md:ease-out motion-reduce:transition-none">
-              <Image
-                src="/assets/home/bg-hero-desktop-new.webp"
-                alt=""
-                fill
-                priority
-                fetchPriority="high"
-                quality={70}
-                // Mobile: kotak gambar selebar 200% viewport (lihat .max-md:-inset-x-1/2).
-                sizes="(min-width: 768px) 100vw, 160vw"
-                className="object-cover object-center"
-              />
+              {/* Bukan next/image: tekstur dithering sudah dibakar di file (1 piksel =
+                  1 titik), resize/kompres ulang akan merusak pola Bayer-nya.
+                  File disimpan 2x (nearest) agar Chrome menghitung gambar pada ukuran
+                  penuh sebagai elemen LCP; titiknya tetap sama di layar. */}
+              <picture>
+                <source media={DESKTOP_MEDIA} srcSet={HERO_DESKTOP} />
+                <img
+                  src={HERO_MOBILE}
+                  alt=""
+                  fetchPriority="high"
+                  decoding="async"
+                  className="absolute inset-0 size-full object-cover object-center [image-rendering:pixelated]"
+                />
+              </picture>
             </div>
           </div>
           <div className="absolute inset-0 bg-[#0000004d]" />

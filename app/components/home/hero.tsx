@@ -37,19 +37,17 @@ export default function Hero() {
             <div className="title-container flex flex-col gap-[20px] px-0 lg:px-[24px]">
               <div className="label-section-wrapper flex justify-center">
                 <DegamonBadge icon={<CompassRoseIcon size={12} />}>
-                  Petualangan Dimulai
+                  Bab 1 - Wilayah Nusa
                 </DegamonBadge>
               </div>
               <div className="title-text-wrapper flex flex-col items-center gap-[10px]">
-                <h1 className="w-full lg:max-w-[1020px] text-center font-pixel-headline text-[clamp(48px,17vw,72px)] leading-[0.97] md:text-[clamp(44px,7.8vw,72px)] md:whitespace-nowrap lg:text-[90px] lg:leading-[70px] lg:whitespace-normal text-white [text-shadow:0_0_6px_#f8f9fa]">
-                  BAB 1: <br aria-hidden className="md:hidden" />
-                  KEHADIRAN WILAYAH NUSA
+                <h1 className="w-full lg:max-w-[1020px] text-center font-pixel-headline text-[clamp(48px,17vw,72px)] leading-[0.97] md:text-[72px] md:leading-[70px] text-white [text-shadow:0_0_6px_#f8f9fa]">
+                  NUSA TERBUKA, MONSTER BERMUNCULAN
                 </h1>
                 <p className="w-full md:max-w-[760px] lg:max-w-[960px] text-center font-sans-paragraph font-semibold text-[14px] leading-5 md:text-[16px] md:leading-6 lg:text-[20px] lg:leading-[30px] text-white [text-shadow:0_0_4px_#00000033]">
-                  Degamon saat ini masuk Babak Pertama, ingin mengenalkan wilayah
-                  Nusa sekaligus meriliskan monster dari wilayah Nusa. Wilayah
-                  Nusa terdapat pada bagian timur yang strategis dengan alam
-                  khususnya hutan tropis.
+                  Kenali wilayah Nusa di timur Degamon dan monster-monsternya yang
+                  dirilis secara bertahap. Cari monster yang kamu suka, lalu
+                  aktifkan pengumuman supaya tidak ketinggalan rilis berikutnya.
                 </p>
               </div>
             </div>
