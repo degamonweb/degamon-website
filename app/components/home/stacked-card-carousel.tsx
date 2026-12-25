@@ -114,8 +114,15 @@ function DecorativeButton({
       onClick={onClick}
       disabled={disabled}
       aria-label={direction === "prev" ? "Kartu sebelumnya" : "Kartu berikutnya"}
-      className={`absolute ${side} top-1/2 z-20 -translate-y-1/2 md:static md:translate-y-0 size-10 shrink-0 cursor-pointer rounded-[6px] bg-red-500 text-white flex items-center justify-center drop-shadow-[0_0_5px_#0000004d] transition-colors hover:bg-red-600 active:scale-95 disabled:cursor-default`}>
-      <Icon size={20} weight="bold" />
+      className={`group absolute ${side} top-1/2 z-20 -translate-y-1/2 md:static md:translate-y-0 size-10 shrink-0 cursor-pointer text-white flex items-center justify-center drop-shadow-[0_0_5px_#0000004d] active:scale-95 disabled:cursor-default`}>
+      {/* Bentuk Figma "Btn-DecorativeStyle": sudut kanan atas & kiri bawah terpotong. */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 40 40"
+        className="absolute inset-0 size-full fill-red-500 transition-colors group-hover:fill-red-600">
+        <path d="M0 2C0 .895.895 0 2 0H32.505C33.035 0 33.544.211 33.919.586L39.414 6.081C39.789 6.456 40 6.965 40 7.495V38C40 39.105 39.105 40 38 40H7.495C6.965 40 6.456 39.789 6.081 39.414L.586 33.919C.211 33.544 0 33.035 0 32.505V2Z" />
+      </svg>
+      <Icon size={20} weight="bold" className="relative" />
     </button>
   );
 }
@@ -437,9 +444,10 @@ export default function StackedCardCarousel({
           dir={detailDir.current}
           rootRef={detailRef}
         />
-        <div className="flex flex-wrap items-stretch justify-center gap-[12px] min-[400px]:gap-[16px]">
+        <div className="flex flex-wrap items-center justify-center gap-[12px] min-[400px]:gap-[16px]">
           {/* sm: icon-only prev/next; md+: labelled (Figma) */}
           <DegamonButton
+            hierarchy="outline"
             size="card"
             iconOnly
             aria-label="Kartu Sebelumnya"
@@ -448,6 +456,7 @@ export default function StackedCardCarousel({
             onClick={() => stepDetail(-1)}
           />
           <DegamonButton
+            hierarchy="outline"
             size="card"
             className="hidden md:inline-flex"
             leadingIcon={<ArrowLeftIcon size={20} />}
@@ -455,9 +464,10 @@ export default function StackedCardCarousel({
             Kartu Sebelumnya
           </DegamonButton>
           <DegamonButton size="card" onClick={closeDetail}>
-            Sembunyikan Detail
+            Sembunyikan
           </DegamonButton>
           <DegamonButton
+            hierarchy="outline"
             size="card"
             className="hidden md:inline-flex"
             trailingIcon={<ArrowRightIcon size={20} />}
@@ -465,6 +475,7 @@ export default function StackedCardCarousel({
             Kartu Berikutnya
           </DegamonButton>
           <DegamonButton
+            hierarchy="outline"
             size="card"
             iconOnly
             aria-label="Kartu Berikutnya"

@@ -15,6 +15,8 @@ const degamonButtonVariants = cva(
       hierarchy: {
         primary:
           "border-red-500 bg-red-500 text-white hover:border-red-600 hover:bg-red-600 disabled:border-red-200 disabled:bg-red-200 aria-disabled:border-red-200 aria-disabled:bg-red-200",
+        outline:
+          "border-red-500 bg-transparent text-red-500 hover:bg-red-50 hover:text-red-600",
         "secondary-color":
           "border-red-50 bg-red-50 text-red-500 hover:text-red-700 disabled:text-red-200 aria-disabled:text-red-200",
         "link-color":
